@@ -97,6 +97,7 @@ const OpportunityDetailsPage = () => {
 
   const [activeImage, setActiveImage] = useState(0);
   const [applyModalOpen, setApplyModalOpen] = useState(false);
+  const [roleWarning, setRoleWarning] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [existingApplication, setExistingApplication] = useState(null);
   const [applicationRef, setApplicationRef] = useState('');
@@ -175,10 +176,19 @@ const OpportunityDetailsPage = () => {
       return;
     }
 
+    if (user && (user.role === 'recruiter' || user.role === 'support_agent' || user.role === 'support_lead')) {
+      setRoleWarning(
+        `Audition applications can only be submitted using an Artist / Candidate account. You are currently logged in with a ${user.role === 'recruiter' ? 'Recruiter / Studio' : 'Support Team'} account.`
+      );
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+
     if (existingApplication) {
       return;
     }
 
+    setRoleWarning('');
     setApplyModalOpen(true);
   };
 
@@ -307,6 +317,23 @@ const OpportunityDetailsPage = () => {
             </span>
           </nav>
         </div>
+
+        {/* Role Warning Alert Banner */}
+        {roleWarning && (
+          <div className="p-4 bg-rose-50 border border-rose-200 rounded-2xl flex items-center justify-between gap-3 text-rose-800 text-xs animate-fadeIn">
+            <div className="flex items-center gap-3">
+              <AlertCircle className="w-5 h-5 text-rose-600 shrink-0" />
+              <p className="font-medium">{roleWarning}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setRoleWarning('')}
+              className="text-rose-600 hover:text-rose-900 font-bold px-2 py-1 cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
 
         {/* Closed / Expired Alert Banner */}
         {isClosed && (

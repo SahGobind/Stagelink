@@ -13,7 +13,7 @@ import datetime
 from .serializers import PaymentIntentCreateSerializer, PaymentConfirmSerializer
 from .services import payment_service
 from starcast.db import get_collection
-from starcast.utils import handle_db_error, clean_doc
+from starcast.utils import handle_db_error, clean_doc, get_auth_user_from_request
 
 class CreatePaymentIntentView(APIView):
     """
@@ -21,6 +21,10 @@ class CreatePaymentIntentView(APIView):
     Never stores card numbers, CVVs, or payment secrets.
     """
     def post(self, request):
+        auth_user = get_auth_user_from_request(request)
+        if not auth_user:
+            return Response({"error": "Authentication required to initiate payment.", "code": "AUTHENTICATION_REQUIRED"}, status=status.HTTP_401_UNAUTHORIZED)
+
         serializer = PaymentIntentCreateSerializer(data=request.data)
         if not serializer.is_valid():
             return Response({"error": "Validation failed", "details": serializer.errors}, status=status.HTTP_400_BAD_REQUEST)
@@ -79,6 +83,10 @@ class VerifyPaymentView(APIView):
     Verifies that the order has been authorized and records audit trail in MongoDB.
     """
     def post(self, request):
+        auth_user = get_auth_user_from_request(request)
+        if not auth_user:
+            return Response({"error": "Authentication required to verify payment.", "code": "AUTHENTICATION_REQUIRED"}, status=status.HTTP_401_UNAUTHORIZED)
+
         order_id = request.data.get("orderId")
         txn_id = request.data.get("txnId")
         outcome = request.data.get("outcome", "success")
@@ -140,9 +148,25 @@ class VerifyPaymentView(APIView):
 class PaymentListView(APIView):
     """List all payment records and transactions in MongoDB Atlas for Admin oversight."""
     def get(self, request):
+        auth_user = get_auth_user_from_request(request)
+        if not auth_user or auth_user.get("role") not in ("admin", "super_admin", "recruiter", "operations"):
+            return Response({"error": "Administrative or recruiter clearance required.", "code": "FORBIDDEN"}, status=status.HTTP_403_FORBIDDEN)
+
         try:
             col = get_collection('payments')
-            cursor = col.find().sort("created_at", -1).limit(100)
+            query = {}
+            if auth_user.get("role") == "recruiter":
+                recruiter_email = auth_user.get("email", "").strip().lower()
+                query = {
+                    "$or": [
+                        {"customer_email": recruiter_email},
+                        {"metadata.recruiter_email": recruiter_email},
+                        {"recruiter_id": auth_user.get("id")},
+                        {"recruiterId": auth_user.get("id")},
+                    ]
+                }
+
+            cursor = col.find(query).sort("created_at", -1).limit(100)
             results = [clean_doc(doc) for doc in cursor]
             return Response({"count": len(results), "results": results}, status=status.HTTP_200_OK)
         except Exception as err:

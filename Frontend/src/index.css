@@ -204,3 +204,58 @@
   transform: translateY(1px) scale(0.985);
 }
 
+/* ==========================================================================
+   Cinematic 3D Studio Lighting & Volumetric Drift Keyframes
+   ========================================================================== */
+@keyframes cinematic-keylight-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate3d(-30px, 20px, 0) scale(1.08) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes cinematic-rimlight-drift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate3d(20px, -25px, 0) scale(1.05);
+    opacity: 0.9;
+  }
+}
+
+.animate-cinematic-keylight {
+  animation: cinematic-keylight-drift 20s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-cinematic-rimlight {
+  animation: cinematic-rimlight-drift 26s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Public layout cinematic transparency: Allow background video, lighting & particles to flow continuously */
+.public-cinematic-scope section {
+  background-color: transparent !important;
+}
+
+.public-cinematic-scope .bg-\[\#111214\],
+.public-cinematic-scope section.bg-\[\#111214\] {
+  background-color: transparent !important;
+}
+
+.public-cinematic-scope .bg-\[\#0E0F12\],
+.public-cinematic-scope section.bg-\[\#0E0F12\] {
+  background-color: transparent !important;
+}
+
+.public-cinematic-scope .bg-\[\#121212\],
+.public-cinematic-scope section.bg-\[\#121212\] {
+  background-color: transparent !important;
+}
+

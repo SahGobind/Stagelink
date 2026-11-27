@@ -12,7 +12,10 @@ const ProtectedRoute = ({ children, redirectTo }) => {
   }
 
   if (!isAuthenticated || !user) {
-    const target = redirectTo || (location.pathname.startsWith('/admin') ? '/admin' : '/login');
+    const target = redirectTo || (
+      location.pathname.startsWith('/support') ? '/support/login' :
+      location.pathname.startsWith('/admin') ? '/admin' : '/login'
+    );
     return <Navigate to={target} state={{ from: location }} replace />;
   }
 

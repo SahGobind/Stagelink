@@ -215,9 +215,15 @@ class RecruiterOpportunitiesView(APIView):
     def get(self, request):
         try:
             auth_user = get_auth_user_from_request(request)
+            if not auth_user:
+                return Response(
+                    {"error": "Authentication required to access recruiter opportunities.", "code": "AUTHENTICATION_REQUIRED"},
+                    status=status.HTTP_401_UNAUTHORIZED
+                )
+
             all_opps = repository.list_all_opportunities()
 
-            if auth_user and auth_user.get("role") == "recruiter":
+            if auth_user.get("role") == "recruiter":
                 uid = auth_user.get("id")
                 company = (auth_user.get("companyName") or auth_user.get("company_name") or "").strip().lower()
                 user_email = (auth_user.get("email") or "").strip().lower()
@@ -235,18 +241,24 @@ class RecruiterOpportunitiesView(APIView):
                     "opportunities": filtered
                 }, status=status.HTTP_200_OK)
 
-            if auth_user and auth_user.get("role") in ["candidate", "talent"]:
+            if auth_user.get("role") in ["candidate", "talent"]:
                 return Response({
                     "recruiter": "Candidate",
                     "count": 0,
                     "opportunities": []
                 }, status=status.HTTP_200_OK)
 
+            if auth_user.get("role") in ["admin", "super_admin", "operations"]:
+                return Response({
+                    "recruiter": "Production Company / Studio Recruiter",
+                    "count": len(all_opps),
+                    "opportunities": all_opps
+                }, status=status.HTTP_200_OK)
+
             return Response({
-                "recruiter": "Production Company / Studio Recruiter",
-                "count": len(all_opps),
-                "opportunities": all_opps
-            }, status=status.HTTP_200_OK)
+                "error": "Recruiter or administrative clearance required.",
+                "code": "FORBIDDEN"
+            }, status=status.HTTP_403_FORBIDDEN)
         except Exception as err:
             return handle_db_error(err)
 
@@ -360,9 +372,20 @@ class CreateOrderView(APIView):
             
         data = request.data
         auth_user = get_auth_user_from_request(request)
-        recruiter_id = auth_user.get("id") if auth_user else data.get("companyId", "rec-marcus")
-        recruiter_email = auth_user.get("email") if auth_user else data.get("customerEmail", "")
-        prod_company = data.get("productionCompany") or data.get("companyName") or (auth_user.get("companyName") if auth_user else "Production Studio")
+        if not auth_user:
+            return Response(
+                {"error": "Authentication required to create a casting call order.", "code": "AUTHENTICATION_REQUIRED"},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
+        if auth_user.get("role") not in ("recruiter", "admin", "super_admin"):
+            return Response(
+                {"error": "Only recruiters and administrators are authorized to post casting opportunities.", "code": "FORBIDDEN"},
+                status=status.HTTP_403_FORBIDDEN
+            )
+
+        recruiter_id = auth_user.get("id")
+        recruiter_email = auth_user.get("email", "")
+        prod_company = data.get("productionCompany") or data.get("companyName") or auth_user.get("companyName") or "Production Studio"
         prod_company = str(prod_company).strip()
         prod_cat = data.get("productionCategory") or data.get("category", "Film & TV")
         prod_type = data.get("productionType") or data.get("jobType") or data.get("type", "Feature Film")
@@ -659,13 +682,22 @@ class ConfirmPaymentView(APIView):
 class RecruiterDashboardDataView(APIView):
     """Returns aggregated recruiter dashboard metrics from MongoDB."""
     def get(self, request):
+        auth_user = get_auth_user_from_request(request)
+        if not auth_user:
+            return Response(
+                {"error": "Authentication required to access dashboard metrics.", "code": "AUTHENTICATION_REQUIRED"},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
+        if auth_user.get("role") not in ("recruiter", "admin", "super_admin", "operations"):
+            return Response(
+                {"error": "Recruiter or administrative clearance required.", "code": "FORBIDDEN"},
+                status=status.HTTP_403_FORBIDDEN
+            )
+
         try:
-            auth_user = get_auth_user_from_request(request)
             all_opps = repository.list_all_opportunities()
 
-            if not auth_user or auth_user.get("role") in ["candidate", "talent"]:
-                opps = []
-            elif auth_user.get("role") == "recruiter":
+            if auth_user.get("role") == "recruiter":
                 uid = auth_user.get("id")
                 company = (auth_user.get("companyName") or auth_user.get("company_name") or "").strip().lower()
                 user_email = (auth_user.get("email") or "").strip().lower()
@@ -705,6 +737,10 @@ class RecruiterDashboardDataView(APIView):
 class OpportunityModerationListView(APIView):
     """List opportunities pending review for moderation."""
     def get(self, request):
+        auth_user = get_auth_user_from_request(request)
+        if not auth_user or auth_user.get("role") not in ("admin", "super_admin", "operations"):
+            return Response({"error": "Administrative moderation clearance required.", "code": "FORBIDDEN"}, status=status.HTTP_403_FORBIDDEN)
+
         try:
             pending = repository.list_pending_moderation()
             return Response({
@@ -718,6 +754,10 @@ class OpportunityModerationListView(APIView):
 class OpportunityApproveView(APIView):
     """Approve a casting opportunity to go live upon moderation pass."""
     def post(self, request, pk):
+        auth_user = get_auth_user_from_request(request)
+        if not auth_user or auth_user.get("role") not in ("admin", "super_admin", "operations"):
+            return Response({"error": "Administrative moderation clearance required.", "code": "FORBIDDEN"}, status=status.HTTP_403_FORBIDDEN)
+
         try:
             opp = repository.find_opportunity_by_id(pk)
             if not opp:
@@ -739,6 +779,10 @@ class OpportunityApproveView(APIView):
 class OpportunityRejectView(APIView):
     """Reject a casting opportunity during moderation."""
     def post(self, request, pk):
+        auth_user = get_auth_user_from_request(request)
+        if not auth_user or auth_user.get("role") not in ("admin", "super_admin", "operations"):
+            return Response({"error": "Administrative moderation clearance required.", "code": "FORBIDDEN"}, status=status.HTTP_403_FORBIDDEN)
+
         try:
             opp = repository.find_opportunity_by_id(pk)
             if not opp:

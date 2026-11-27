@@ -173,9 +173,9 @@ const SignUpPage = () => {
         phoneNumber: data.phoneNumber,
         role: 'candidate',
       });
-      // Redirect to login page and preserve forward destination
+      // Whenever anyone registers, email verification is strictly required
       navigate(
-        `/login?role=candidate&email=${encodeURIComponent(data.email)}&registered=true${
+        `/verify-email?email=${encodeURIComponent(data.email)}&role=candidate&name=${encodeURIComponent(data.fullName)}${
           redirectParam ? `&redirect=${encodeURIComponent(redirectParam)}` : '&redirect=/candidate/profile/setup'
         }`,
         { replace: true }
@@ -205,9 +205,9 @@ const SignUpPage = () => {
         role: 'recruiter',
       });
 
-      // Redirect to login page and preserve forward destination
+      // Whenever anyone registers, email verification is strictly required
       navigate(
-        `/login?role=recruiter&email=${encodeURIComponent(data.email.trim().toLowerCase())}&registered=true${
+        `/verify-email?email=${encodeURIComponent(data.email.trim().toLowerCase())}&role=recruiter&name=${encodeURIComponent(data.fullName)}&company=${encodeURIComponent(data.companyName)}${
           redirectParam ? `&redirect=${encodeURIComponent(redirectParam)}` : '&redirect=/admin/dashboard'
         }`,
         { replace: true }
@@ -289,11 +289,6 @@ const SignUpPage = () => {
           <>
             {/* Heading */}
             <div className="space-y-1.5 mb-5">
-              <div className="flex items-center gap-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-brand-pink bg-rose-50 px-2.5 py-0.5 rounded-full border border-rose-200/70 shadow-2xs">
-                  {activeTab === 'recruiter' ? 'Step 1 of 5 — Casting Director Registration' : 'Candidate Registration'}
-                </span>
-              </div>
               <h2 className="text-2xl sm:text-3xl font-bold font-serif text-neutral-950 tracking-tight">
                 {activeTab === 'recruiter' ? 'Register as Company / Casting Director' : 'Register as Candidate'}
               </h2>

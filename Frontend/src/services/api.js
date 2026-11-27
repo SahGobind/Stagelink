@@ -44,6 +44,18 @@ export async function apiRequest(endpoint, options = {}) {
       headers,
       signal: options.signal || controller.signal,
     });
+
+    // Automatic 401 Unauthorized handling:
+    // If backend reports token is invalid/expired, purge stale token and signal session expiry
+    if (res.status === 401 && token) {
+      if (!cleanEndpoint.includes('/login') && !cleanEndpoint.includes('/register')) {
+        localStorage.removeItem('starcast_jwt_token');
+        if (typeof window !== 'undefined') {
+          window.dispatchEvent(new CustomEvent('starcast_unauthorized'));
+        }
+      }
+    }
+
     return res;
   } finally {
     clearTimeout(timeoutId);

@@ -41,14 +41,20 @@ def extract_user_context(request):
             "user_doc": auth_user
         }
     
-    # Fallback to query parameters or body for test harnesses
-    role = (
+    # Fallback for unauthenticated requests (e.g. public inquiries or contact form tickets)
+    # Strictly forbid privileged support staff or administrative roles without cryptographic token
+    raw_role = (
         request.query_params.get("role")
         or request.data.get("sender_role")
         or request.data.get("operator_role")
         or request.data.get("role")
-        or "candidate"
+        or "guest"
     )
+    sanitized_role = str(raw_role).lower()
+    if sanitized_role in SUPPORT_STAFF_ROLES:
+        # Prevent privilege escalation/spoofing on unauthenticated requests
+        sanitized_role = "guest"
+
     user_id = (
         request.query_params.get("user_id")
         or request.data.get("sender_id")
@@ -61,14 +67,14 @@ def extract_user_context(request):
         or request.data.get("sender_name")
         or request.data.get("operator_name")
         or request.data.get("actor_name")
-        or "User"
+        or "Guest"
     )
     return {
         "is_authenticated": False,
         "id": user_id,
         "email": request.data.get("user_email") or "",
         "fullName": user_name,
-        "role": str(role).lower(),
+        "role": sanitized_role,
         "user_doc": None
     }
 
@@ -86,6 +92,12 @@ class SupportTicketListCreateView(APIView):
         role = ctx["role"]
         user_id = ctx["id"]
         user_name = ctx["fullName"]
+
+        if role in SUPPORT_STAFF_ROLES and not ctx["is_authenticated"]:
+            return Response(
+                {"error": "Authentication required to access support staff ticket queues.", "code": "AUTHENTICATION_REQUIRED"},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
 
         status_filter = request.query_params.get("status", "").lower()
         user_type_filter = request.query_params.get("user_type", "").lower()
@@ -208,6 +220,12 @@ class SupportTicketDetailView(APIView):
         user_id = ctx["id"]
         user_name = ctx["fullName"]
 
+        if role in SUPPORT_STAFF_ROLES and not ctx["is_authenticated"]:
+            return Response(
+                {"error": "Authentication required to access support staff ticket queues.", "code": "AUTHENTICATION_REQUIRED"},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
+
         try:
             ticket = repository.find_ticket_by_id(ticket_id)
             if not ticket:
@@ -251,10 +269,10 @@ class SupportTicketDetailView(APIView):
         user_id = ctx["id"]
         operator_name = ctx["fullName"] or request.data.get("operator_name", "Support Staff")
 
-        if role not in SUPPORT_STAFF_ROLES:
+        if not ctx["is_authenticated"] or role not in SUPPORT_STAFF_ROLES:
             return Response(
                 {"error": "Forbidden: Only authorized support staff can update ticket properties."},
-                status=status.HTTP_403_FORBIDDEN,
+                status=status.HTTP_401_UNAUTHORIZED if not ctx["is_authenticated"] else status.HTTP_403_FORBIDDEN,
             )
 
         try:
@@ -455,10 +473,10 @@ class SupportTicketInternalNoteView(APIView):
         user_id = ctx["id"]
         author_name = ctx["fullName"] or request.data.get("author_name", "Support Staff")
 
-        if role not in SUPPORT_STAFF_ROLES:
+        if not ctx["is_authenticated"] or role not in SUPPORT_STAFF_ROLES:
             return Response(
                 {"error": "Forbidden: Internal notes can only be viewed and added by authorized support staff."},
-                status=status.HTTP_403_FORBIDDEN,
+                status=status.HTTP_401_UNAUTHORIZED if not ctx["is_authenticated"] else status.HTTP_403_FORBIDDEN,
             )
 
         try:
@@ -529,13 +547,13 @@ class SupportTicketAssignView(APIView):
         role = ctx["role"]
         actor_name = ctx["fullName"] or "Support Lead"
 
-        if role not in SUPPORT_MGMT_ROLES and role != "operations":
+        if not ctx["is_authenticated"] or (role not in SUPPORT_MGMT_ROLES and role != "operations"):
             return Response(
                 {
                     "error": "Forbidden: Only Support Lead or Super Admin can assign or reassign tickets.",
                     "code": "ASSIGN_FORBIDDEN",
                 },
-                status=status.HTTP_403_FORBIDDEN,
+                status=status.HTTP_401_UNAUTHORIZED if not ctx["is_authenticated"] else status.HTTP_403_FORBIDDEN,
             )
 
         try:
@@ -579,10 +597,10 @@ class SupportTicketEscalateView(APIView):
         user_id = ctx["id"]
         actor_name = ctx["fullName"] or "Support Agent"
 
-        if role not in SUPPORT_STAFF_ROLES:
+        if not ctx["is_authenticated"] or role not in SUPPORT_STAFF_ROLES:
             return Response(
-                {"error": "Forbidden: Only support staff can escalate tickets."},
-                status=status.HTTP_403_FORBIDDEN,
+                {"error": "Forbidden: Only authorized support staff can escalate tickets."},
+                status=status.HTTP_401_UNAUTHORIZED if not ctx["is_authenticated"] else status.HTTP_403_FORBIDDEN,
             )
 
         try:
@@ -637,6 +655,12 @@ class SupportCustomerContextView(APIView):
         user_id = ctx["id"]
         user_name = ctx["fullName"]
 
+        if role in SUPPORT_STAFF_ROLES and not ctx["is_authenticated"]:
+            return Response(
+                {"error": "Authentication required to access support staff ticket queues.", "code": "AUTHENTICATION_REQUIRED"},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
+
         if role not in SUPPORT_STAFF_ROLES:
             return Response(
                 {"error": "Forbidden: Customer context is only accessible to authorized support staff."},
@@ -682,13 +706,13 @@ class SupportTeamView(APIView):
         ctx = extract_user_context(request)
         role = ctx["role"]
 
-        if role not in SUPPORT_MGMT_ROLES and role != "operations":
+        if not ctx["is_authenticated"] or (role not in SUPPORT_MGMT_ROLES and role != "operations"):
             return Response(
                 {
-                    "error": "Forbidden: Support Agents cannot view team administration or workload metrics.",
+                    "error": "Forbidden: Only authenticated Support Lead or Super Admin can view team administration or workload metrics.",
                     "code": "TEAM_MGMT_FORBIDDEN",
                 },
-                status=status.HTTP_403_FORBIDDEN,
+                status=status.HTTP_401_UNAUTHORIZED if not ctx["is_authenticated"] else status.HTTP_403_FORBIDDEN,
             )
 
         try:
@@ -781,6 +805,12 @@ class SupportMetricsView(APIView):
         role = ctx["role"]
         user_id = ctx["id"]
         user_name = ctx["fullName"]
+
+        if role in SUPPORT_STAFF_ROLES and not ctx["is_authenticated"]:
+            return Response(
+                {"error": "Authentication required to access support staff ticket queues.", "code": "AUTHENTICATION_REQUIRED"},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
 
         if role not in SUPPORT_STAFF_ROLES:
             return Response(

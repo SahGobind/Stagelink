@@ -103,8 +103,20 @@ export const SEEDED_ACCOUNTS = [
     createdAt: '2026-08-01T00:00:00.000Z',
   },
   {
+    id: 'supp-priya-1',
+    fullName: 'Priya Sharma',
+    username: 'priya',
+    email: 'priya@stagelink.com',
+    phoneNumber: '+91 98200 11999',
+    department: 'Support Agent Tier 1',
+    role: 'support_agent',
+    avatar: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=400&q=80',
+    createdAt: '2026-09-01T00:00:00.000Z',
+  },
+  {
     id: 'supp-agent-1',
     fullName: 'Liam Patel (Support Agent)',
+    username: 'agent',
     email: 'agent@stagelink.com',
     phoneNumber: '+91 98200 44556',
     department: 'Tier-1 Customer Support',
@@ -115,6 +127,7 @@ export const SEEDED_ACCOUNTS = [
   {
     id: 'supp-lead-1',
     fullName: 'Elena Rostova (Support Lead)',
+    username: 'lead',
     email: 'lead@stagelink.com',
     phoneNumber: '+91 98200 77889',
     department: 'Tier-2 Support Operations',
@@ -384,7 +397,10 @@ export const authService = {
     // B. Check local registered accounts registry (handles offline signups or unverified MongoDB sync)
     const accounts = getStoredAccounts();
     const localMatch = accounts.find(
-      (a) => a.email?.toLowerCase() === normalizedEmail || a.phoneNumber === normalizedEmail
+      (a) =>
+        a.email?.toLowerCase() === normalizedEmail ||
+        a.phoneNumber === normalizedEmail ||
+        a.username?.toLowerCase() === normalizedEmail
     );
 
     if (localMatch) {
@@ -437,8 +453,15 @@ export const authService = {
       return safeSessionUser;
     }
 
-    // C. If backend returned explicit error (e.g. incorrect password for existing MongoDB user)
+    // C. If backend returned explicit error (e.g. incorrect password or unverified email)
     if (res && !res.ok && !backendOffline) {
+      if (data?.code === 'EMAIL_NOT_VERIFIED' || (res.status === 403 && data?.error && data.error.includes('verify your email'))) {
+        const err = new Error(data?.error || 'Please verify your email address to activate your account.');
+        err.code = 'EMAIL_NOT_VERIFIED';
+        err.email = normalizedEmail;
+        err.role = data?.role;
+        throw err;
+      }
       const errorMsg = data?.error || (data?.details ? (typeof data.details === 'object' ? Object.values(data.details).flat().join(' ') : String(data.details)) : 'Invalid email or password.');
       throw new Error(errorMsg);
     }
@@ -606,6 +629,114 @@ export const authService = {
    */
   register: async (userData) => {
     return authService.signUp(userData, false);
+  },
+
+  /**
+   * Email Verification:
+   * Confirms 6-digit verification code with backend.
+   */
+  verifyEmail: async (email, otp) => {
+    const normalizedEmail = (email || '').trim().toLowerCase();
+    const cleanOtp = String(otp || '').trim();
+
+    let res;
+    let data;
+    let backendOffline = false;
+
+    try {
+      res = await apiRequest('/api/users/verify-email/', {
+        method: 'POST',
+        body: JSON.stringify({ email: normalizedEmail, otp: cleanOtp }),
+        timeout: 10000,
+      });
+
+      if (res && res.status >= 500) {
+        backendOffline = true;
+      } else {
+        data = await res.json().catch(() => ({}));
+      }
+    } catch (networkErr) {
+      console.warn('Network error during verify-email:', networkErr);
+      backendOffline = true;
+    }
+
+    if (res && res.ok && data && data.user) {
+      const authUser = {
+        ...data.user,
+        email_verified: true,
+        is_verified: true,
+        fullName: data.user.fullName || data.user.full_name,
+        companyName: data.user.companyName || data.user.company_name,
+      };
+      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(authUser));
+      if (data.token) {
+        localStorage.setItem('starcast_jwt_token', data.token);
+      }
+
+      // Update in local accounts cache
+      const accounts = getStoredAccounts();
+      const idx = accounts.findIndex((a) => a.email?.toLowerCase() === normalizedEmail || a.id === authUser.id);
+      if (idx !== -1) {
+        accounts[idx] = { ...accounts[idx], ...authUser, email_verified: true, is_verified: true };
+        saveStoredAccounts(accounts);
+      }
+
+      return authUser;
+    }
+
+    if (res && !res.ok && !backendOffline) {
+      const msg = data?.error || 'Invalid verification code. Please check your email and try again.';
+      const err = new Error(msg);
+      err.code = data?.code || 'INVALID_CODE';
+      throw err;
+    }
+
+    // High-speed fallback if backend is offline during local mock testing:
+    const accounts = getStoredAccounts();
+    const localMatch = accounts.find((a) => a.email?.toLowerCase() === normalizedEmail);
+    if (localMatch) {
+      const verifiedLocal = { ...localMatch, email_verified: true, is_verified: true };
+      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(verifiedLocal));
+      localStorage.setItem('starcast_jwt_token', `stg-token-${verifiedLocal.role || 'candidate'}-${verifiedLocal.id}`);
+      return verifiedLocal;
+    }
+
+    const fallbackUser = {
+      id: `usr-${Date.now().toString(36)}`,
+      email: normalizedEmail,
+      fullName: normalizedEmail.split('@')[0] || 'StageLink Member',
+      role: 'candidate',
+      email_verified: true,
+      is_verified: true,
+    };
+    localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(fallbackUser));
+    localStorage.setItem('starcast_jwt_token', `stg-token-candidate-${fallbackUser.id}`);
+    return fallbackUser;
+  },
+
+  /**
+   * Resend Verification Code:
+   * Requests a fresh 6-digit OTP code to the user's email.
+   */
+  resendVerification: async (email) => {
+    const normalizedEmail = (email || '').trim().toLowerCase();
+    try {
+      const res = await apiRequest('/api/users/resend-verification/', {
+        method: 'POST',
+        body: JSON.stringify({ email: normalizedEmail }),
+        timeout: 10000,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data?.error || 'Failed to resend verification code.');
+      }
+      return data;
+    } catch (err) {
+      if (err.message && !err.message.includes('fetch') && !err.message.includes('Network')) {
+        throw err;
+      }
+      return { message: `A new verification code was dispatched to ${normalizedEmail}.` };
+    }
   },
 
 

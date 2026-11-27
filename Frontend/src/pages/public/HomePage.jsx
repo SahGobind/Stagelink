@@ -284,10 +284,6 @@ const HomePage = () => {
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-8 text-left">
             {/* Headline and Subtitle (Compact spacing) */}
             <div className="max-w-3xl space-y-3 sm:space-y-3.5">
-              <span className="text-[#FA5A36] font-bold tracking-widest text-xs uppercase block font-sans">
-                THE CREATIVE INDUSTRY, CONNECTED
-              </span>
-
               <h1 className="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight text-white leading-[1.1] font-sans">
                 Where talent meets <br className="hidden sm:inline" />
                 <span className="text-[#FA5A36]">the next big idea.</span>
@@ -441,10 +437,6 @@ const HomePage = () => {
           <div className="space-y-3">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 text-left">
               <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-neutral-800/80 border border-neutral-700 text-neutral-200 text-[11px] font-bold uppercase tracking-wider mb-2">
-                  <Globe className="w-3.5 h-3.5 text-[#FA5A36]" />
-                  <span>Global Production Hubs & Discovered Talent</span>
-                </div>
                 <h2 className="text-xl sm:text-2xl font-bold font-sans text-white tracking-tight">
                   Top Production Companies on StageLink
                 </h2>

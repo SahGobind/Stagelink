@@ -17,7 +17,11 @@ const RoleBasedRoute = ({
   }
 
   if (!isAuthenticated || !user) {
-    const target = location.pathname.startsWith('/admin') ? '/admin' : '/login';
+    const target = location.pathname.startsWith('/support')
+      ? '/support/login'
+      : location.pathname.startsWith('/admin')
+      ? '/admin'
+      : '/login';
     return <Navigate to={target} state={{ from: location }} replace />;
   }
 
@@ -25,7 +29,7 @@ const RoleBasedRoute = ({
 
   // 1. Role validation (Super Admin has root clearance for administrative paths)
   if (allowedRoles.length > 0) {
-    const roleMatches = allowedRoles.includes(currentRole) || (isSuperAdmin && allowedRoles.includes('admin'));
+    const roleMatches = allowedRoles.includes(currentRole) || (isSuperAdmin && (allowedRoles.includes('admin') || allowedRoles.includes('recruiter')));
     if (!roleMatches) {
       if (currentRole === 'candidate' || currentRole === 'talent') {
         return <Navigate to="/candidate/dashboard" replace />;
@@ -35,6 +39,9 @@ const RoleBasedRoute = ({
       }
       if (currentRole === 'operations') {
         return <Navigate to="/admin/operations/support" replace />;
+      }
+      if (currentRole === 'support_agent' || currentRole === 'support_lead') {
+        return <Navigate to="/support/dashboard" replace />;
       }
       return <Navigate to="/unauthorized" replace />;
     }

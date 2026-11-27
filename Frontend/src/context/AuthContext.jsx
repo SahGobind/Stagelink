@@ -54,9 +54,19 @@ export const AuthProvider = ({ children }) => {
       });
 
     return () => {
-      isSubscribed = false;
+       isSubscribed = false;
     };
   }, [user]);
+
+  // Synchronize on global unauthorized event (e.g. token expired / invalidated by server)
+  useEffect(() => {
+    const handleUnauthorized = () => {
+      setUser(null);
+      setPermissions([]);
+    };
+    window.addEventListener('starcast_unauthorized', handleUnauthorized);
+    return () => window.removeEventListener('starcast_unauthorized', handleUnauthorized);
+  }, []);
 
   const login = useCallback(async (email, password) => {
     setLoading(true);
@@ -86,6 +96,28 @@ export const AuthProvider = ({ children }) => {
 
   const register = useCallback(async (userData) => {
     return await authService.register(userData);
+  }, []);
+
+  const verifyEmail = useCallback(async (email, otp) => {
+    setLoading(true);
+    try {
+      const verifiedUser = await authService.verifyEmail(email, otp);
+      setUser(verifiedUser);
+      const fallbackPerms = DEFAULT_ROLE_PERMISSIONS[verifiedUser?.role] || [];
+      setPermissions(fallbackPerms);
+      authService.fetchPermissions().then((data) => {
+        if (data && Array.isArray(data.permissions)) {
+          setPermissions(data.permissions);
+        }
+      }).catch(() => { });
+      return verifiedUser;
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  const resendVerification = useCallback(async (email) => {
+    return await authService.resendVerification(email);
   }, []);
 
   const logout = useCallback(async () => {
@@ -148,6 +180,8 @@ export const AuthProvider = ({ children }) => {
       login,
       signUp,
       register,
+      verifyEmail,
+      resendVerification,
       logout,
       updateUser,
       setRecruiterSession,
@@ -168,6 +202,8 @@ export const AuthProvider = ({ children }) => {
       login,
       signUp,
       register,
+      verifyEmail,
+      resendVerification,
       logout,
       updateUser,
       setRecruiterSession,

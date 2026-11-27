@@ -32,6 +32,7 @@ import {
   saveCustomOpportunity,
 } from '../../utils/paymentAccess';
 import { authService } from '../../services/authService';
+import { useAuth } from '../../context/AuthContext';
 
 const DEFAULT_OPPORTUNITY = {
   id: 'opp-demo-casting',
@@ -62,6 +63,7 @@ const POPULAR_BANKS = [
 const PaymentPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { isAuthenticated, user } = useAuth();
 
   // Retrieve opportunity from navigation state, sessionStorage, or fallback
   const [opportunity] = useState(() => {
@@ -143,6 +145,11 @@ const PaymentPage = () => {
     e.preventDefault();
     setErrorMsg('');
     setInfoNotice('');
+
+    if (!isAuthenticated) {
+      navigate('/login', { state: { from: location.pathname } });
+      return;
+    }
 
     if (!agreeTerms) {
       setErrorMsg('Please accept the publication terms to proceed.');

@@ -90,6 +90,8 @@ const SupportHelpPage = lazy(() => import('../pages/support/SupportHelpPage'));
 const SupportTeamPage = lazy(() => import('../pages/support/SupportTeamPage'));
 const SupportTeamReportsPage = lazy(() => import('../pages/support/SupportTeamReportsPage'));
 const SupportTeamSettingsPage = lazy(() => import('../pages/support/SupportTeamSettingsPage'));
+const SupportCustomersPage = lazy(() => import('../pages/support/SupportCustomersPage'));
+const SupportProfilePage = lazy(() => import('../pages/support/SupportProfilePage'));
 
 // Lazy-Loaded Error Pages
 const NotFoundPage = lazy(() => import('../pages/errors/NotFoundPage'));
@@ -113,11 +115,50 @@ const AppRouter = () => {
           <Route path="/casting-calls" element={<OpportunitiesPage />} />
           <Route path="/opportunities/:id" element={<OpportunityDetailsPage />} />
           <Route path="/casting-calls/:id" element={<OpportunityDetailsPage />} />
-          <Route path="/post-job" element={<PostJobPage />} />
-          <Route path="/announce-work" element={<PostJobPage />} />
-          <Route path="/payment" element={<PaymentPage />} />
-          <Route path="/payment/callback" element={<PaymentCallbackPage />} />
-          <Route path="/escrow-payment" element={<PaymentPage />} />
+          <Route
+            path="/post-job"
+            element={
+              <ProtectedRoute redirectTo="/login?redirect=/post-job">
+                <RoleBasedRoute allowedRoles={['recruiter', 'admin', 'super_admin']}>
+                  <PostJobPage />
+                </RoleBasedRoute>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/announce-work"
+            element={
+              <ProtectedRoute redirectTo="/login?redirect=/announce-work">
+                <RoleBasedRoute allowedRoles={['recruiter', 'admin', 'super_admin']}>
+                  <PostJobPage />
+                </RoleBasedRoute>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/payment"
+            element={
+              <ProtectedRoute redirectTo="/login?redirect=/payment">
+                <PaymentPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/payment/callback"
+            element={
+              <ProtectedRoute redirectTo="/login">
+                <PaymentCallbackPage />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/escrow-payment"
+            element={
+              <ProtectedRoute redirectTo="/login?redirect=/escrow-payment">
+                <PaymentPage />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/design-system" element={<DesignSystemPage />} />
           <Route path="/talent" element={<Navigate to="/admin/talent" replace />} />
           <Route path="/discover-talent" element={<Navigate to="/admin/talent" replace />} />
@@ -210,7 +251,14 @@ const AppRouter = () => {
           <Route path="dashboard" element={<AdminDashboardPage />} />
 
           {/* Module 02: User Management */}
-          <Route path="users" element={<UsersPage />} />
+          <Route
+            path="users"
+            element={
+              <RoleBasedRoute allowedRoles={['super_admin', 'admin']}>
+                <UsersPage />
+              </RoleBasedRoute>
+            }
+          />
 
           {/* Module 03: Artists & Talent */}
           <Route path="artists" element={<ArtistsManagementPage />} />
@@ -249,10 +297,24 @@ const AppRouter = () => {
           <Route path="applications" element={<AdminApplicationsPage />} />
 
           {/* Module 07: Payments & Transactions */}
-          <Route path="payments" element={<PaymentsPage />} />
+          <Route
+            path="payments"
+            element={
+              <RoleBasedRoute allowedRoles={['super_admin', 'admin', 'operations']}>
+                <PaymentsPage />
+              </RoleBasedRoute>
+            }
+          />
 
           {/* Module 08: Verification & Approvals */}
-          <Route path="verifications" element={<VerificationsPage />} />
+          <Route
+            path="verifications"
+            element={
+              <RoleBasedRoute allowedRoles={['super_admin', 'admin', 'operations']}>
+                <VerificationsPage />
+              </RoleBasedRoute>
+            }
+          />
 
           {/* Module 09: Support Management */}
           <Route path="support" element={<OperationsSupportDashboardPage />} />
@@ -260,23 +322,79 @@ const AppRouter = () => {
           <Route path="operations/support" element={<OperationsSupportDashboardPage />} />
 
           {/* Module 10: Notifications & CMS */}
-          <Route path="notifications" element={<NotificationsCMSPage />} />
+          <Route
+            path="notifications"
+            element={
+              <RoleBasedRoute allowedRoles={['super_admin', 'admin', 'operations']}>
+                <NotificationsCMSPage />
+              </RoleBasedRoute>
+            }
+          />
           <Route path="messages" element={<AdminMessagesPage />} />
 
           {/* Module 11: Analytics & Reports */}
-          <Route path="analytics" element={<AnalyticsPage />} />
+          <Route
+            path="analytics"
+            element={
+              <RoleBasedRoute allowedRoles={['super_admin', 'admin', 'operations']}>
+                <AnalyticsPage />
+              </RoleBasedRoute>
+            }
+          />
 
           {/* Module 12: Roles & Permissions */}
-          <Route path="permissions" element={<RolesPermissionsPage />} />
-          <Route path="roles" element={<RolesPermissionsPage />} />
+          <Route
+            path="permissions"
+            element={
+              <RoleBasedRoute allowedRoles={['super_admin', 'admin']}>
+                <RolesPermissionsPage />
+              </RoleBasedRoute>
+            }
+          />
+          <Route
+            path="roles"
+            element={
+              <RoleBasedRoute allowedRoles={['super_admin', 'admin']}>
+                <RolesPermissionsPage />
+              </RoleBasedRoute>
+            }
+          />
 
           {/* Module 13: Activity Logs */}
-          <Route path="activity-logs" element={<ActivityLogsPage />} />
-          <Route path="audit-logs" element={<ActivityLogsPage />} />
+          <Route
+            path="activity-logs"
+            element={
+              <RoleBasedRoute allowedRoles={['super_admin', 'admin']}>
+                <ActivityLogsPage />
+              </RoleBasedRoute>
+            }
+          />
+          <Route
+            path="audit-logs"
+            element={
+              <RoleBasedRoute allowedRoles={['super_admin', 'admin']}>
+                <ActivityLogsPage />
+              </RoleBasedRoute>
+            }
+          />
 
           {/* Module 14: Platform Settings */}
-          <Route path="settings" element={<AdminSettingsPage />} />
-          <Route path="security" element={<AdminSettingsPage />} />
+          <Route
+            path="settings"
+            element={
+              <RoleBasedRoute allowedRoles={['super_admin', 'admin']}>
+                <AdminSettingsPage />
+              </RoleBasedRoute>
+            }
+          />
+          <Route
+            path="security"
+            element={
+              <RoleBasedRoute allowedRoles={['super_admin', 'admin']}>
+                <AdminSettingsPage />
+              </RoleBasedRoute>
+            }
+          />
           <Route path="access-control" element={<Navigate to="/admin/permissions" replace />} />
         </Route>
 
@@ -293,7 +411,10 @@ const AppRouter = () => {
         >
           <Route index element={<Navigate to="dashboard" replace />} />
           <Route path="dashboard" element={<SupportDashboardPage />} />
-          <Route path="my-tickets" element={<SupportTicketsPage />} />
+          <Route path="my-tickets" element={<Navigate to="/support/dashboard" replace />} />
+          <Route path="all-tickets" element={<SupportTicketsPage />} />
+          <Route path="customers" element={<SupportCustomersPage />} />
+          <Route path="profile" element={<SupportProfilePage />} />
           <Route path="tickets" element={<SupportTicketsPage />} />
           <Route path="tickets/:id" element={<SupportTicketDetailPage />} />
           <Route path="assigned" element={<SupportTicketsPage />} />

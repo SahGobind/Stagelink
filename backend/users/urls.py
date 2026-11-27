@@ -2,6 +2,8 @@ from django.urls import path
 from .views import (
     UserListView,
     UserRegisterView,
+    UserVerifyEmailView,
+    UserResendVerificationView,
     UserLoginView,
     UserProfileView,
     UserProfilePublishView,
@@ -32,6 +34,8 @@ urlpatterns = [
     path('admin/settings/', AdminPlatformSettingsView.as_view(), name='admin-platform-settings'),
     path('admin/cms/', AdminCMSView.as_view(), name='admin-platform-cms'),
     path('register/', UserRegisterView.as_view(), name='user-register'),
+    path('verify-email/', UserVerifyEmailView.as_view(), name='user-verify-email'),
+    path('resend-verification/', UserResendVerificationView.as_view(), name='user-resend-verification'),
     path('login/', UserLoginView.as_view(), name='user-login'),
     path('password/change/', UserPasswordChangeView.as_view(), name='user-password-change'),
     path('profile/', UserProfileView.as_view(), name='user-profile'),

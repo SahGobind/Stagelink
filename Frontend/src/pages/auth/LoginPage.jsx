@@ -34,6 +34,7 @@ const loginSchema = z.object({
 const LoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [serverError, setServerError] = useState('');
+  const [unverifiedEmail, setUnverifiedEmail] = useState('');
   const [loading, setLoading] = useState(false);
 
   const { login } = useAuth();
@@ -91,6 +92,7 @@ const LoginPage = () => {
 
   const onSubmit = async (data) => {
     setServerError('');
+    setUnverifiedEmail('');
     setLoading(true);
     try {
       const loggedUser = await login(data.email, data.password);
@@ -122,7 +124,12 @@ const LoginPage = () => {
 
       navigate(targetPath, { replace: true });
     } catch (err) {
-      setServerError(err.message || 'Invalid email or password. Please verify your credentials.');
+      if (err.code === 'EMAIL_NOT_VERIFIED' || (err.message && err.message.toLowerCase().includes('verify your email'))) {
+        setUnverifiedEmail(data.email);
+        setServerError('Your email address has not been verified yet. Please enter the 6-digit OTP code sent to your email.');
+      } else {
+        setServerError(err.message || 'Invalid email or password. Please verify your credentials.');
+      }
     } finally {
       setLoading(false);
     }
@@ -203,9 +210,21 @@ const LoginPage = () => {
 
         {/* Server / Validation Error */}
         {serverError && (
-          <div className="mb-4 p-3 bg-red-50 border border-red-200 text-brand-error rounded-xl text-xs font-medium flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0" />
-            <span>{serverError}</span>
+          <div className="mb-4 p-3.5 bg-red-50 border border-red-200 text-brand-error rounded-2xl text-xs font-medium space-y-2">
+            <div className="flex items-start gap-2">
+              <AlertCircle className="w-4 h-4 shrink-0 text-red-500 mt-0.5" />
+              <span>{serverError}</span>
+            </div>
+            {unverifiedEmail && (
+              <div className="pt-1 pl-6">
+                <Link
+                  to={`/verify-email?email=${encodeURIComponent(unverifiedEmail)}&role=${userType}`}
+                  className="inline-flex items-center gap-1 font-bold text-[#E91E63] hover:underline"
+                >
+                  <span>Click here to enter OTP and verify your email now &rarr;</span>
+                </Link>
+              </div>
+            )}
           </div>
         )}
 

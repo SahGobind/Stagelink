@@ -199,7 +199,7 @@ const CURRENCIES = [
 const PostJobPage = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const { user } = useAuth();
+  const { user, isAuthenticated } = useAuth();
 
   // Initial defaults matching the target mockup
   const initialCompany =
@@ -381,6 +381,14 @@ const PostJobPage = () => {
       return;
     }
 
+    if (!isAuthenticated) {
+      setToastMessage('Authentication required to announce work. Redirecting to login...');
+      setTimeout(() => {
+        navigate('/login', { state: { from: location.pathname } });
+      }, 800);
+      return;
+    }
+
     setIsSubmitting(true);
 
     const currencyObj = CURRENCIES.find((c) => c.code === selectedCurrency) || CURRENCIES[0];
@@ -527,6 +535,9 @@ const PostJobPage = () => {
       description:
         requirements.trim() ||
         `Production requirement announced by ${productionCompany} for ${productionType}. Open for casting submissions.`,
+      recruiterId: user?.id || 'rec-marcus',
+      recruiter_id: user?.id || 'rec-marcus',
+      recruiterEmail: user?.email || '',
       coverImage: fallbackCover,
       coverPosterUrl: fallbackCover,
       status: 'published',

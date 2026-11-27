@@ -1,32 +1,87 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useSearchParams, useNavigate, Link } from 'react-router-dom';
-import { Mail, CheckCircle2, ArrowRight, ShieldAlert, Sparkles, Building2, RefreshCw } from 'lucide-react';
+import {
+  Mail,
+  CheckCircle2,
+  ArrowRight,
+  ShieldCheck,
+  Building2,
+  RefreshCw,
+  AlertCircle,
+  User,
+  Sparkles,
+} from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
-import { authService } from '../../services/authService';
 
 const EmailVerificationPage = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { verifyEmail, resendVerification } = useAuth();
 
-  const email = searchParams.get('email') || 'recruiter@stagelink.com';
-  const name = searchParams.get('name') || 'Production Recruiter';
-  const company = searchParams.get('company') || 'Production Studio';
+  const email = (searchParams.get('email') || '').trim();
+  const role = searchParams.get('role') || 'candidate';
+  const name = searchParams.get('name') || (role === 'recruiter' ? 'Production Recruiter' : 'Artist');
+  const company = searchParams.get('company') || '';
+  const redirectParam = searchParams.get('redirect');
 
   const [otp, setOtp] = useState(['', '', '', '', '', '']);
   const [isVerifying, setIsVerifying] = useState(false);
+  const [isResending, setIsResending] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
   const [resendStatus, setResendStatus] = useState('');
+  const [countdown, setCountdown] = useState(30);
+  const [canResend, setCanResend] = useState(false);
+  const [verifiedSuccess, setVerifiedSuccess] = useState(false);
+
+  // Countdown timer for resending verification code
+  useEffect(() => {
+    let timer;
+    if (countdown > 0) {
+      timer = setTimeout(() => setCountdown((prev) => prev - 1), 1000);
+    } else {
+      setCanResend(true);
+    }
+    return () => clearTimeout(timer);
+  }, [countdown]);
 
   const handleOtpChange = (index, value) => {
-    if (value.length > 1) value = value.slice(-1);
+    // Only accept numeric characters
+    const cleanVal = value.replace(/[^0-9]/g, '');
+    if (cleanVal.length > 1) {
+      handlePastedDigits(cleanVal);
+      return;
+    }
+
     const updated = [...otp];
-    updated[index] = value;
+    updated[index] = cleanVal;
     setOtp(updated);
+    setErrorMessage('');
 
     // Auto-focus next input
-    if (value && index < 5) {
+    if (cleanVal && index < 5) {
       const nextInput = document.getElementById(`otp-input-${index + 1}`);
       if (nextInput) nextInput.focus();
+    }
+  };
+
+  const handlePastedDigits = (pastedStr) => {
+    const digits = pastedStr.replace(/[^0-9]/g, '').slice(0, 6).split('');
+    const updated = [...otp];
+    digits.forEach((d, i) => {
+      if (i < 6) updated[i] = d;
+    });
+    setOtp(updated);
+    setErrorMessage('');
+    const nextIdx = Math.min(digits.length, 5);
+    const nextEl = document.getElementById(`otp-input-${nextIdx}`);
+    if (nextEl) nextEl.focus();
+  };
+
+  const handlePaste = (e) => {
+    e.preventDefault();
+    const pasted = e.clipboardData.getData('text');
+    if (pasted) {
+      handlePastedDigits(pasted);
     }
   };
 
@@ -37,157 +92,227 @@ const EmailVerificationPage = () => {
     }
   };
 
-  const redirectParam = searchParams.get('redirect');
-
   const handleVerify = async (e) => {
     if (e) e.preventDefault();
+    const fullCode = otp.join('').trim();
+
+    if (fullCode.length !== 6) {
+      setErrorMessage('Please enter the complete 6-digit verification code.');
+      return;
+    }
+
+    if (!email) {
+      setErrorMessage('Missing email address. Please sign up or log in again.');
+      return;
+    }
+
+    setErrorMessage('');
     setIsVerifying(true);
 
     try {
-      // Simulate verification latency
-      await new Promise((r) => setTimeout(r, 600));
+      const verifiedUser = await verifyEmail(email, fullCode);
+      setVerifiedSuccess(true);
 
-      // Ensure session is set or re-login if needed
-      const currentUser = authService.getCurrentUser();
-      if (!currentUser || currentUser.email !== email) {
-        try {
-          await login(email, 'StageLink2026!');
-        } catch {
-          // If custom password was used during signup, user is redirected to login or stays logged in
-        }
-      }
+      const targetPath =
+        redirectParam ||
+        (verifiedUser?.role === 'recruiter' || role === 'recruiter'
+          ? '/admin/dashboard'
+          : '/candidate/profile/setup');
 
-      navigate(redirectParam || '/admin/dashboard', {
-        state: { message: `Welcome to StageLink, ${name}! Your studio account is active.` },
-      });
-    } catch {
+      setTimeout(() => {
+        navigate(targetPath, {
+          replace: true,
+          state: {
+            message: `Welcome to StageLink, ${name}! Your email is verified and your account is active.`,
+          },
+        });
+      }, 1200);
+    } catch (err) {
+      setErrorMessage(
+        err.message || 'Verification failed. Please check your 6-digit code or request a new one.'
+      );
+    } finally {
       setIsVerifying(false);
     }
   };
 
-  const handleResend = () => {
-    setResendStatus('Simulated verification code re-dispatched to ' + email);
-    setTimeout(() => setResendStatus(''), 4000);
+  const handleResend = async () => {
+    if (!canResend || isResending || !email) return;
+
+    setIsResending(true);
+    setErrorMessage('');
+    setResendStatus('');
+
+    try {
+      const res = await resendVerification(email);
+      setResendStatus(res?.message || `A fresh 6-digit code was sent to ${email}`);
+      setCountdown(30);
+      setCanResend(false);
+      setOtp(['', '', '', '', '', '']);
+      const firstInput = document.getElementById('otp-input-0');
+      if (firstInput) firstInput.focus();
+    } catch (err) {
+      setErrorMessage(err.message || 'Failed to resend code. Please try again shortly.');
+    } finally {
+      setIsResending(false);
+    }
   };
 
   return (
-    <div className="max-w-xl mx-auto px-4 sm:px-6 text-left">
-      <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-gray-100 space-y-6">
-        {/* Verification Icon Header */}
+    <div className="max-w-xl mx-auto px-4 sm:px-6 text-left py-6">
+      <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-gray-100 space-y-6 relative overflow-hidden">
+        {/* Glow decoration */}
+        <div className="absolute top-0 right-0 w-48 h-48 bg-[#FA5A36]/5 rounded-full blur-3xl pointer-events-none" />
+
+        {/* Verification Header */}
         <div className="flex items-center gap-4 border-b border-gray-100 pb-5">
-          <div className="w-12 h-12 rounded-2xl bg-pink-50 border border-pink-200 text-brand-pink flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-2xl bg-[#fff1ee] border border-[#FA5A36]/20 text-[#FA5A36] flex items-center justify-center shrink-0 shadow-sm">
             <Mail className="w-6 h-6 stroke-[2.2]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-brand-pink bg-pink-50 px-2.5 py-0.5 rounded-full border border-pink-200">
-                Verification Pending
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#FA5A36] bg-[#fff1ee] px-2.5 py-0.5 rounded-full border border-[#FA5A36]/20">
+                Email Verification Required
               </span>
-              <span className="text-[10px] font-mono text-gray-400">Step 1 of 5</span>
+              <span className="text-[10px] font-mono text-gray-400">Step 1 of 2</span>
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold font-serif text-brand-navy">
-              Verify Your Business Email
+            <h1 className="text-xl sm:text-2xl font-bold font-serif text-gray-900 mt-1">
+              {role === 'recruiter' ? 'Verify Your Business Email' : 'Verify Your Email Address'}
             </h1>
           </div>
         </div>
 
-        {/* Studio Identity Card */}
-        <div className="p-4 rounded-2xl bg-gray-50 border border-gray-200/80 space-y-2">
-          <div className="flex items-center gap-2 text-xs font-bold text-gray-800">
-            <Building2 className="w-4 h-4 text-brand-pink" />
-            <span>{company}</span>
+        {/* Account Details Card */}
+        <div className="p-4 rounded-2xl bg-gray-50/80 border border-gray-200/80 space-y-2 text-xs">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2 font-bold text-gray-800">
+              {role === 'recruiter' ? (
+                <>
+                  <Building2 className="w-4 h-4 text-[#FA5A36]" />
+                  <span>{company || 'Production Studio'}</span>
+                </>
+              ) : (
+                <>
+                  <User className="w-4 h-4 text-[#FA5A36]" />
+                  <span>{name || 'Artist / Candidate'}</span>
+                </>
+              )}
+            </div>
+            <span className="text-[11px] font-mono text-gray-400 capitalize bg-white px-2 py-0.5 rounded-md border border-gray-200">
+              {role}
+            </span>
           </div>
-          <p className="text-xs text-gray-600 leading-relaxed">
-            Account created for <strong className="text-gray-900 font-bold">{name}</strong> at{' '}
-            <strong className="text-brand-pink font-semibold">{email}</strong>.
+          <p className="text-gray-600 leading-relaxed">
+            We have sent a 6-digit confirmation code to{' '}
+            <strong className="text-gray-900 font-bold">{email || 'your email'}</strong>. Please enter the
+            code below to verify ownership and activate your StageLink profile.
           </p>
         </div>
 
-        {/* Development Mock Notice */}
-        <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200/90 text-amber-900 space-y-1.5 text-xs">
-          <div className="flex items-center gap-1.5 font-bold text-amber-950">
-            <ShieldAlert className="w-4 h-4 text-amber-600 shrink-0" />
-            <span>Development Mock Functionality Notice</span>
+        {/* Error Alert */}
+        {errorMessage && (
+          <div className="p-3.5 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 flex items-start gap-2.5 animate-fadeIn">
+            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+            <span className="font-medium">{errorMessage}</span>
           </div>
-          <p className="text-[11px] leading-relaxed text-amber-800">
-            Production SMTP / email services and database persistence are not connected. No real email was dispatched. Use the simulated verification below to complete the onboarding workflow.
-          </p>
-        </div>
-
-        {/* Simulated 6-digit Code Entry */}
-        <div className="space-y-3">
-          <label className="block text-xs font-bold text-gray-700">
-            Enter 6-Digit Verification Code (or click instant verify)
-          </label>
-          <div className="flex justify-between gap-2 max-w-sm">
-            {otp.map((digit, idx) => (
-              <input
-                key={idx}
-                id={`otp-input-${idx}`}
-                type="text"
-                inputMode="numeric"
-                maxLength={1}
-                value={digit}
-                onChange={(e) => handleOtpChange(idx, e.target.value)}
-                onKeyDown={(e) => handleKeyDown(idx, e)}
-                placeholder="•"
-                className="w-11 h-12 text-center text-base font-bold font-mono bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:outline-none focus:border-brand-pink focus:ring-2 focus:ring-pink-100 transition-all text-gray-900"
-              />
-            ))}
-          </div>
-        </div>
+        )}
 
         {/* Resend Status Message */}
         {resendStatus && (
-          <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 flex items-center gap-2">
+          <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 flex items-center gap-2.5 animate-fadeIn">
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>{resendStatus}</span>
+            <span className="font-medium">{resendStatus}</span>
+          </div>
+        )}
+
+        {/* Success Banner */}
+        {verifiedSuccess && (
+          <div className="p-4 bg-emerald-50 border-2 border-emerald-400 rounded-2xl text-xs text-emerald-900 flex items-center gap-3 animate-fadeIn">
+            <CheckCircle2 className="w-6 h-6 text-emerald-600 shrink-0" />
+            <div>
+              <p className="font-bold text-sm">Email Verified Successfully!</p>
+              <p className="text-emerald-700">Redirecting to your StageLink dashboard...</p>
+            </div>
+          </div>
+        )}
+
+        {/* 6-digit Code Entry */}
+        {!verifiedSuccess && (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <label className="block text-xs font-bold text-gray-700">
+                Enter 6-Digit Verification Code
+              </label>
+              <span className="text-[11px] text-gray-400">Valid for 15 minutes</span>
+            </div>
+
+            <div className="flex justify-between gap-2 sm:gap-3 max-w-md mx-auto">
+              {otp.map((digit, idx) => (
+                <input
+                  key={idx}
+                  id={`otp-input-${idx}`}
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={1}
+                  value={digit}
+                  onChange={(e) => handleOtpChange(idx, e.target.value)}
+                  onKeyDown={(e) => handleKeyDown(idx, e)}
+                  onPaste={handlePaste}
+                  placeholder="•"
+                  disabled={isVerifying}
+                  className="w-12 h-14 text-center text-xl font-bold font-mono bg-gray-50 border-2 border-gray-200 rounded-2xl focus:bg-white focus:outline-none focus:border-[#FA5A36] focus:ring-4 focus:ring-[#FA5A36]/10 transition-all text-gray-900 shadow-xs"
+                />
+              ))}
+            </div>
           </div>
         )}
 
         {/* Action Buttons */}
-        <div className="space-y-3 pt-2">
-          <button
-            type="button"
-            onClick={handleVerify}
-            disabled={isVerifying}
-            className="w-full py-3.5 px-6 bg-brand-pink hover:bg-rose-700 text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75"
-          >
-            {isVerifying ? (
-              <>
-                <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                <span>Activating Account...</span>
-              </>
-            ) : (
-              <>
-                <span>
-                  {redirectParam === '/post-job'
-                    ? 'Complete Verification & Continue to Post Job'
-                    : 'Complete Verification & Enter Dashboard'}
-                </span>
-                <ArrowRight className="w-4 h-4" />
-              </>
-            )}
-          </button>
-
-          <div className="flex items-center justify-between text-xs pt-1">
+        {!verifiedSuccess && (
+          <div className="space-y-3 pt-2">
             <button
               type="button"
-              onClick={handleResend}
-              className="inline-flex items-center gap-1.5 text-gray-500 hover:text-gray-900 font-semibold cursor-pointer"
+              onClick={handleVerify}
+              disabled={isVerifying || otp.join('').length !== 6}
+              className="w-full py-3.5 px-6 bg-[#FA5A36] hover:bg-[#e04825] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md shadow-[#FA5A36]/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              <RefreshCw className="w-3.5 h-3.5" />
-              <span>Resend Code (Simulated)</span>
+              {isVerifying ? (
+                <>
+                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+                  <span>Verifying Code...</span>
+                </>
+              ) : (
+                <>
+                  <span>Verify Email & Activate Account</span>
+                  <ArrowRight className="w-4 h-4" />
+                </>
+              )}
             </button>
 
-            <Link
-              to="/login?role=recruiter"
-              className="text-brand-pink hover:underline font-bold"
-            >
-              Back to Recruiter Sign In
-            </Link>
+            <div className="flex items-center justify-between text-xs pt-1">
+              <button
+                type="button"
+                onClick={handleResend}
+                disabled={!canResend || isResending}
+                className="inline-flex items-center gap-1.5 text-gray-600 hover:text-gray-900 font-semibold cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${isResending ? 'animate-spin' : ''}`} />
+                <span>
+                  {canResend
+                    ? 'Resend Verification Code'
+                    : `Resend code in ${countdown}s`}
+                </span>
+              </button>
+
+              <Link
+                to={role === 'recruiter' ? '/login?role=recruiter' : '/login'}
+                className="text-[#FA5A36] hover:underline font-bold"
+              >
+                Back to Sign In
+              </Link>
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </div>
   );

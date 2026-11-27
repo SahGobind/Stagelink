@@ -98,6 +98,7 @@ export const supportService = {
   getTickets: async ({
     role = 'candidate',
     userId = '',
+    userName = '',
     status = 'all',
     userType = 'all',
     search = '',
@@ -107,6 +108,7 @@ export const supportService = {
       const params = new URLSearchParams();
       if (role) params.append('role', role);
       if (userId) params.append('user_id', userId);
+      if (userName) params.append('user_name', userName);
       if (status && status !== 'all') params.append('status', status);
       if (userType && userType !== 'all') params.append('user_type', userType);
       if (search) params.append('search', search);
@@ -197,9 +199,13 @@ export const supportService = {
   /**
    * Retrieves single ticket conversation by ID.
    */
-  getTicketById: async (ticketId, { role = 'candidate', userId = '' } = {}) => {
+  getTicketById: async (ticketId, { role = 'candidate', userId = '', userName = '' } = {}) => {
     try {
-      const res = await fetchWithTimeout(`${API_BASE_URL}/tickets/${ticketId}/?role=${role}&user_id=${userId}`, {
+      const params = new URLSearchParams();
+      if (role) params.append('role', role);
+      if (userId) params.append('user_id', userId);
+      if (userName) params.append('user_name', userName);
+      const res = await fetchWithTimeout(`${API_BASE_URL}/tickets/${ticketId}/?${params.toString()}`, {
         headers: { Accept: 'application/json' },
       });
       if (res.ok) {
@@ -625,11 +631,12 @@ export const supportService = {
   /**
    * Retrieves summary metrics for the Support / Operation dashboard.
    */
-  getMetrics: async ({ role = 'operations', userId = '' } = {}) => {
+  getMetrics: async ({ role = 'operations', userId = '', userName = '' } = {}) => {
     try {
       const params = new URLSearchParams();
       if (role) params.append('role', role);
       if (userId) params.append('user_id', userId);
+      if (userName) params.append('user_name', userName);
       const res = await fetchWithTimeout(`${API_BASE_URL}/metrics/?${params.toString()}`);
       if (res.ok) {
         return await res.json();
