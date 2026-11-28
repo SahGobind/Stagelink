@@ -486,6 +486,100 @@ export const authService = {
   },
 
   /**
+   * Google Authentication:
+   * Direct Google Sign-In and Registration.
+   * Connects to `/api/users/google-auth/`.
+   * Automatically verifies email and activates session.
+   */
+  googleAuth: async ({ email, fullName, avatar, role = 'candidate', googleId = '', companyName = '' }) => {
+    const normalizedEmail = (email || '').trim().toLowerCase();
+    let res;
+    let data;
+    let backendOffline = false;
+
+    try {
+      res = await apiRequest('/api/users/google-auth/', {
+        method: 'POST',
+        body: JSON.stringify({
+          email: normalizedEmail,
+          full_name: fullName || normalizedEmail.split('@')[0],
+          avatar: avatar || '',
+          role: role || 'candidate',
+          google_id: googleId || '',
+          company_name: companyName || '',
+        }),
+        timeout: 10000,
+      });
+
+      if (res && res.status >= 500) {
+        backendOffline = true;
+      } else {
+        data = await res.json().catch(() => ({}));
+      }
+    } catch (networkErr) {
+      console.warn('Network error in Google Auth:', networkErr);
+      backendOffline = true;
+    }
+
+    if (res && res.ok && data && data.user) {
+      const authUser = {
+        ...data.user,
+        fullName: data.user.fullName || data.user.full_name,
+        companyName: data.user.companyName || data.user.company_name,
+        email_verified: true,
+        is_verified: true,
+      };
+      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(authUser));
+      if (data.token) {
+        localStorage.setItem('starcast_jwt_token', data.token);
+      }
+
+      // Update in local accounts cache
+      const accounts = getStoredAccounts();
+      const existingIdx = accounts.findIndex((a) => a.id === authUser.id || a.email?.toLowerCase() === normalizedEmail);
+      if (existingIdx >= 0) {
+        accounts[existingIdx] = { ...accounts[existingIdx], ...authUser, email_verified: true, is_verified: true };
+      } else {
+        accounts.push(authUser);
+      }
+      saveStoredAccounts(accounts);
+
+      return authUser;
+    }
+
+    if (res && !res.ok && !backendOffline) {
+      const errorMsg = data?.error || 'Google authentication failed. Please try again.';
+      throw new Error(errorMsg);
+    }
+
+    // Dev fallback if backend offline
+    if (backendOffline) {
+      const isRecruiter = role === 'recruiter';
+      const fallbackUser = {
+        id: (isRecruiter ? 'rec-google-' : 'cand-google-') + Math.random().toString(36).slice(2, 10),
+        email: normalizedEmail,
+        fullName: fullName || normalizedEmail.split('@')[0] || 'Google User',
+        companyName: isRecruiter ? (companyName || 'StageLink Studio') : undefined,
+        role: role || 'candidate',
+        avatar: avatar || `https://api.dicebear.com/7.x/initials/svg?seed=${fullName || normalizedEmail}`,
+        email_verified: true,
+        is_verified: true,
+        auth_provider: 'google',
+      };
+      localStorage.setItem(CURRENT_USER_KEY, JSON.stringify(fallbackUser));
+      localStorage.setItem('starcast_jwt_token', 'stg-token-google-' + Date.now());
+
+      const accounts = getStoredAccounts();
+      accounts.push(fallbackUser);
+      saveStoredAccounts(accounts);
+
+      return fallbackUser;
+    }
+
+    throw new Error('Google authentication failed. Please try again.');
+  },
+
+  /**
    * Registration:
    * Registers account persistently via Django DRF and MongoDB Atlas.
    * Throws real server errors on validation failures or duplicate emails.

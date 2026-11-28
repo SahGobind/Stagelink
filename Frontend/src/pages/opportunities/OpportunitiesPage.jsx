@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useSearchParams, useLocation } from 'react-router-dom';
+import { useSearchParams, useLocation, Link } from 'react-router-dom';
 import {
   Search,
   X,
@@ -9,6 +9,14 @@ import {
   CheckCircle2,
   ShieldCheck,
   ArrowLeft,
+  MapPin,
+  Calendar,
+  Briefcase,
+  Building2,
+  ArrowRight,
+  Columns2,
+  LayoutGrid,
+  Banknote,
 } from 'lucide-react';
 import PageContainer from '../../components/layout/PageContainer';
 import BackButton from '../../components/common/BackButton';
@@ -30,18 +38,20 @@ const OpportunitiesPage = () => {
   const initialCategory = searchParams.get('category') || 'all';
 
   // Filters & State
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(() => searchParams.get('search') || '');
   const [selectedProjectType, setSelectedProjectType] = useState(
     initialCategory !== 'all' ? initialCategory : ''
   );
   const [selectedTalentCategory, setSelectedTalentCategory] = useState('');
-  const [selectedLocation, setSelectedLocation] = useState('');
-  const [selectedExperience, setSelectedExperience] = useState('');
+  const [selectedLocation, setSelectedLocation] = useState(() => searchParams.get('location') || '');
+  const [selectedExperience, setSelectedExperience] = useState(() => searchParams.get('experience') || '');
   const [selectedLanguage, setSelectedLanguage] = useState('');
-  const [selectedCompensationType, setSelectedCompensationType] = useState('');
+  const [selectedCompensationType, setSelectedCompensationType] = useState(() => searchParams.get('compensation') || '');
   const [selectedDeadline, setSelectedDeadline] = useState('');
   const [sortBy, setSortBy] = useState('newest'); // 'newest' | 'relevant' | 'deadline'
-  const [visibleCount, setVisibleCount] = useState(6);
+  const [visibleCount, setVisibleCount] = useState(10);
+  const [viewMode, setViewMode] = useState('split'); // 'split' | 'grid'
+  const [selectedOppId, setSelectedOppId] = useState(null);
 
   // Available Filter Options
   const projectTypeOptions = [
@@ -339,6 +349,14 @@ const OpportunitiesPage = () => {
   const displayedOpportunities = filteredAndSortedOpportunities.slice(0, visibleCount);
   const totalCount = filteredAndSortedOpportunities.length;
   const canLoadMore = visibleCount < totalCount;
+
+  const selectedOpportunity = useMemo(() => {
+    if (!displayedOpportunities.length) return null;
+    return (
+      displayedOpportunities.find((o) => o.id === selectedOppId) ||
+      displayedOpportunities[0]
+    );
+  }, [displayedOpportunities, selectedOppId]);
 
   return (
     <div className="bg-[#111214] text-neutral-100 min-h-screen pb-20">
@@ -675,7 +693,35 @@ const OpportunitiesPage = () => {
             {totalCount !== 1 ? 's' : ''}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            {/* View Mode Switcher (Desktop Split vs Grid) */}
+            <div className="hidden lg:inline-flex items-center bg-neutral-900 border border-neutral-800 rounded-xl p-1">
+              <button
+                type="button"
+                onClick={() => setViewMode('split')}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
+                  viewMode === 'split'
+                    ? 'bg-[#FA5A36] text-white shadow-xs'
+                    : 'text-neutral-400 hover:text-white'
+                }`}
+              >
+                <Columns2 className="w-3.5 h-3.5" />
+                <span>Split View</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('grid')}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
+                  viewMode === 'grid'
+                    ? 'bg-[#FA5A36] text-white shadow-xs'
+                    : 'text-neutral-400 hover:text-white'
+                }`}
+              >
+                <LayoutGrid className="w-3.5 h-3.5" />
+                <span>Grid View</span>
+              </button>
+            </div>
+
             <span className="inline-flex items-center gap-1 text-emerald-300 bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-800/60 text-[11px] font-semibold">
               <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
               <span>Verified &amp; Published Only</span>
@@ -683,7 +729,7 @@ const OpportunitiesPage = () => {
           </div>
         </div>
 
-        {/* 4. OPPORTUNITIES GRID / EMPTY STATE */}
+        {/* 4. OPPORTUNITIES SPLIT-PANE / GRID / EMPTY STATE */}
         {displayedOpportunities.length === 0 ? (
           <EmptyState
             title="No Matching Casting Calls Found"
@@ -691,6 +737,210 @@ const OpportunitiesPage = () => {
             actionText="Reset All Filters"
             onAction={handleClearFilters}
           />
+        ) : viewMode === 'split' ? (
+          <>
+            {/* Mobile / Tablet fallback grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:hidden">
+              {displayedOpportunities.map((opp) => (
+                <OpportunityCard key={opp.id} opportunity={opp} />
+              ))}
+            </div>
+
+            {/* Desktop Split-Pane Master-Detail View */}
+            <div className="hidden lg:grid lg:grid-cols-12 gap-6 items-start text-left">
+              {/* Left Master List (5 cols) */}
+              <div className="lg:col-span-5 space-y-3">
+                {displayedOpportunities.map((opp) => {
+                  const isSelected = selectedOpportunity?.id === opp.id;
+                  return (
+                    <div
+                      key={opp.id}
+                      onClick={() => setSelectedOppId(opp.id)}
+                      role="button"
+                      tabIndex={0}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setSelectedOppId(opp.id);
+                        }
+                      }}
+                      className={`p-4 rounded-2xl border transition-all cursor-pointer group ${
+                        isSelected
+                          ? 'bg-[#1F2024] border-[#FA5A36] shadow-lg shadow-[#FA5A36]/10'
+                          : 'bg-[#18191C] border-neutral-800 hover:border-neutral-700 hover:bg-[#1B1C20]'
+                      }`}
+                    >
+                      <div className="flex items-start justify-between gap-2 mb-1.5">
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-neutral-900 border border-neutral-800 text-[#FA5A36]">
+                          {opp.projectType || opp.category || 'Casting Call'}
+                        </span>
+                        {opp.compensationType && (
+                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
+                            {opp.compensationType}
+                          </span>
+                        )}
+                      </div>
+
+                      <h3
+                        className={`text-sm font-bold leading-snug mb-1 transition-colors ${
+                          isSelected ? 'text-[#FA5A36]' : 'text-white group-hover:text-[#FA5A36]'
+                        }`}
+                      >
+                        {opp.title}
+                      </h3>
+
+                      <p className="text-xs text-neutral-400 font-medium flex items-center gap-1.5 mb-2.5">
+                        <Building2 className="w-3.5 h-3.5 text-neutral-500 shrink-0" />
+                        <span className="truncate">{opp.productionCompany || 'Verified Studio'}</span>
+                        <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
+                      </p>
+
+                      <div className="flex items-center justify-between text-[11px] text-neutral-400 pt-2 border-t border-neutral-800/80">
+                        <span className="flex items-center gap-1 truncate">
+                          <MapPin className="w-3 h-3 text-[#FA5A36] shrink-0" />
+                          <span className="truncate">{opp.location || 'Remote'}</span>
+                        </span>
+                        {opp.deadline && (
+                          <span className="flex items-center gap-1 shrink-0 text-neutral-500">
+                            <Calendar className="w-3 h-3" />
+                            <span>{opp.deadline}</span>
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Right Sticky Detail Panel (7 cols) */}
+              {selectedOpportunity && (
+                <div className="lg:col-span-7 lg:sticky lg:top-24 bg-[#18191C] rounded-3xl border border-neutral-800 shadow-2xl overflow-hidden max-h-[calc(100vh-7.5rem)] flex flex-col">
+                  {/* Top Header */}
+                  <div className="p-6 border-b border-neutral-800 bg-[#1B1C20]/90 space-y-4 shrink-0">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex items-center gap-2">
+                        <span className="px-2.5 py-1 rounded-full bg-[#FA5A36]/15 border border-[#FA5A36]/30 text-[#FA5A36] text-[11px] font-bold">
+                          {selectedOpportunity.projectType || selectedOpportunity.category || 'Casting Call'}
+                        </span>
+                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-semibold">
+                          <ShieldCheck className="w-3.5 h-3.5" />
+                          Verified Production
+                        </span>
+                      </div>
+                      {selectedOpportunity.deadline && (
+                        <span className="text-xs text-neutral-400 flex items-center gap-1.5">
+                          <Calendar className="w-3.5 h-3.5 text-[#FA5A36]" />
+                          <span>Deadline: <strong className="text-white">{selectedOpportunity.deadline}</strong></span>
+                        </span>
+                      )}
+                    </div>
+
+                    <div>
+                      <h2 className="text-xl sm:text-2xl font-bold text-white leading-tight">
+                        {selectedOpportunity.title}
+                      </h2>
+                      <p className="text-xs sm:text-sm text-neutral-300 mt-1 flex items-center gap-2">
+                        <Building2 className="w-4 h-4 text-[#FA5A36]" />
+                        <span className="font-semibold">{selectedOpportunity.productionCompany || 'Verified Production House'}</span>
+                        <span className="text-neutral-600">•</span>
+                        <MapPin className="w-3.5 h-3.5 text-neutral-400" />
+                        <span>{selectedOpportunity.location || 'Remote / Worldwide'}</span>
+                      </p>
+                    </div>
+
+                    {/* Key Meta Pills + Primary CTA */}
+                    <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+                      <div className="flex flex-wrap items-center gap-2 text-xs">
+                        {selectedOpportunity.compensation && (
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-neutral-900 border border-neutral-800 text-emerald-400 font-semibold">
+                            <Banknote className="w-3.5 h-3.5" />
+                            {selectedOpportunity.compensation}
+                          </span>
+                        )}
+                        {selectedOpportunity.experienceLevel && (
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300 font-medium">
+                            <Briefcase className="w-3.5 h-3.5 text-[#FA5A36]" />
+                            {selectedOpportunity.experienceLevel}
+                          </span>
+                        )}
+                      </div>
+
+                      <Link
+                        to={`/opportunities/${selectedOpportunity.id}`}
+                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FA5A36] hover:bg-[#E64825] text-white text-xs font-bold rounded-xl shadow-lg shadow-[#FA5A36]/25 active:scale-[0.98] transition-all"
+                      >
+                        <span>View Full Role &amp; Apply</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  </div>
+
+                  {/* Scrollable Detail Body */}
+                  <div className="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                    <div>
+                      <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-2">
+                        Project &amp; Role Overview
+                      </h4>
+                      <p className="text-neutral-300 whitespace-pre-line">
+                        {selectedOpportunity.description || selectedOpportunity.roleDescription || 'No detailed description provided.'}
+                      </p>
+                    </div>
+
+                    {(selectedOpportunity.requirementsSummary || selectedOpportunity.requirements) && (
+                      <div className="p-4 rounded-2xl bg-neutral-900/70 border border-neutral-800">
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-2">
+                          Requirements &amp; Audition Criteria
+                        </h4>
+                        <p className="text-xs text-neutral-300 leading-relaxed">
+                          {selectedOpportunity.requirementsSummary || selectedOpportunity.requirements}
+                        </p>
+                      </div>
+                    )}
+
+                    {Array.isArray(selectedOpportunity.roles) && selectedOpportunity.roles.length > 0 && (
+                      <div>
+                        <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-2.5">
+                          Open Roles ({selectedOpportunity.roles.length})
+                        </h4>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          {selectedOpportunity.roles.map((r, idx) => (
+                            <div key={idx} className="p-3.5 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-1.5">
+                              <p className="text-xs font-bold text-white">{r.name || r.character}</p>
+                              {r.description && (
+                                <p className="text-[11px] text-neutral-400 line-clamp-2">{r.description}</p>
+                              )}
+                              {Array.isArray(r.skills) && r.skills.length > 0 && (
+                                <div className="flex flex-wrap gap-1 pt-1">
+                                  {r.skills.slice(0, 4).map((s, sIdx) => (
+                                    <span key={sIdx} className="px-2 py-0.5 rounded-md bg-neutral-800 text-neutral-300 text-[10px]">
+                                      {s}
+                                    </span>
+                                  ))}
+                                </div>
+                              )}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    {Array.isArray(selectedOpportunity.tags) && selectedOpportunity.tags.length > 0 && (
+                      <div className="flex flex-wrap gap-1.5 pt-2">
+                        {selectedOpportunity.tags.map((tag, i) => (
+                          <span
+                            key={i}
+                            className="px-2.5 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-[11px] text-neutral-400"
+                          >
+                            #{tag}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+            </div>
+          </>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {displayedOpportunities.map((opp) => (

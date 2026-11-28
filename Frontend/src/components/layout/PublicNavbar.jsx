@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Star,
   Menu,
@@ -18,9 +19,18 @@ const PublicNavbar = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
 
   const location = useLocation();
   const { isAuthenticated, user, logout } = useAuth();
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   // Global keyboard shortcut for quick search (Ctrl+K or Cmd+K)
   useEffect(() => {
@@ -48,7 +58,13 @@ const PublicNavbar = () => {
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-50 w-full bg-[#111214]/90 backdrop-blur-xl border-b border-neutral-800/80 shadow-3d-subtle transition-all duration-300">
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${
+          isScrolled
+            ? 'bg-[#111214]/95 backdrop-blur-2xl border-b border-neutral-700/80 shadow-3d-card'
+            : 'bg-[#111214]/80 backdrop-blur-xl border-b border-neutral-800/60 shadow-3d-subtle'
+        }`}
+      >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Brand Logo with Orange S Emblem matching Screenshot */}
@@ -113,70 +129,76 @@ const PublicNavbar = () => {
                   <ChevronDown className="w-3.5 h-3.5 text-neutral-400 hidden lg:block" />
                 </button>
 
-                {userMenuOpen && (
-                  <div
-                    className="absolute right-0 mt-2 w-56 bg-[#18191C]/95 backdrop-blur-md rounded-2xl shadow-3d-floating border border-neutral-800 py-2 z-50 text-xs animate-in fade-in zoom-in-95 specular-top"
-                    onClick={() => setUserMenuOpen(false)}
-                  >
-                    <Link
-                      to={isRecruiter ? '/admin/dashboard' : '/candidate/dashboard'}
-                      className="flex items-center gap-2.5 px-4 py-2 hover:bg-neutral-800 text-neutral-200 font-semibold transition-colors"
+                <AnimatePresence>
+                  {userMenuOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.95, y: -6 }}
+                      animate={{ opacity: 1, scale: 1, y: 0 }}
+                      exit={{ opacity: 0, scale: 0.95, y: -6 }}
+                      transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
+                      className="absolute right-0 mt-2 w-56 bg-[#18191C]/95 backdrop-blur-md rounded-2xl shadow-3d-floating border border-neutral-800 py-2 z-50 text-xs specular-top"
+                      onClick={() => setUserMenuOpen(false)}
                     >
-                      <Briefcase className="w-4 h-4 text-neutral-400" />
-                      <span>Dashboard</span>
-                    </Link>
-                    {isRecruiter ? (
-                      <>
-                        <Link
-                          to="/admin/opportunities"
-                          className="flex items-center gap-2.5 px-4 py-2 hover:bg-neutral-800 text-neutral-200 font-semibold transition-colors"
-                        >
-                          <Star className="w-4 h-4 text-neutral-400" />
-                          <span>My Casting Posts</span>
-                        </Link>
-                        <Link
-                          to="/admin/saved-talent"
-                          className="flex items-center gap-2.5 px-4 py-2 hover:bg-neutral-800 text-neutral-200 font-semibold transition-colors"
-                        >
-                          <Briefcase className="w-4 h-4 text-[#FA5A36]" />
-                          <span>Saved Talent Roster</span>
-                        </Link>
-                        <Link
-                          to="/post-job"
-                          className="flex items-center gap-2.5 px-4 py-2 hover:bg-[#FA5A36]/10 text-[#FA5A36] font-bold transition-colors"
-                        >
-                          <Briefcase className="w-4 h-4" />
-                          <span>Post New Casting</span>
-                        </Link>
-                      </>
-                    ) : (
-                      <>
-                        <Link
-                          to="/candidate/profile"
-                          className="flex items-center gap-2.5 px-4 py-2 hover:bg-neutral-800 text-neutral-200 font-semibold transition-colors"
-                        >
-                          <User className="w-4 h-4 text-neutral-400" />
-                          <span>My Profile</span>
-                        </Link>
-                        <Link
-                          to="/candidate/applications"
-                          className="flex items-center gap-2.5 px-4 py-2 hover:bg-neutral-800 text-neutral-200 font-semibold transition-colors"
-                        >
-                          <Briefcase className="w-4 h-4 text-neutral-400" />
-                          <span>Jobs / Applications</span>
-                        </Link>
-                      </>
-                    )}
-                    <hr className="my-1 border-neutral-800" />
-                    <button
-                      onClick={logout}
-                      className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-red-500/10 text-red-400 font-semibold text-left transition-colors cursor-pointer"
-                    >
-                      <LogOut className="w-4 h-4" />
-                      <span>Log Out</span>
-                    </button>
-                  </div>
-                )}
+                      <Link
+                        to={isRecruiter ? '/admin/dashboard' : '/candidate/dashboard'}
+                        className="flex items-center gap-2.5 px-4 py-2 hover:bg-neutral-800 text-neutral-200 font-semibold transition-colors"
+                      >
+                        <Briefcase className="w-4 h-4 text-neutral-400" />
+                        <span>Dashboard</span>
+                      </Link>
+                      {isRecruiter ? (
+                        <>
+                          <Link
+                            to="/admin/opportunities"
+                            className="flex items-center gap-2.5 px-4 py-2 hover:bg-neutral-800 text-neutral-200 font-semibold transition-colors"
+                          >
+                            <Star className="w-4 h-4 text-neutral-400" />
+                            <span>My Casting Posts</span>
+                          </Link>
+                          <Link
+                            to="/admin/saved-talent"
+                            className="flex items-center gap-2.5 px-4 py-2 hover:bg-neutral-800 text-neutral-200 font-semibold transition-colors"
+                          >
+                            <Briefcase className="w-4 h-4 text-[#FA5A36]" />
+                            <span>Saved Talent Roster</span>
+                          </Link>
+                          <Link
+                            to="/post-job"
+                            className="flex items-center gap-2.5 px-4 py-2 hover:bg-[#FA5A36]/10 text-[#FA5A36] font-bold transition-colors"
+                          >
+                            <Briefcase className="w-4 h-4" />
+                            <span>Post New Casting</span>
+                          </Link>
+                        </>
+                      ) : (
+                        <>
+                          <Link
+                            to="/candidate/profile"
+                            className="flex items-center gap-2.5 px-4 py-2 hover:bg-neutral-800 text-neutral-200 font-semibold transition-colors"
+                          >
+                            <User className="w-4 h-4 text-neutral-400" />
+                            <span>My Profile</span>
+                          </Link>
+                          <Link
+                            to="/candidate/applications"
+                            className="flex items-center gap-2.5 px-4 py-2 hover:bg-neutral-800 text-neutral-200 font-semibold transition-colors"
+                          >
+                            <Briefcase className="w-4 h-4 text-neutral-400" />
+                            <span>Jobs / Applications</span>
+                          </Link>
+                        </>
+                      )}
+                      <hr className="my-1 border-neutral-800" />
+                      <button
+                        onClick={logout}
+                        className="w-full flex items-center gap-2.5 px-4 py-2 hover:bg-red-500/10 text-red-400 font-semibold text-left transition-colors cursor-pointer"
+                      >
+                        <LogOut className="w-4 h-4" />
+                        <span>Log Out</span>
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             ) : (
               <div className="flex items-center space-x-3">
@@ -211,9 +233,16 @@ const PublicNavbar = () => {
       </div>
 
       {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-b border-neutral-800 bg-[#141518] px-4 pt-3 pb-6 space-y-3">
-          <nav className="flex flex-col space-y-1">
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            className="md:hidden border-b border-neutral-800 bg-[#141518] px-4 pt-3 pb-6 space-y-3 overflow-hidden"
+          >
+            <nav className="flex flex-col space-y-1">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
@@ -293,8 +322,9 @@ const PublicNavbar = () => {
               </div>
             )}
           </nav>
-        </div>
+        </motion.div>
       )}
+    </AnimatePresence>
 
       {/* Global Spotlight Search Modal */}
       <GlobalSearchModal

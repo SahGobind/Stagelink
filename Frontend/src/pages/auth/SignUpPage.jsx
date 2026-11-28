@@ -18,6 +18,7 @@ import {
   ArrowRight,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import GoogleAuthButton from '../../components/auth/GoogleAuthButton';
 import { authService } from '../../services/authService';
 import { apiRequest } from '../../services/api';
 import Input from '../../components/common/Input';
@@ -219,6 +220,14 @@ const SignUpPage = () => {
     }
   };
 
+  const handleGoogleSuccess = (loggedUser) => {
+    if (activeTab === 'recruiter' || loggedUser?.role === 'recruiter' || loggedUser?.role === 'admin') {
+      navigate(redirectParam || '/admin/dashboard', { replace: true });
+    } else {
+      navigate(redirectParam || '/candidate/profile/setup', { replace: true });
+    }
+  };
+
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 text-left">
       <div className="bg-white/95 rounded-3xl p-7 sm:p-10 shadow-3d-floating border border-slate-200/90 space-y-6 relative overflow-hidden specular-top">
@@ -326,6 +335,21 @@ const SignUpPage = () => {
                 <Building2 className={`w-4 h-4 ${activeTab === 'recruiter' ? 'text-brand-pink' : ''}`} />
                 <span>Company / Casting Director</span>
               </button>
+            </div>
+
+            {/* Direct Google Sign-Up */}
+            <div className="mb-6 space-y-4">
+              <GoogleAuthButton
+                role={activeTab}
+                buttonText={activeTab === 'recruiter' ? 'Register with Google as Casting Director' : 'Register with Google as Candidate'}
+                onSuccess={handleGoogleSuccess}
+              />
+              <div className="relative flex items-center justify-center">
+                <div className="border-t border-slate-200 w-full" />
+                <span className="bg-white/95 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 absolute">
+                  or register with email
+                </span>
+              </div>
             </div>
 
 

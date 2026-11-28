@@ -5,6 +5,7 @@ import DashboardHeader from '../components/layout/DashboardHeader';
 import MobileBottomNav from '../components/layout/MobileBottomNav';
 import { useAuth } from '../context/AuthContext';
 import ErrorBoundary from '../components/common/ErrorBoundary';
+import AnimatedPage from '../components/common/AnimatedPage';
 
 const AdminLayout = () => {
   const { user, role } = useAuth();
@@ -40,7 +41,9 @@ const AdminLayout = () => {
         <DashboardHeader title={headerTitle} subtitle={headerSubtitle} />
         <main className="flex-1 p-4 sm:p-6 md:p-8 max-w-7xl mx-auto w-full">
           <ErrorBoundary>
-            <Outlet />
+            <AnimatedPage>
+              <Outlet />
+            </AnimatedPage>
           </ErrorBoundary>
         </main>
       </div>

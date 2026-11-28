@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useSearchParams, Link } from 'react-router-dom';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Sparkles,
   Search,
@@ -21,6 +22,13 @@ import {
   Layers,
   ArrowLeft,
   RefreshCw,
+  LayoutList,
+  Columns3,
+  X,
+  MapPin,
+  Video,
+  Award,
+  MessageSquare,
 } from 'lucide-react';
 
 import PageContainer from '../../components/layout/PageContainer';
@@ -99,6 +107,9 @@ const RankedCandidatesPage = () => {
 
   // Selection for bulk actions and comparison
   const [selectedAppIds, setSelectedAppIds] = useState([]);
+  const [viewLayout, setViewLayout] = useState('list'); // 'list' | 'pipeline'
+  const [drawerApp, setDrawerApp] = useState(null);
+  const [recruiterNotes, setRecruiterNotes] = useState({});
 
   // Modals
   const [breakdownApp, setBreakdownApp] = useState(null);
@@ -557,7 +568,35 @@ const RankedCandidatesPage = () => {
         </div>
 
         {/* Action triggers */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {/* List / Pipeline View Switcher */}
+          <div className="inline-flex items-center bg-neutral-100 p-1 rounded-xl border border-neutral-200">
+            <button
+              type="button"
+              onClick={() => setViewLayout('list')}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                viewLayout === 'list'
+                  ? 'bg-white text-neutral-900 shadow-2xs'
+                  : 'text-neutral-500 hover:text-neutral-800'
+              }`}
+            >
+              <LayoutList className="w-3.5 h-3.5" />
+              <span>List</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewLayout('pipeline')}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
+                viewLayout === 'pipeline'
+                  ? 'bg-white text-[#FA5A36] shadow-2xs'
+                  : 'text-neutral-500 hover:text-neutral-800'
+              }`}
+            >
+              <Columns3 className="w-3.5 h-3.5" />
+              <span>Pipeline</span>
+            </button>
+          </div>
+
           {/* Candidate Comparison Button (Active when 2-4 selected) */}
           <button
             type="button"
@@ -629,32 +668,129 @@ const RankedCandidatesPage = () => {
             </Button>
           </div>
         </div>
+      ) : viewLayout === 'pipeline' ? (
+        /* PIPELINE KANBAN VIEW */
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 items-start">
+          {[
+            { key: 'under_review', label: 'Under Review', badge: 'bg-slate-100 text-slate-700 border-slate-200' },
+            { key: 'shortlisted', label: 'Shortlisted', badge: 'bg-amber-50 text-amber-800 border-amber-200' },
+            { key: 'audition_requested', label: 'Audition Invited', badge: 'bg-indigo-50 text-indigo-800 border-indigo-200' },
+            { key: 'selected', label: 'Selected / Cast', badge: 'bg-emerald-50 text-emerald-800 border-emerald-200' },
+          ].map((col) => {
+            const colApps = applications.filter((a) => {
+              const st = (a.status || 'under_review').toLowerCase();
+              if (col.key === 'under_review') {
+                return st === 'under_review' || st === 'submitted' || st === 'applied' || st === 'pending';
+              }
+              if (col.key === 'audition_requested') {
+                return st === 'audition_requested' || st === 'interview_invited';
+              }
+              return st === col.key;
+            });
+
+            return (
+              <div
+                key={col.key}
+                className="bg-white rounded-2xl border border-neutral-200/90 p-3.5 shadow-2xs space-y-3 min-h-[320px]"
+              >
+                <div className="flex items-center justify-between pb-2 border-b border-neutral-100">
+                  <span className={`px-2.5 py-1 rounded-full text-[11px] font-bold border ${col.badge}`}>
+                    {col.label}
+                  </span>
+                  <span className="text-xs font-bold text-neutral-400 tabular-nums">
+                    {colApps.length}
+                  </span>
+                </div>
+
+                {colApps.length === 0 ? (
+                  <div className="py-10 text-center text-[11px] text-neutral-400 border border-dashed border-neutral-200 rounded-xl">
+                    No candidates in {col.label}
+                  </div>
+                ) : (
+                  <div className="space-y-2.5">
+                    {colApps.map((app) => {
+                      const cand = app.candidate || {};
+                      const score = app.matchScore ?? app.score ?? 85;
+                      return (
+                        <div
+                          key={app.id}
+                          onClick={() => setDrawerApp(app)}
+                          className="p-3.5 rounded-xl bg-neutral-50/70 hover:bg-white border border-neutral-200/80 hover:border-[#FA5A36]/50 hover:shadow-md transition-all cursor-pointer space-y-2.5 group"
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <img
+                                src={cand.avatar || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'}
+                                alt={cand.fullName || 'Candidate'}
+                                className="w-9 h-9 rounded-full object-cover border border-neutral-200 shrink-0"
+                              />
+                              <div className="min-w-0">
+                                <h4 className="text-xs font-bold text-neutral-900 truncate group-hover:text-[#FA5A36] transition-colors">
+                                  {cand.fullName || app.candidateName || 'Candidate'}
+                                </h4>
+                                <p className="text-[11px] text-neutral-500 truncate">
+                                  {cand.category || cand.headline || 'Performer'}
+                                </p>
+                              </div>
+                            </div>
+                            <span className="px-2 py-0.5 rounded-full bg-[#FA5A36]/10 text-[#FA5A36] text-[10px] font-bold shrink-0 tabular-nums">
+                              {score}%
+                            </span>
+                          </div>
+
+                          <div className="flex items-center justify-between text-[10px] text-neutral-500 pt-1.5 border-t border-neutral-200/60">
+                            <span className="flex items-center gap-1 truncate">
+                              <MapPin className="w-3 h-3 text-neutral-400 shrink-0" />
+                              <span className="truncate">{cand.location || 'Remote'}</span>
+                            </span>
+                            <span className="font-semibold text-[#FA5A36] group-hover:underline shrink-0">
+                              Quick Review →
+                            </span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
       ) : (
         <div className="space-y-4">
           {applications.map((app) => (
-            <CandidateCard
-              key={app.id}
-              application={app}
-              isSelected={selectedAppIds.includes(app.id)}
-              onToggleSelect={handleToggleSelect}
-              onViewScoreBreakdown={(selected) => {
-                setBreakdownApp(selected);
-                setIsBreakdownOpen(true);
-              }}
-              onViewPortfolio={(selected) => {
-                setPortfolioApp(selected);
-                setIsPortfolioOpen(true);
-              }}
-              onShortlist={handleShortlist}
-              onInviteAudition={(selected) => {
-                setAuditionApp(selected);
-                setIsAuditionOpen(true);
-              }}
-              onReject={(selected) => {
-                setRejectApp(selected);
-                setIsRejectOpen(true);
-              }}
-            />
+            <div key={app.id} className="relative">
+              <CandidateCard
+                application={app}
+                isSelected={selectedAppIds.includes(app.id)}
+                onToggleSelect={handleToggleSelect}
+                onViewScoreBreakdown={(selected) => {
+                  setBreakdownApp(selected);
+                  setIsBreakdownOpen(true);
+                }}
+                onViewPortfolio={(selected) => {
+                  setPortfolioApp(selected);
+                  setIsPortfolioOpen(true);
+                }}
+                onShortlist={handleShortlist}
+                onInviteAudition={(selected) => {
+                  setAuditionApp(selected);
+                  setIsAuditionOpen(true);
+                }}
+                onReject={(selected) => {
+                  setRejectApp(selected);
+                  setIsRejectOpen(true);
+                }}
+              />
+              <button
+                type="button"
+                onClick={() => setDrawerApp(app)}
+                className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-neutral-500 hover:text-[#FA5A36] absolute top-4 right-4 px-2.5 py-1 rounded-lg bg-neutral-50 hover:bg-[#FA5A36]/10 border border-neutral-200 transition-colors cursor-pointer"
+              >
+                <Eye className="w-3.5 h-3.5" />
+                <span>Quick Drawer</span>
+              </button>
+            </div>
           ))}
         </div>
       )}
@@ -815,6 +951,192 @@ const RankedCandidatesPage = () => {
           </div>
         </div>
       </Modal>
+
+      {/* 7. SLIDE-OVER CANDIDATE REVIEW DRAWER */}
+      <AnimatePresence>
+        {drawerApp && (
+          <div className="fixed inset-0 z-50 flex justify-end">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setDrawerApp(null)}
+              className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+            />
+            <motion.aside
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 28, stiffness: 280 }}
+              className="relative z-10 w-full max-w-lg bg-white h-full shadow-2xl border-l border-neutral-200 flex flex-col text-left"
+            >
+              {/* Drawer Header */}
+              <div className="p-5 border-b border-neutral-200 flex items-center justify-between bg-neutral-50/80">
+                <div className="flex items-center gap-3 min-w-0">
+                  <img
+                    src={
+                      drawerApp.candidate?.avatar ||
+                      'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80'
+                    }
+                    alt={drawerApp.candidate?.fullName || 'Candidate'}
+                    className="w-12 h-12 rounded-2xl object-cover border border-neutral-200 shrink-0"
+                  />
+                  <div className="min-w-0">
+                    <div className="flex items-center gap-2">
+                      <h3 className="text-base font-bold text-neutral-900 truncate">
+                        {drawerApp.candidate?.fullName || drawerApp.candidateName || 'Candidate'}
+                      </h3>
+                      <span className="px-2 py-0.5 rounded-full bg-[#FA5A36]/10 text-[#FA5A36] text-[10px] font-bold tabular-nums shrink-0">
+                        {drawerApp.matchScore ?? drawerApp.score ?? 85}% Match
+                      </span>
+                    </div>
+                    <p className="text-xs text-neutral-500 truncate flex items-center gap-1.5">
+                      <span>{drawerApp.candidate?.category || 'Performer'}</span>
+                      <span>•</span>
+                      <MapPin className="w-3 h-3 text-neutral-400 shrink-0" />
+                      <span className="truncate">{drawerApp.candidate?.location || 'Remote'}</span>
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDrawerApp(null)}
+                  className="p-1.5 rounded-xl text-neutral-400 hover:text-neutral-800 hover:bg-neutral-200/60 transition-colors cursor-pointer"
+                  aria-label="Close drawer"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              {/* Quick Stage Actions */}
+              <div className="px-5 py-3 bg-white border-b border-neutral-100 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    handleShortlist(drawerApp.id, 'shortlist');
+                    setDrawerApp(null);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-500 text-amber-950 text-xs font-bold transition-colors cursor-pointer"
+                >
+                  <Star className="w-3.5 h-3.5 fill-current" />
+                  <span>Shortlist</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuditionApp(drawerApp);
+                    setIsAuditionOpen(true);
+                    setDrawerApp(null);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FA5A36] hover:bg-[#E64825] text-white text-xs font-bold transition-colors cursor-pointer"
+                >
+                  <Calendar className="w-3.5 h-3.5" />
+                  <span>Invite Audition</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setRejectApp(drawerApp);
+                    setIsRejectOpen(true);
+                    setDrawerApp(null);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition-colors cursor-pointer ml-auto"
+                >
+                  <XCircle className="w-3.5 h-3.5" />
+                  <span>Reject</span>
+                </button>
+              </div>
+
+              {/* Scrollable Content */}
+              <div className="flex-1 overflow-y-auto p-5 space-y-5 text-xs">
+                {/* Headline / Pitch */}
+                <div className="p-4 rounded-2xl bg-neutral-50 border border-neutral-200/80 space-y-1.5">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400">
+                    Artist Headline &amp; Pitch
+                  </span>
+                  <p className="text-neutral-800 leading-relaxed">
+                    {drawerApp.coverLetter ||
+                      drawerApp.pitch ||
+                      drawerApp.candidate?.headline ||
+                      'Passionate performer ready for immediate casting callbacks and screen tests.'}
+                  </p>
+                </div>
+
+                {/* Skills & Languages */}
+                <div className="space-y-2">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-neutral-400 block">
+                    Skills &amp; Attributes
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {(drawerApp.candidate?.skills || ['Acting', 'Screen Presence', 'Dialogue Delivery']).map(
+                      (skill, idx) => (
+                        <span
+                          key={idx}
+                          className="px-2.5 py-1 rounded-lg bg-neutral-100 text-neutral-700 border border-neutral-200 font-medium"
+                        >
+                          {skill}
+                        </span>
+                      )
+                    )}
+                  </div>
+                </div>
+
+                {/* Quick Review Links */}
+                <div className="grid grid-cols-2 gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPortfolioApp(drawerApp);
+                      setIsPortfolioOpen(true);
+                    }}
+                    className="p-3 rounded-2xl border border-neutral-200 hover:border-[#FA5A36]/50 hover:bg-[#FA5A36]/5 flex items-center gap-2.5 transition-all cursor-pointer text-left"
+                  >
+                    <Video className="w-4 h-4 text-[#FA5A36] shrink-0" />
+                    <div>
+                      <p className="font-bold text-neutral-900">View Portfolio</p>
+                      <p className="text-[10px] text-neutral-500">Reels &amp; Headshots</p>
+                    </div>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setBreakdownApp(drawerApp);
+                      setIsBreakdownOpen(true);
+                    }}
+                    className="p-3 rounded-2xl border border-neutral-200 hover:border-[#FA5A36]/50 hover:bg-[#FA5A36]/5 flex items-center gap-2.5 transition-all cursor-pointer text-left"
+                  >
+                    <Award className="w-4 h-4 text-[#FA5A36] shrink-0" />
+                    <div>
+                      <p className="font-bold text-neutral-900">Match Score</p>
+                      <p className="text-[10px] text-neutral-500">AI Breakdown</p>
+                    </div>
+                  </button>
+                </div>
+
+                {/* Internal Recruiter Notes */}
+                <div className="space-y-2 pt-2 border-t border-neutral-100">
+                  <label className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-neutral-500">
+                    <MessageSquare className="w-3.5 h-3.5 text-[#FA5A36]" />
+                    <span>Internal Casting Notes (Private)</span>
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={recruiterNotes[drawerApp.id] || ''}
+                    onChange={(e) =>
+                      setRecruiterNotes((prev) => ({
+                        ...prev,
+                        [drawerApp.id]: e.target.value,
+                      }))
+                    }
+                    placeholder="Add private notes about screen presence, availability, or callback feedback..."
+                    className="w-full p-3 rounded-2xl border border-neutral-200 bg-neutral-50 focus:bg-white focus:outline-none focus:border-[#FA5A36] text-xs text-neutral-800 resize-none"
+                  />
+                </div>
+              </div>
+            </motion.aside>
+          </div>
+        )}
+      </AnimatePresence>
     </PageContainer>
   );
 };

@@ -146,30 +146,51 @@ const DashboardPage = () => {
             </p>
           </div>
 
-          {/* Profile Completion Card / CTAs */}
-          <div className="bg-slate-50/80 rounded-2xl p-5 border border-slate-200/70 shadow-inner-bevel min-w-[280px] sm:min-w-[320px] space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-brand-navy">Portfolio Readiness</span>
-              <div className="flex items-center gap-1.5">
-                {isProfileComplete && (
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-                )}
-                <span className="text-sm font-bold text-brand-navy">
+          {/* Profile Strength Ring Card / CTAs */}
+          <div className="bg-slate-50/90 rounded-2xl p-5 border border-slate-200/80 shadow-inner-bevel min-w-[290px] sm:min-w-[340px] space-y-3.5">
+            <div className="flex items-center gap-4">
+              {/* Circular SVG Progress Ring */}
+              <div className="relative w-14 h-14 shrink-0 flex items-center justify-center">
+                <svg className="w-14 h-14 -rotate-90" viewBox="0 0 56 56">
+                  <circle
+                    cx="28"
+                    cy="28"
+                    r="23"
+                    fill="none"
+                    stroke="#E2E8F0"
+                    strokeWidth="5"
+                  />
+                  <circle
+                    cx="28"
+                    cy="28"
+                    r="23"
+                    fill="none"
+                    stroke={isProfileComplete ? '#10B981' : '#FA5A36'}
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                    strokeDasharray={2 * Math.PI * 23}
+                    strokeDashoffset={2 * Math.PI * 23 * (1 - completionPercentage / 100)}
+                    className="transition-all duration-700 ease-out"
+                  />
+                </svg>
+                <span className="absolute text-xs font-extrabold text-brand-navy tabular-nums">
                   {completionPercentage}%
                 </span>
               </div>
-            </div>
 
-            {/* Progress Meter */}
-            <div className="w-full bg-slate-200/80 h-2 rounded-full overflow-hidden shadow-inner-pressed">
-              <div
-                className={`h-full transition-all duration-500 ease-out rounded-full ${
-                  isProfileComplete
-                    ? 'bg-emerald-500 shadow-2xs'
-                    : 'bg-gradient-to-r from-amber-500 via-rose-500 to-brand-navy shadow-2xs'
-                }`}
-                style={{ width: `${completionPercentage}%` }}
-              />
+              <div className="min-w-0 flex-1 space-y-0.5">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-xs font-bold text-brand-navy">Profile Strength</span>
+                  {isProfileComplete && (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  )}
+                </div>
+                <p className="text-[11px] text-slate-500 leading-snug">
+                  {isProfileComplete
+                    ? 'All set! Casting directors can discover your full portfolio.'
+                    : 'Boost visibility 3x by completing your missing sections.'}
+                </p>
+              </div>
             </div>
 
             {/* Incomplete / Complete Action */}
@@ -183,7 +204,7 @@ const DashboardPage = () => {
                 </p>
                 <Link
                   to="/candidate/profile/setup"
-                  className="block w-full text-center py-2.5 px-3.5 bg-slate-900 hover:bg-black text-white text-xs font-bold rounded-xl shadow-3d-button hover:shadow-3d-card-hover active:translate-y-0.5 specular-top transition-all"
+                  className="block w-full text-center py-2.5 px-3.5 bg-[#FA5A36] hover:bg-[#E64825] text-white text-xs font-bold rounded-xl shadow-md shadow-[#FA5A36]/20 active:translate-y-0.5 transition-all"
                 >
                   Complete Profile &amp; Portfolio
                 </Link>
@@ -333,49 +354,106 @@ const DashboardPage = () => {
               />
             ) : (
               <div className="space-y-3.5">
-                {recentApplications.map((app) => (
-                  <div
-                    key={app.id}
-                    className="group p-4 sm:p-5 rounded-2xl border border-slate-200/80 hover:border-slate-300 bg-slate-50/50 hover:bg-white shadow-2xs hover:shadow-3d-subtle hover:-translate-y-0.5 transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4"
-                  >
-                    <div className="space-y-1.5">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <ApplicationStatusBadge status={app.status} />
-                        <span className="text-[11px] text-slate-400 flex items-center gap-1 font-medium">
-                          <Calendar className="w-3 h-3" />
-                          Applied {formatDate(app.appliedDate)}
-                        </span>
-                      </div>
+                {recentApplications.map((app) => {
+                  const st = (app.status || 'submitted').toLowerCase();
+                  const isRejected = st === 'rejected' || st === 'withdrawn';
+                  const currentStep =
+                    st === 'selected' || st === 'accepted' || st === 'audition_requested' || st === 'interview_invited'
+                      ? 4
+                      : st === 'shortlisted'
+                      ? 3
+                      : st === 'under_review'
+                      ? 2
+                      : 1;
+                  const trackerSteps = [
+                    { step: 1, label: 'Applied' },
+                    { step: 2, label: 'Reviewed' },
+                    { step: 3, label: 'Shortlisted' },
+                    { step: 4, label: 'Callback' },
+                  ];
 
-                      <h3 className="text-sm sm:text-base font-bold text-brand-navy group-hover:text-black">
+                  return (
+                    <div
+                      key={app.id}
+                      className="group p-4 sm:p-5 rounded-2xl border border-slate-200/80 hover:border-slate-300 bg-slate-50/50 hover:bg-white shadow-2xs hover:shadow-3d-subtle hover:-translate-y-0.5 transition-all space-y-4"
+                    >
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div className="space-y-1.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <ApplicationStatusBadge status={app.status} />
+                            <span className="text-[11px] text-slate-400 flex items-center gap-1 font-medium">
+                              <Calendar className="w-3 h-3" />
+                              Applied {formatDate(app.appliedDate)}
+                            </span>
+                          </div>
+
+                          <h3 className="text-sm sm:text-base font-bold text-brand-navy group-hover:text-black">
+                            <Link
+                              to={`/candidate/applications/${app.id}`}
+                              className="hover:underline"
+                            >
+                              {app.opportunityTitle}
+                            </Link>
+                          </h3>
+
+                          <p className="text-xs text-brand-text-secondary">
+                            Role: <strong className="text-brand-navy font-semibold">{app.roleAppliedFor}</strong> • {app.productionCompany}
+                          </p>
+
+                          {app.notes && (
+                            <p className="text-[11px] text-slate-500 italic pt-0.5">
+                              Note: {app.notes}
+                            </p>
+                          )}
+                        </div>
+
                         <Link
                           to={`/candidate/applications/${app.id}`}
-                          className="hover:underline"
+                          className="px-4 py-2 bg-white border border-slate-200 hover:border-[#FA5A36] hover:text-[#FA5A36] rounded-xl text-xs font-bold text-brand-navy shadow-2xs hover:shadow-xs active:translate-y-0.5 flex items-center justify-center gap-1.5 transition-all self-start sm:self-center shrink-0"
                         >
-                          {app.opportunityTitle}
+                          <span>Application Details</span>
+                          <ChevronRight className="w-3.5 h-3.5" />
                         </Link>
-                      </h3>
+                      </div>
 
-                      <p className="text-xs text-brand-text-secondary">
-                        Role: <strong className="text-brand-navy font-semibold">{app.roleAppliedFor}</strong> • {app.productionCompany}
-                      </p>
-
-                      {app.notes && (
-                        <p className="text-[11px] text-slate-500 italic pt-0.5">
-                          Note: {app.notes}
-                        </p>
+                      {/* Order-Tracker Style 4-Step Application Stepper */}
+                      {!isRejected && (
+                        <div className="pt-3 border-t border-slate-200/60">
+                          <div className="grid grid-cols-4 gap-2">
+                            {trackerSteps.map((item) => {
+                              const completed = currentStep >= item.step;
+                              const isCurrent = currentStep === item.step;
+                              return (
+                                <div key={item.step} className="space-y-1.5">
+                                  <div
+                                    className={`h-1.5 rounded-full transition-all ${
+                                      completed
+                                        ? isCurrent
+                                          ? 'bg-[#FA5A36]'
+                                          : 'bg-emerald-500'
+                                        : 'bg-slate-200'
+                                    }`}
+                                  />
+                                  <span
+                                    className={`block text-[10px] font-bold ${
+                                      completed
+                                        ? isCurrent
+                                          ? 'text-[#FA5A36]'
+                                          : 'text-emerald-700'
+                                        : 'text-slate-400'
+                                    }`}
+                                  >
+                                    {item.label}
+                                  </span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
                       )}
                     </div>
-
-                    <Link
-                      to={`/candidate/applications/${app.id}`}
-                      className="px-4 py-2 bg-white border border-slate-200 hover:border-slate-900 rounded-xl text-xs font-bold text-brand-navy shadow-2xs hover:shadow-xs active:translate-y-0.5 flex items-center justify-center gap-1.5 transition-all self-start sm:self-center shrink-0"
-                    >
-                      <span>Application Details</span>
-                      <ChevronRight className="w-3.5 h-3.5" />
-                    </Link>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             )}
           </div>

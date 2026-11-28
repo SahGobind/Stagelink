@@ -5,6 +5,7 @@ import DashboardHeader from '../components/layout/DashboardHeader';
 import MobileBottomNav from '../components/layout/MobileBottomNav';
 
 import ErrorBoundary from '../components/common/ErrorBoundary';
+import AnimatedPage from '../components/common/AnimatedPage';
 
 const CandidateLayout = () => {
   return (
@@ -19,7 +20,9 @@ const CandidateLayout = () => {
         <DashboardHeader title="Candidate Portal" subtitle="Manage your casting applications, auditions & profile" />
         <main className="flex-1">
           <ErrorBoundary>
-            <Outlet />
+            <AnimatedPage>
+              <Outlet />
+            </AnimatedPage>
           </ErrorBoundary>
         </main>
       </div>

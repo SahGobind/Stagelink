@@ -18,6 +18,7 @@ import {
   CheckCircle2,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import GoogleAuthButton from '../../components/auth/GoogleAuthButton';
 
 const loginSchema = z.object({
   email: z
@@ -135,6 +136,33 @@ const LoginPage = () => {
     }
   };
 
+  const handleGoogleSuccess = (loggedUser) => {
+    const returnUrl = location.state?.from;
+    const redirectQuery = searchParams.get('redirect');
+    let targetPath;
+
+    if (returnUrl) {
+      const potentialPath = typeof returnUrl === 'string' ? returnUrl : returnUrl.pathname;
+      if (potentialPath && potentialPath.startsWith('/admin') && loggedUser?.role === 'candidate') {
+        targetPath = '/candidate/dashboard';
+      } else if (potentialPath && potentialPath.startsWith('/candidate') && (loggedUser?.role === 'recruiter' || loggedUser?.role === 'admin')) {
+        targetPath = '/admin/dashboard';
+      } else {
+        targetPath = potentialPath;
+      }
+    } else if (redirectQuery) {
+      targetPath = redirectQuery;
+    } else if (loggedUser?.role === 'operations') {
+      targetPath = '/admin/operations/support';
+    } else if (loggedUser?.role === 'admin' || loggedUser?.role === 'recruiter') {
+      targetPath = '/admin/dashboard';
+    } else {
+      targetPath = '/candidate/dashboard';
+    }
+
+    navigate(targetPath, { replace: true });
+  };
+
   const features = [
     {
       icon: User,
@@ -227,6 +255,21 @@ const LoginPage = () => {
             )}
           </div>
         )}
+
+        {/* Direct Google Sign-In */}
+        <div className="mb-5 space-y-4">
+          <GoogleAuthButton
+            role={userType}
+            buttonText="Continue with Google"
+            onSuccess={handleGoogleSuccess}
+          />
+          <div className="relative flex items-center justify-center">
+            <div className="border-t border-slate-200 w-full" />
+            <span className="bg-white/95 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 absolute">
+              or continue with email
+            </span>
+          </div>
+        </div>
 
         {/* Login Form */}
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>

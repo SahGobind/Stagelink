@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   UserCheck,
@@ -29,6 +29,8 @@ import { mockOpportunities } from '../../data/mockOpportunities';
 import { mockTalentProfiles, FALLBACK_TALENT_AVATAR } from '../../data/mockTalentDirectory';
 import { useAuth } from '../../context/AuthContext';
 import { candidateService } from '../../services/candidateService';
+import { motion, AnimatePresence } from 'framer-motion';
+import ScrollReveal from '../../components/common/ScrollReveal';
 
 export const TOP_PRODUCTION_COUNTRIES = [
   {
@@ -155,8 +157,33 @@ export const TOP_PRODUCTION_COUNTRIES = [
 
 const HomePage = () => {
   const { isAuthenticated, user } = useAuth();
+  const navigate = useNavigate();
   const isRecruiter = isAuthenticated && (user?.role === 'recruiter' || user?.role === 'admin' || user?.role === 'super_admin');
   const [activeFaq, setActiveFaq] = useState(null);
+  const [heroQuery, setHeroQuery] = useState('');
+  const [heroLocation, setHeroLocation] = useState('');
+  const [heroMode, setHeroMode] = useState('roles'); // 'roles' | 'talent'
+
+  const handleHeroSearch = (e) => {
+    e.preventDefault();
+    const params = new URLSearchParams();
+    if (heroQuery.trim()) params.set('search', heroQuery.trim());
+    if (heroLocation.trim()) params.set('location', heroLocation.trim());
+    const qs = params.toString();
+    if (heroMode === 'talent') {
+      navigate(isRecruiter ? `/talent${qs ? `?${qs}` : ''}` : `/discover-talent${qs ? `?${qs}` : ''}`);
+    } else {
+      navigate(`/opportunities${qs ? `?${qs}` : ''}`);
+    }
+  };
+
+  const quickFilterPills = [
+    { label: 'Film & TV', to: '/opportunities?category=film-tv' },
+    { label: 'Paid Roles', to: '/opportunities?compensation=paid' },
+    { label: 'Voice-Over', to: '/opportunities?category=voice-over' },
+    { label: 'Freshers OK', to: '/opportunities?experience=freshers' },
+    { label: 'Mumbai', to: '/opportunities?location=mumbai' },
+  ];
 
   const faqs = [
     {
@@ -307,8 +334,105 @@ const HomePage = () => {
             </div>
           </div>
 
+          {/* Unified Glassmorphic Hiring Search Bar + Quick-Filter Pills */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            className="pt-6 space-y-3"
+          >
+            <form
+              onSubmit={handleHeroSearch}
+              className="bg-[#18191C]/90 backdrop-blur-xl border border-neutral-800 hover:border-neutral-700 focus-within:border-[#FA5A36]/60 rounded-2xl p-2 shadow-3d-card transition-all flex flex-col md:flex-row items-stretch md:items-center gap-2"
+            >
+              {/* Mode Switcher */}
+              <div className="flex bg-neutral-900/90 p-1 rounded-xl border border-neutral-800 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setHeroMode('roles')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    heroMode === 'roles'
+                      ? 'bg-[#FA5A36] text-white shadow-sm'
+                      : 'text-neutral-400 hover:text-white'
+                  }`}
+                >
+                  Casting Calls
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setHeroMode('talent')}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
+                    heroMode === 'talent'
+                      ? 'bg-[#FA5A36] text-white shadow-sm'
+                      : 'text-neutral-400 hover:text-white'
+                  }`}
+                >
+                  Talent Roster
+                </button>
+              </div>
+
+              {/* Role / Keyword Input */}
+              <div className="flex-1 flex items-center gap-2.5 px-3 py-1.5 border-b md:border-b-0 md:border-r border-neutral-800">
+                <Search className="w-4 h-4 text-[#FA5A36] shrink-0" />
+                <input
+                  type="text"
+                  value={heroQuery}
+                  onChange={(e) => setHeroQuery(e.target.value)}
+                  placeholder={
+                    heroMode === 'talent'
+                      ? 'Search actors, composers, editors, dancers...'
+                      : 'Search roles, skills, or production houses...'
+                  }
+                  className="w-full bg-transparent text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none"
+                />
+              </div>
+
+              {/* Location Input */}
+              <div className="md:w-52 flex items-center gap-2.5 px-3 py-1.5">
+                <MapPin className="w-4 h-4 text-neutral-400 shrink-0" />
+                <input
+                  type="text"
+                  value={heroLocation}
+                  onChange={(e) => setHeroLocation(e.target.value)}
+                  placeholder="City or Remote"
+                  className="w-full bg-transparent text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none"
+                />
+              </div>
+
+              {/* Search CTA */}
+              <button
+                type="submit"
+                className="px-5 py-2.5 bg-[#FA5A36] hover:bg-[#E64825] text-white text-xs sm:text-sm font-bold rounded-xl shadow-md shadow-[#FA5A36]/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0"
+              >
+                <span>{heroMode === 'talent' ? 'Find Talent' : 'Find Roles'}</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </form>
+
+            {/* Quick-Filter Pills */}
+            <div className="flex flex-wrap items-center gap-2 text-left">
+              <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider mr-1">
+                Trending:
+              </span>
+              {quickFilterPills.map((pill) => (
+                <Link
+                  key={pill.label}
+                  to={pill.to}
+                  className="px-3 py-1 rounded-full bg-neutral-900/80 hover:bg-[#FA5A36]/15 border border-neutral-800 hover:border-[#FA5A36]/40 text-[11px] font-medium text-neutral-300 hover:text-white transition-all"
+                >
+                  {pill.label}
+                </Link>
+              ))}
+            </div>
+          </motion.div>
+
           {/* Dual Action Gateway Cards: For Artists (Left) & For Production (Right) Side by Side */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 text-left pt-6 sm:pt-7">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 text-left pt-6 sm:pt-7"
+          >
             {/* Card 1: For Artists & Performers */}
             <div className="bg-[#18191C]/90 rounded-2xl p-5 sm:p-6 border border-neutral-800 shadow-xl hover:border-[#FA5A36]/40 hover:-translate-y-0.5 transition-all duration-300 space-y-4 relative overflow-hidden group flex flex-col justify-between">
               <div className="absolute -top-10 -right-10 w-36 h-36 bg-[#FA5A36]/10 rounded-full blur-2xl pointer-events-none" />
@@ -426,7 +550,7 @@ const HomePage = () => {
                 )}
               </div>
             </div>
-          </div>
+          </motion.div>
         </PageContainer>
       </section>
 
@@ -612,23 +736,25 @@ const HomePage = () => {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {benefits.map((b, i) => {
-              const Icon = b.icon;
-              return (
-                <div
-                  key={i}
-                  className="bg-[#18191C] p-6 sm:p-7 rounded-3xl border border-neutral-800 shadow-2xl hover:border-[#FA5A36]/50 hover:-translate-y-1 transition-all duration-300 text-left space-y-3.5 specular-top group"
-                >
-                  <div className="w-12 h-12 rounded-2xl bg-neutral-900 border border-neutral-700/80 flex items-center justify-center text-[#FA5A36] shadow-md group-hover:scale-105 group-hover:bg-[#FA5A36]/10 transition-all">
-                    <Icon className="w-6 h-6 stroke-[1.75]" />
+          <ScrollReveal variant="fadeUp">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {benefits.map((b, i) => {
+                const Icon = b.icon;
+                return (
+                  <div
+                    key={i}
+                    className="bg-[#18191C] p-6 sm:p-7 rounded-3xl border border-neutral-800 shadow-2xl hover:border-[#FA5A36]/50 hover:-translate-y-1 transition-all duration-300 text-left space-y-3.5 specular-top group"
+                  >
+                    <div className="w-12 h-12 rounded-2xl bg-neutral-900 border border-neutral-700/80 flex items-center justify-center text-[#FA5A36] shadow-md group-hover:scale-105 group-hover:bg-[#FA5A36]/10 transition-all">
+                      <Icon className="w-6 h-6 stroke-[1.75]" />
+                    </div>
+                    <h3 className="text-base font-bold text-white font-sans">{b.title}</h3>
+                    <p className="text-xs text-neutral-400 leading-relaxed font-normal">{b.desc}</p>
                   </div>
-                  <h3 className="text-base font-bold text-white font-sans">{b.title}</h3>
-                  <p className="text-xs text-neutral-400 leading-relaxed font-normal">{b.desc}</p>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          </ScrollReveal>
         </PageContainer>
       </section>
 
@@ -908,44 +1034,46 @@ const HomePage = () => {
           </div>
 
           {/* Connected Steps Row with 3D Depth */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {steps.map((step) => {
-              const Icon = step.icon;
-              return (
-                <div
-                  key={step.num}
-                  className="bg-[#18191C] p-6 sm:p-7 rounded-3xl border border-neutral-800 shadow-2xl hover:border-[#FA5A36]/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative text-left group specular-top"
-                >
-                  <div>
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="w-12 h-12 rounded-2xl bg-neutral-900 border border-neutral-700/80 flex items-center justify-center text-[#FA5A36] shadow-md group-hover:scale-105 group-hover:bg-[#FA5A36]/10 transition-all">
-                        <Icon className="w-5 h-5 stroke-[1.75]" />
+          <ScrollReveal variant="fadeUp" delay={0.08}>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {steps.map((step) => {
+                const Icon = step.icon;
+                return (
+                  <div
+                    key={step.num}
+                    className="bg-[#18191C] p-6 sm:p-7 rounded-3xl border border-neutral-800 shadow-2xl hover:border-[#FA5A36]/50 hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between relative text-left group specular-top"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between mb-4">
+                        <div className="w-12 h-12 rounded-2xl bg-neutral-900 border border-neutral-700/80 flex items-center justify-center text-[#FA5A36] shadow-md group-hover:scale-105 group-hover:bg-[#FA5A36]/10 transition-all">
+                          <Icon className="w-5 h-5 stroke-[1.75]" />
+                        </div>
+                        <span className="text-2xl font-bold font-sans text-neutral-600 group-hover:text-white transition-colors">
+                          {step.num}
+                        </span>
                       </div>
-                      <span className="text-2xl font-bold font-sans text-neutral-600 group-hover:text-white transition-colors">
-                        {step.num}
-                      </span>
-                    </div>
 
-                    <h3 className="text-base font-bold text-white font-sans mb-1.5">
-                      {step.title}
-                    </h3>
-                    <p className="text-xs text-neutral-400 leading-relaxed font-normal">
-                      {step.desc}
-                    </p>
-                    {step.num === '01' && (
-                      <Link
-                        to={isAuthenticated ? '/candidate/profile/setup' : '/signup?redirect=/candidate/profile/setup'}
-                        className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#FA5A36] hover:underline mt-4 group"
-                      >
-                        <span>Start Profile Setup</span>
-                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-                      </Link>
-                    )}
+                      <h3 className="text-base font-bold text-white font-sans mb-1.5">
+                        {step.title}
+                      </h3>
+                      <p className="text-xs text-neutral-400 leading-relaxed font-normal">
+                        {step.desc}
+                      </p>
+                      {step.num === '01' && (
+                        <Link
+                          to={isAuthenticated ? '/candidate/profile/setup' : '/signup?redirect=/candidate/profile/setup'}
+                          className="inline-flex items-center gap-1.5 text-[11px] font-bold text-[#FA5A36] hover:underline mt-4 group"
+                        >
+                          <span>Start Profile Setup</span>
+                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
+                        </Link>
+                      )}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
-          </div>
+                );
+              })}
+            </div>
+          </ScrollReveal>
         </PageContainer>
       </section>
 
@@ -971,20 +1099,30 @@ const HomePage = () => {
                 >
                   <button
                     onClick={() => setActiveFaq(isOpen ? null : idx)}
-                    className="w-full p-5 text-left flex items-center justify-between text-xs sm:text-sm font-semibold text-white hover:text-[#FA5A36] transition-colors"
+                    className="w-full p-5 text-left flex items-center justify-between text-xs sm:text-sm font-semibold text-white hover:text-[#FA5A36] transition-colors cursor-pointer"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
-                      className={`w-4 h-4 text-neutral-500 transition-transform duration-200 shrink-0 ml-4 ${
+                      className={`w-4 h-4 text-neutral-500 transition-transform duration-300 shrink-0 ml-4 ${
                         isOpen ? 'rotate-180 text-[#FA5A36]' : ''
                       }`}
                     />
                   </button>
-                  {isOpen && (
-                    <div className="px-5 pb-5 pt-0 text-xs sm:text-sm text-neutral-400 leading-relaxed border-t border-neutral-800/80 mt-1">
-                      {faq.a}
-                    </div>
-                  )}
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: 'auto', opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-5 pb-5 pt-0 text-xs sm:text-sm text-neutral-400 leading-relaxed border-t border-neutral-800/80 mt-1">
+                          {faq.a}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}

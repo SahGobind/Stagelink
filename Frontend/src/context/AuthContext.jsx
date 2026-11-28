@@ -88,6 +88,24 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
+  const loginWithGoogle = useCallback(async (googleData) => {
+    setLoading(true);
+    try {
+      const loggedUser = await authService.googleAuth(googleData);
+      setUser(loggedUser);
+      const fallbackPerms = DEFAULT_ROLE_PERMISSIONS[loggedUser?.role] || [];
+      setPermissions(fallbackPerms);
+      authService.fetchPermissions().then((data) => {
+        if (data && Array.isArray(data.permissions)) {
+          setPermissions(data.permissions);
+        }
+      }).catch(() => {});
+      return loggedUser;
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
   const signUp = useCallback(async (userData) => {
     const newUser = await authService.signUp(userData);
     setUser(newUser);
@@ -178,6 +196,7 @@ export const AuthProvider = ({ children }) => {
       isSuperAdmin,
       isAdmin,
       login,
+      loginWithGoogle,
       signUp,
       register,
       verifyEmail,
@@ -200,6 +219,7 @@ export const AuthProvider = ({ children }) => {
       isSuperAdmin,
       isAdmin,
       login,
+      loginWithGoogle,
       signUp,
       register,
       verifyEmail,

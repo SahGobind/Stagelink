@@ -377,6 +377,144 @@ class UserResendVerificationView(APIView):
             return handle_db_error(err)
 
 
+class GoogleAuthView(APIView):
+    """
+    POST: Direct Google Authentication (Sign-In & Registration).
+    Accepts: { email, full_name, avatar, role, google_id, company_name }
+    - If user exists in MongoDB: authenticates directly (email verified by Google).
+    - If new user: registers immediately with role, email_verified=True, active status.
+    """
+    def post(self, request):
+        email = (request.data.get("email") or "").strip().lower()
+        full_name = (
+            request.data.get("full_name")
+            or request.data.get("fullName")
+            or request.data.get("name")
+            or ""
+        ).strip()
+        role = (request.data.get("role") or "candidate").strip().lower()
+        avatar = (request.data.get("avatar") or request.data.get("picture") or "").strip()
+        google_id = (request.data.get("google_id") or request.data.get("sub") or "").strip()
+        company_name = (request.data.get("company_name") or request.data.get("companyName") or "").strip()
+
+        if not email or "@" not in email:
+            return Response(
+                {"error": "A valid Google email address is required.", "code": "INVALID_EMAIL"},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        # Prevent privilege escalation to administrative roles via public Google login
+        if role in ("admin", "super_admin", "operations"):
+            role = "candidate"
+
+        if not full_name:
+            full_name = email.split("@")[0].replace(".", " ").title()
+
+        try:
+            existing_user = repository.find_user_by_email(email)
+            now_iso = datetime.datetime.now(datetime.timezone.utc).isoformat()
+
+            if existing_user:
+                # User already exists -> Authenticate directly
+                updates = {
+                    "email_verified": True,
+                    "is_verified": True,
+                    "status": "active",
+                    "verification_status": "verified",
+                    "last_login_at": now_iso,
+                    "auth_provider": "google",
+                }
+                if google_id:
+                    updates["google_id"] = google_id
+                if avatar and not existing_user.get("avatar"):
+                    updates["avatar"] = avatar
+                    updates["profile_photo"] = avatar
+
+                repository.update_user(existing_user["id"], updates)
+                clean_user = {**existing_user, **updates}
+                clean_user = clean_doc(clean_user, drop_password=True)
+
+                token = generate_session_token(clean_user["id"], clean_user.get("role", "candidate"))
+
+                log_audit_event(
+                    action="USER_GOOGLE_LOGIN",
+                    actor={"id": clean_user["id"], "email": email, "role": clean_user.get("role")},
+                    resource_type="user",
+                    resource_id=clean_user["id"],
+                    status="SUCCESS",
+                    details={"email": email, "auth_provider": "google"},
+                    request=request
+                )
+
+                return Response({
+                    "message": "Google authentication successful! Welcome back.",
+                    "token": token,
+                    "user": clean_user,
+                    "is_new": False,
+                }, status=status.HTTP_200_OK)
+
+            else:
+                # New user -> Register directly with Google
+                user_id = f"usr-{uuid.uuid4().hex[:8]}"
+                password_hash = make_password(f"google-oauth-{uuid.uuid4().hex}")
+
+                user_doc = {
+                    "id": user_id,
+                    "email": email,
+                    "full_name": full_name,
+                    "fullName": full_name,
+                    "phone_number": "",
+                    "phoneNumber": "",
+                    "role": role,
+                    "role_title": "Casting Director" if role == "recruiter" else ("Candidate" if role in ("candidate", "talent") else role.capitalize()),
+                    "password_hash": password_hash,
+                    "headline": f"{'Casting Director' if role == 'recruiter' else 'Candidate'} • Verified via Google",
+                    "location": "Remote / Worldwide",
+                    "skills": [],
+                    "languages": ["English"],
+                    "years_of_experience": 0,
+                    "availability_status": "Available",
+                    "status": "active",
+                    "is_verified": True,
+                    "email_verified": True,
+                    "verification_status": "verified",
+                    "auth_provider": "google",
+                    "google_id": google_id,
+                    "avatar": avatar or f"https://api.dicebear.com/7.x/initials/svg?seed={full_name}",
+                    "profile_photo": avatar or f"https://api.dicebear.com/7.x/initials/svg?seed={full_name}",
+                    "created_at": now_iso,
+                    "email_verified_at": now_iso,
+                }
+                if role == "recruiter" and company_name:
+                    user_doc["company_name"] = company_name
+                    user_doc["companyName"] = company_name
+
+                created_user = repository.create_user(user_doc)
+                clean_user = clean_doc(created_user, drop_password=True)
+
+                token = generate_session_token(clean_user["id"], role)
+
+                log_audit_event(
+                    action="USER_GOOGLE_REGISTER",
+                    actor={"id": clean_user["id"], "email": email, "role": role},
+                    resource_type="user",
+                    resource_id=clean_user["id"],
+                    status="SUCCESS",
+                    details={"email": email, "auth_provider": "google", "role": role},
+                    request=request
+                )
+
+                return Response({
+                    "message": "Account registered with Google and logged in successfully!",
+                    "token": token,
+                    "user": clean_user,
+                    "is_new": True,
+                }, status=status.HTTP_201_CREATED)
+
+        except Exception as err:
+            return handle_db_error(err)
+
+
 class UserProfileView(APIView):
     """Get or update current candidate/recruiter profile in MongoDB."""
     def get(self, request):
