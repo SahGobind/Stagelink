@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import {
   ArrowRight,
   UserCheck,
@@ -31,6 +31,7 @@ import { useAuth } from '../../context/AuthContext';
 import { candidateService } from '../../services/candidateService';
 import { motion, AnimatePresence } from 'framer-motion';
 import ScrollReveal from '../../components/common/ScrollReveal';
+import TiltCard3D from '../../components/common/TiltCard3D';
 
 export const TOP_PRODUCTION_COUNTRIES = [
   {
@@ -157,33 +158,8 @@ export const TOP_PRODUCTION_COUNTRIES = [
 
 const HomePage = () => {
   const { isAuthenticated, user } = useAuth();
-  const navigate = useNavigate();
   const isRecruiter = isAuthenticated && (user?.role === 'recruiter' || user?.role === 'admin' || user?.role === 'super_admin');
   const [activeFaq, setActiveFaq] = useState(null);
-  const [heroQuery, setHeroQuery] = useState('');
-  const [heroLocation, setHeroLocation] = useState('');
-  const [heroMode, setHeroMode] = useState('roles'); // 'roles' | 'talent'
-
-  const handleHeroSearch = (e) => {
-    e.preventDefault();
-    const params = new URLSearchParams();
-    if (heroQuery.trim()) params.set('search', heroQuery.trim());
-    if (heroLocation.trim()) params.set('location', heroLocation.trim());
-    const qs = params.toString();
-    if (heroMode === 'talent') {
-      navigate(isRecruiter ? `/talent${qs ? `?${qs}` : ''}` : `/discover-talent${qs ? `?${qs}` : ''}`);
-    } else {
-      navigate(`/opportunities${qs ? `?${qs}` : ''}`);
-    }
-  };
-
-  const quickFilterPills = [
-    { label: 'Film & TV', to: '/opportunities?category=film-tv' },
-    { label: 'Paid Roles', to: '/opportunities?compensation=paid' },
-    { label: 'Voice-Over', to: '/opportunities?category=voice-over' },
-    { label: 'Freshers OK', to: '/opportunities?experience=freshers' },
-    { label: 'Mumbai', to: '/opportunities?location=mumbai' },
-  ];
 
   const faqs = [
     {
@@ -334,98 +310,6 @@ const HomePage = () => {
             </div>
           </div>
 
-          {/* Unified Glassmorphic Hiring Search Bar + Quick-Filter Pills */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="pt-6 space-y-3"
-          >
-            <form
-              onSubmit={handleHeroSearch}
-              className="bg-[#18191C]/90 backdrop-blur-xl border border-neutral-800 hover:border-neutral-700 focus-within:border-[#FA5A36]/60 rounded-2xl p-2 shadow-3d-card transition-all flex flex-col md:flex-row items-stretch md:items-center gap-2"
-            >
-              {/* Mode Switcher */}
-              <div className="flex bg-neutral-900/90 p-1 rounded-xl border border-neutral-800 shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setHeroMode('roles')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                    heroMode === 'roles'
-                      ? 'bg-[#FA5A36] text-white shadow-sm'
-                      : 'text-neutral-400 hover:text-white'
-                  }`}
-                >
-                  Casting Calls
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setHeroMode('talent')}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer ${
-                    heroMode === 'talent'
-                      ? 'bg-[#FA5A36] text-white shadow-sm'
-                      : 'text-neutral-400 hover:text-white'
-                  }`}
-                >
-                  Talent Roster
-                </button>
-              </div>
-
-              {/* Role / Keyword Input */}
-              <div className="flex-1 flex items-center gap-2.5 px-3 py-1.5 border-b md:border-b-0 md:border-r border-neutral-800">
-                <Search className="w-4 h-4 text-[#FA5A36] shrink-0" />
-                <input
-                  type="text"
-                  value={heroQuery}
-                  onChange={(e) => setHeroQuery(e.target.value)}
-                  placeholder={
-                    heroMode === 'talent'
-                      ? 'Search actors, composers, editors, dancers...'
-                      : 'Search roles, skills, or production houses...'
-                  }
-                  className="w-full bg-transparent text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none"
-                />
-              </div>
-
-              {/* Location Input */}
-              <div className="md:w-52 flex items-center gap-2.5 px-3 py-1.5">
-                <MapPin className="w-4 h-4 text-neutral-400 shrink-0" />
-                <input
-                  type="text"
-                  value={heroLocation}
-                  onChange={(e) => setHeroLocation(e.target.value)}
-                  placeholder="City or Remote"
-                  className="w-full bg-transparent text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none"
-                />
-              </div>
-
-              {/* Search CTA */}
-              <button
-                type="submit"
-                className="px-5 py-2.5 bg-[#FA5A36] hover:bg-[#E64825] text-white text-xs sm:text-sm font-bold rounded-xl shadow-md shadow-[#FA5A36]/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2 cursor-pointer shrink-0"
-              >
-                <span>{heroMode === 'talent' ? 'Find Talent' : 'Find Roles'}</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-            </form>
-
-            {/* Quick-Filter Pills */}
-            <div className="flex flex-wrap items-center gap-2 text-left">
-              <span className="text-[11px] font-semibold text-neutral-500 uppercase tracking-wider mr-1">
-                Trending:
-              </span>
-              {quickFilterPills.map((pill) => (
-                <Link
-                  key={pill.label}
-                  to={pill.to}
-                  className="px-3 py-1 rounded-full bg-neutral-900/80 hover:bg-[#FA5A36]/15 border border-neutral-800 hover:border-[#FA5A36]/40 text-[11px] font-medium text-neutral-300 hover:text-white transition-all"
-                >
-                  {pill.label}
-                </Link>
-              ))}
-            </div>
-          </motion.div>
-
           {/* Dual Action Gateway Cards: For Artists (Left) & For Production (Right) Side by Side */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -434,10 +318,10 @@ const HomePage = () => {
             className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5 text-left pt-6 sm:pt-7"
           >
             {/* Card 1: For Artists & Performers */}
-            <div className="bg-[#18191C]/90 rounded-2xl p-5 sm:p-6 border border-neutral-800 shadow-xl hover:border-[#FA5A36]/40 hover:-translate-y-0.5 transition-all duration-300 space-y-4 relative overflow-hidden group flex flex-col justify-between">
+            <TiltCard3D className="bg-[#18191C]/90 rounded-2xl p-5 sm:p-6 border border-neutral-800 shadow-xl hover:border-[#FA5A36]/50 hover:shadow-3d-card-hover transition-colors duration-300 space-y-4 relative overflow-hidden group flex flex-col justify-between">
               <div className="absolute -top-10 -right-10 w-36 h-36 bg-[#FA5A36]/10 rounded-full blur-2xl pointer-events-none" />
 
-              <div className="space-y-3 relative z-10">
+              <div className="space-y-3 relative z-10" style={{ transform: 'translateZ(20px)' }}>
                 <div className="flex items-center space-x-3.5">
                   <div className="w-10 h-10 rounded-xl bg-neutral-900 border border-neutral-700/80 text-[#FA5A36] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-200 shrink-0">
                     <Sparkles className="w-5 h-5" />
@@ -453,7 +337,7 @@ const HomePage = () => {
                 </div>
               </div>
 
-              <div className="pt-1 flex flex-wrap items-center gap-3 relative z-10">
+              <div className="pt-1 flex flex-wrap items-center gap-3 relative z-10" style={{ transform: 'translateZ(24px)' }}>
                 {isAuthenticated ? (
                   <>
                     <Link
@@ -490,13 +374,13 @@ const HomePage = () => {
                   </>
                 )}
               </div>
-            </div>
+            </TiltCard3D>
 
             {/* Card 2: For Company & Production */}
-            <div className="bg-[#18191C]/90 rounded-2xl p-5 sm:p-6 border border-neutral-800 shadow-xl hover:border-[#FA5A36]/40 hover:-translate-y-0.5 transition-all duration-300 space-y-4 relative overflow-hidden group flex flex-col justify-between">
+            <TiltCard3D className="bg-[#18191C]/90 rounded-2xl p-5 sm:p-6 border border-neutral-800 shadow-xl hover:border-[#FA5A36]/50 hover:shadow-3d-card-hover transition-colors duration-300 space-y-4 relative overflow-hidden group flex flex-col justify-between">
               <div className="absolute -top-10 -right-10 w-36 h-36 bg-[#FA5A36]/10 rounded-full blur-2xl pointer-events-none" />
 
-              <div className="space-y-3 relative z-10">
+              <div className="space-y-3 relative z-10" style={{ transform: 'translateZ(20px)' }}>
                 <div className="flex items-center space-x-3.5">
                   <div className="w-10 h-10 rounded-xl bg-neutral-900 border border-neutral-700/80 text-[#FA5A36] flex items-center justify-center shadow-md group-hover:scale-105 transition-transform duration-200 shrink-0">
                     <Building2 className="w-5 h-5" />
@@ -512,7 +396,7 @@ const HomePage = () => {
                 </div>
               </div>
 
-              <div className="pt-1 flex flex-wrap items-center gap-3 relative z-10">
+              <div className="pt-1 flex flex-wrap items-center gap-3 relative z-10" style={{ transform: 'translateZ(24px)' }}>
                 {isRecruiter ? (
                   <>
                     <Link
@@ -549,7 +433,7 @@ const HomePage = () => {
                   </>
                 )}
               </div>
-            </div>
+            </TiltCard3D>
           </motion.div>
         </PageContainer>
       </section>
