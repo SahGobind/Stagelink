@@ -514,7 +514,7 @@ const MyApplicationsPage = () => {
                             {appliedApp && (
                               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-pink-50 text-brand-pink border border-pink-200">
                                 <CheckCircle2 className="w-3 h-3 text-brand-pink" />
-                                <span>Applied • {appliedApp.status || 'Under Review'}</span>
+                                <span>Applied Ã¢â‚¬Â¢ {appliedApp.status || 'Under Review'}</span>
                               </span>
                             )}
                           </div>
@@ -624,7 +624,7 @@ const MyApplicationsPage = () => {
                         ) : (
                           <Link
                             to={`/candidate/casting-calls/${job.id}?apply=true`}
-                            className="px-5 py-2 rounded-xl text-xs font-bold text-white bg-gradient-to-r from-[#FA5A36] to-[#FB6947] hover:brightness-105 active:scale-95 transition-all flex items-center gap-1.5 shadow-xs"
+                            className="px-5 py-2 rounded-xl text-xs font-bold text-neutral-950 bg-gradient-to-r from-[#A3E635] to-[#BEF264] hover:brightness-105 active:scale-95 transition-all flex items-center gap-1.5 shadow-xs"
                           >
                             <span>Apply Now</span>
                             <ArrowRight className="w-3.5 h-3.5" />

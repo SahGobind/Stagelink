@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useSearchParams, useLocation, Link } from 'react-router-dom';
+import { useSearchParams, useLocation } from 'react-router-dom';
 import {
   Search,
   X,
@@ -9,14 +9,6 @@ import {
   CheckCircle2,
   ShieldCheck,
   ArrowLeft,
-  MapPin,
-  Calendar,
-  Briefcase,
-  Building2,
-  ArrowRight,
-  Columns2,
-  LayoutGrid,
-  Banknote,
 } from 'lucide-react';
 import PageContainer from '../../components/layout/PageContainer';
 import BackButton from '../../components/common/BackButton';
@@ -49,9 +41,7 @@ const OpportunitiesPage = () => {
   const [selectedCompensationType, setSelectedCompensationType] = useState(() => searchParams.get('compensation') || '');
   const [selectedDeadline, setSelectedDeadline] = useState('');
   const [sortBy, setSortBy] = useState('newest'); // 'newest' | 'relevant' | 'deadline'
-  const [visibleCount, setVisibleCount] = useState(10);
-  const [viewMode, setViewMode] = useState('split'); // 'split' | 'grid'
-  const [selectedOppId, setSelectedOppId] = useState(null);
+  const [visibleCount, setVisibleCount] = useState(9);
 
   // Available Filter Options
   const projectTypeOptions = [
@@ -123,7 +113,7 @@ const OpportunitiesPage = () => {
   const deadlineOptions = [
     { value: '', label: 'All Deadlines' },
     { value: 'active', label: 'Open / Not Expired' },
-    { value: 'closing_soon', label: 'Closing Soon (≤ 7 Days)' },
+    { value: 'closing_soon', label: 'Closing Soon (Ã¢â€°Â¤ 7 Days)' },
   ];
 
   // Clear all filters
@@ -350,19 +340,11 @@ const OpportunitiesPage = () => {
   const totalCount = filteredAndSortedOpportunities.length;
   const canLoadMore = visibleCount < totalCount;
 
-  const selectedOpportunity = useMemo(() => {
-    if (!displayedOpportunities.length) return null;
-    return (
-      displayedOpportunities.find((o) => o.id === selectedOppId) ||
-      displayedOpportunities[0]
-    );
-  }, [displayedOpportunities, selectedOppId]);
-
   return (
-    <div className="bg-[#111214] text-neutral-100 min-h-screen pb-20">
+    <div className="bg-[#090D12] text-neutral-100 min-h-screen pb-20">
       {/* 1. COMPACT HERO HEADER */}
-      <section className="bg-[#18191C]/60 border-b border-neutral-800/80 py-4 sm:py-5 text-left">
-        <PageContainer>
+      <section className="bg-[#111821]/60 border-b border-neutral-800/80 py-4 sm:py-5 text-left">
+        <PageContainer className="py-0">
           <div className="mb-3">
             <BackButton fallback={backFallback} label={backLabel} variant="dark" />
           </div>
@@ -373,14 +355,14 @@ const OpportunitiesPage = () => {
                 <span className="text-[10px] font-bold tracking-widest uppercase text-neutral-400">
                   Casting Directory
                 </span>
-                <span className="text-neutral-700">•</span>
+                <span className="text-neutral-700">Ã¢â‚¬Â¢</span>
                 <span className="text-xs font-semibold text-emerald-400 flex items-center gap-1.5">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
                   {allOpportunities.length} Active Auditions
                 </span>
               </div>
               <h1 className="text-2xl sm:text-3xl font-bold font-sans text-white tracking-tight">
-                Casting Calls &amp; <span className="text-[#FA5A36] font-sans">Auditions</span>
+                Casting Calls &amp; <span className="text-[#A3E635] font-sans">Auditions</span>
               </h1>
             </div>
 
@@ -397,7 +379,7 @@ const OpportunitiesPage = () => {
 
       {/* 2. SEARCH & FILTER CONTROLS */}
       <PageContainer className="pt-5 sm:pt-6 space-y-6">
-        <div className="bg-[#18191C]/90 backdrop-blur-xl rounded-3xl p-5 sm:p-6 border border-neutral-800 shadow-xl space-y-5">
+        <div className="bg-[#111821]/90 backdrop-blur-xl rounded-3xl p-5 sm:p-6 border border-neutral-800 shadow-xl space-y-5">
           {/* Top Search Input */}
           <div className="relative">
             <Search className="w-4 h-4 text-neutral-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -406,7 +388,7 @@ const OpportunitiesPage = () => {
               placeholder="Search by title, production company, character, skill, or keyword..."
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              className="w-full pl-11 pr-10 py-3.5 bg-neutral-900 border border-neutral-800 rounded-2xl text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#FA5A36]/20 focus:border-[#FA5A36] transition-all"
+              className="w-full pl-11 pr-10 py-3.5 bg-neutral-900 border border-neutral-800 rounded-2xl text-xs sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:ring-2 focus:ring-[#A3E635]/20 focus:border-[#A3E635] transition-all"
             />
             {search && (
               <button
@@ -438,7 +420,7 @@ const OpportunitiesPage = () => {
                       setSearchParams({});
                     }
                   }}
-                  className="w-full px-3.5 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-neutral-200 font-medium appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-[#FA5A36]/20 focus:border-[#FA5A36] cursor-pointer"
+                  className="w-full px-3.5 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-neutral-200 font-medium appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-[#A3E635]/20 focus:border-[#A3E635] cursor-pointer"
                 >
                   {projectTypeOptions.map((opt) => (
                     <option key={opt.value} value={opt.value} className="bg-neutral-900 text-white">
@@ -459,7 +441,7 @@ const OpportunitiesPage = () => {
                 <select
                   value={selectedTalentCategory}
                   onChange={(e) => setSelectedTalentCategory(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-neutral-200 font-medium appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-[#FA5A36]/20 focus:border-[#FA5A36] cursor-pointer"
+                  className="w-full px-3.5 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-neutral-200 font-medium appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-[#A3E635]/20 focus:border-[#A3E635] cursor-pointer"
                 >
                   {talentCategoryOptions.map((opt) => (
                     <option key={opt.value} value={opt.value} className="bg-neutral-900 text-white">
@@ -480,7 +462,7 @@ const OpportunitiesPage = () => {
                 <select
                   value={selectedLocation}
                   onChange={(e) => setSelectedLocation(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-neutral-200 font-medium appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-[#FA5A36]/20 focus:border-[#FA5A36] cursor-pointer"
+                  className="w-full px-3.5 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-neutral-200 font-medium appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-[#A3E635]/20 focus:border-[#A3E635] cursor-pointer"
                 >
                   {locationOptions.map((opt) => (
                     <option key={opt.value} value={opt.value} className="bg-neutral-900 text-white">
@@ -501,7 +483,7 @@ const OpportunitiesPage = () => {
                 <select
                   value={selectedExperience}
                   onChange={(e) => setSelectedExperience(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-neutral-200 font-medium appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-[#FA5A36]/20 focus:border-[#FA5A36] cursor-pointer"
+                  className="w-full px-3.5 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-neutral-200 font-medium appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-[#A3E635]/20 focus:border-[#A3E635] cursor-pointer"
                 >
                   {experienceOptions.map((opt) => (
                     <option key={opt.value} value={opt.value} className="bg-neutral-900 text-white">
@@ -522,7 +504,7 @@ const OpportunitiesPage = () => {
                 <select
                   value={selectedLanguage}
                   onChange={(e) => setSelectedLanguage(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-neutral-200 font-medium appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-[#FA5A36]/20 focus:border-[#FA5A36] cursor-pointer"
+                  className="w-full px-3.5 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-neutral-200 font-medium appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-[#A3E635]/20 focus:border-[#A3E635] cursor-pointer"
                 >
                   {languageOptions.map((opt) => (
                     <option key={opt.value} value={opt.value} className="bg-neutral-900 text-white">
@@ -543,7 +525,7 @@ const OpportunitiesPage = () => {
                 <select
                   value={selectedCompensationType}
                   onChange={(e) => setSelectedCompensationType(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-neutral-200 font-medium appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-[#FA5A36]/20 focus:border-[#FA5A36] cursor-pointer"
+                  className="w-full px-3.5 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-neutral-200 font-medium appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-[#A3E635]/20 focus:border-[#A3E635] cursor-pointer"
                 >
                   {compensationTypeOptions.map((opt) => (
                     <option key={opt.value} value={opt.value} className="bg-neutral-900 text-white">
@@ -564,7 +546,7 @@ const OpportunitiesPage = () => {
                 <select
                   value={selectedDeadline}
                   onChange={(e) => setSelectedDeadline(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-neutral-200 font-medium appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-[#FA5A36]/20 focus:border-[#FA5A36] cursor-pointer"
+                  className="w-full px-3.5 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-neutral-200 font-medium appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-[#A3E635]/20 focus:border-[#A3E635] cursor-pointer"
                 >
                   {deadlineOptions.map((opt) => (
                     <option key={opt.value} value={opt.value} className="bg-neutral-900 text-white">
@@ -585,7 +567,7 @@ const OpportunitiesPage = () => {
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-neutral-200 font-medium appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-[#FA5A36]/20 focus:border-[#FA5A36] cursor-pointer"
+                  className="w-full px-3.5 py-2.5 bg-neutral-900 border border-neutral-800 rounded-xl text-xs text-neutral-200 font-medium appearance-none pr-8 focus:outline-none focus:ring-2 focus:ring-[#A3E635]/20 focus:border-[#A3E635] cursor-pointer"
                 >
                   <option value="newest" className="bg-neutral-900 text-white">Newest First</option>
                   <option value="relevant" className="bg-neutral-900 text-white">Most Relevant</option>
@@ -602,7 +584,7 @@ const OpportunitiesPage = () => {
               <span className="text-neutral-400 font-medium mr-1">Active Filters:</span>
 
               {search && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FA5A36]/15 text-[#FA5A36] border border-[#FA5A36]/30 text-xs font-semibold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/30 text-xs font-semibold">
                   Search: "{search}"
                   <button onClick={() => setSearch('')} aria-label="Remove search filter">
                     <X className="w-3 h-3 hover:text-white" />
@@ -611,7 +593,7 @@ const OpportunitiesPage = () => {
               )}
 
               {selectedProjectType && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FA5A36]/15 text-[#FA5A36] border border-[#FA5A36]/30 text-xs font-semibold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/30 text-xs font-semibold">
                   Type: {projectTypeOptions.find((p) => p.value === selectedProjectType)?.label}
                   <button onClick={() => setSelectedProjectType('')} aria-label="Remove type filter">
                     <X className="w-3 h-3 hover:text-white" />
@@ -620,7 +602,7 @@ const OpportunitiesPage = () => {
               )}
 
               {selectedTalentCategory && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FA5A36]/15 text-[#FA5A36] border border-[#FA5A36]/30 text-xs font-semibold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/30 text-xs font-semibold">
                   Talent: {talentCategoryOptions.find((t) => t.value === selectedTalentCategory)?.label}
                   <button onClick={() => setSelectedTalentCategory('')} aria-label="Remove talent filter">
                     <X className="w-3 h-3 hover:text-white" />
@@ -629,7 +611,7 @@ const OpportunitiesPage = () => {
               )}
 
               {selectedLocation && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FA5A36]/15 text-[#FA5A36] border border-[#FA5A36]/30 text-xs font-semibold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/30 text-xs font-semibold">
                   Location: {selectedLocation}
                   <button onClick={() => setSelectedLocation('')} aria-label="Remove location filter">
                     <X className="w-3 h-3 hover:text-white" />
@@ -638,7 +620,7 @@ const OpportunitiesPage = () => {
               )}
 
               {selectedExperience && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FA5A36]/15 text-[#FA5A36] border border-[#FA5A36]/30 text-xs font-semibold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/30 text-xs font-semibold">
                   Experience: {selectedExperience}
                   <button onClick={() => setSelectedExperience('')} aria-label="Remove experience filter">
                     <X className="w-3 h-3 hover:text-white" />
@@ -647,7 +629,7 @@ const OpportunitiesPage = () => {
               )}
 
               {selectedLanguage && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FA5A36]/15 text-[#FA5A36] border border-[#FA5A36]/30 text-xs font-semibold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/30 text-xs font-semibold">
                   Language: {selectedLanguage}
                   <button onClick={() => setSelectedLanguage('')} aria-label="Remove language filter">
                     <X className="w-3 h-3 hover:text-white" />
@@ -656,7 +638,7 @@ const OpportunitiesPage = () => {
               )}
 
               {selectedCompensationType && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FA5A36]/15 text-[#FA5A36] border border-[#FA5A36]/30 text-xs font-semibold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/30 text-xs font-semibold">
                   Comp: {selectedCompensationType}
                   <button onClick={() => setSelectedCompensationType('')} aria-label="Remove compensation filter">
                     <X className="w-3 h-3 hover:text-white" />
@@ -665,7 +647,7 @@ const OpportunitiesPage = () => {
               )}
 
               {selectedDeadline && (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FA5A36]/15 text-[#FA5A36] border border-[#FA5A36]/30 text-xs font-semibold">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#A3E635]/15 text-[#A3E635] border border-[#A3E635]/30 text-xs font-semibold">
                   Deadline: {selectedDeadline}
                   <button onClick={() => setSelectedDeadline('')} aria-label="Remove deadline filter">
                     <X className="w-3 h-3 hover:text-white" />
@@ -676,7 +658,7 @@ const OpportunitiesPage = () => {
               <button
                 type="button"
                 onClick={handleClearFilters}
-                className="inline-flex items-center gap-1 text-xs text-neutral-400 hover:text-[#FA5A36] ml-auto font-medium cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs text-neutral-400 hover:text-[#A3E635] ml-auto font-medium cursor-pointer"
               >
                 <RotateCcw className="w-3 h-3" />
                 <span>Reset All Filters</span>
@@ -686,50 +668,15 @@ const OpportunitiesPage = () => {
         </div>
 
         {/* 3. LISTINGS RESULTS HEADER */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-neutral-400 text-left">
+        <div className="flex items-center justify-between text-xs text-neutral-400 text-left">
           <div>
             Showing <strong className="text-white font-bold">{displayedOpportunities.length}</strong> of{' '}
             <strong className="text-white font-bold">{totalCount}</strong> published casting call
             {totalCount !== 1 ? 's' : ''}
           </div>
-
-          <div className="flex items-center gap-2.5 flex-wrap">
-            {/* View Mode Switcher (Desktop Split vs Grid) */}
-            <div className="hidden lg:inline-flex items-center bg-neutral-900 border border-neutral-800 rounded-xl p-1">
-              <button
-                type="button"
-                onClick={() => setViewMode('split')}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
-                  viewMode === 'split'
-                    ? 'bg-[#FA5A36] text-white shadow-xs'
-                    : 'text-neutral-400 hover:text-white'
-                }`}
-              >
-                <Columns2 className="w-3.5 h-3.5" />
-                <span>Split View</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => setViewMode('grid')}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-all cursor-pointer ${
-                  viewMode === 'grid'
-                    ? 'bg-[#FA5A36] text-white shadow-xs'
-                    : 'text-neutral-400 hover:text-white'
-                }`}
-              >
-                <LayoutGrid className="w-3.5 h-3.5" />
-                <span>Grid View</span>
-              </button>
-            </div>
-
-            <span className="inline-flex items-center gap-1 text-emerald-300 bg-emerald-950/60 px-2.5 py-1 rounded-full border border-emerald-800/60 text-[11px] font-semibold">
-              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Verified &amp; Published Only</span>
-            </span>
-          </div>
         </div>
 
-        {/* 4. OPPORTUNITIES SPLIT-PANE / GRID / EMPTY STATE */}
+        {/* 4. OPPORTUNITIES GRID / EMPTY STATE */}
         {displayedOpportunities.length === 0 ? (
           <EmptyState
             title="No Matching Casting Calls Found"
@@ -737,210 +684,6 @@ const OpportunitiesPage = () => {
             actionText="Reset All Filters"
             onAction={handleClearFilters}
           />
-        ) : viewMode === 'split' ? (
-          <>
-            {/* Mobile / Tablet fallback grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:hidden">
-              {displayedOpportunities.map((opp) => (
-                <OpportunityCard key={opp.id} opportunity={opp} />
-              ))}
-            </div>
-
-            {/* Desktop Split-Pane Master-Detail View */}
-            <div className="hidden lg:grid lg:grid-cols-12 gap-6 items-start text-left">
-              {/* Left Master List (5 cols) */}
-              <div className="lg:col-span-5 space-y-3">
-                {displayedOpportunities.map((opp) => {
-                  const isSelected = selectedOpportunity?.id === opp.id;
-                  return (
-                    <div
-                      key={opp.id}
-                      onClick={() => setSelectedOppId(opp.id)}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') {
-                          e.preventDefault();
-                          setSelectedOppId(opp.id);
-                        }
-                      }}
-                      className={`p-4 rounded-2xl border transition-all cursor-pointer group ${
-                        isSelected
-                          ? 'bg-[#1F2024] border-[#FA5A36] shadow-lg shadow-[#FA5A36]/10'
-                          : 'bg-[#18191C] border-neutral-800 hover:border-neutral-700 hover:bg-[#1B1C20]'
-                      }`}
-                    >
-                      <div className="flex items-start justify-between gap-2 mb-1.5">
-                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-neutral-900 border border-neutral-800 text-[#FA5A36]">
-                          {opp.projectType || opp.category || 'Casting Call'}
-                        </span>
-                        {opp.compensationType && (
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/25">
-                            {opp.compensationType}
-                          </span>
-                        )}
-                      </div>
-
-                      <h3
-                        className={`text-sm font-bold leading-snug mb-1 transition-colors ${
-                          isSelected ? 'text-[#FA5A36]' : 'text-white group-hover:text-[#FA5A36]'
-                        }`}
-                      >
-                        {opp.title}
-                      </h3>
-
-                      <p className="text-xs text-neutral-400 font-medium flex items-center gap-1.5 mb-2.5">
-                        <Building2 className="w-3.5 h-3.5 text-neutral-500 shrink-0" />
-                        <span className="truncate">{opp.productionCompany || 'Verified Studio'}</span>
-                        <CheckCircle2 className="w-3 h-3 text-emerald-400 shrink-0" />
-                      </p>
-
-                      <div className="flex items-center justify-between text-[11px] text-neutral-400 pt-2 border-t border-neutral-800/80">
-                        <span className="flex items-center gap-1 truncate">
-                          <MapPin className="w-3 h-3 text-[#FA5A36] shrink-0" />
-                          <span className="truncate">{opp.location || 'Remote'}</span>
-                        </span>
-                        {opp.deadline && (
-                          <span className="flex items-center gap-1 shrink-0 text-neutral-500">
-                            <Calendar className="w-3 h-3" />
-                            <span>{opp.deadline}</span>
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Right Sticky Detail Panel (7 cols) */}
-              {selectedOpportunity && (
-                <div className="lg:col-span-7 lg:sticky lg:top-24 bg-[#18191C] rounded-3xl border border-neutral-800 shadow-2xl overflow-hidden max-h-[calc(100vh-7.5rem)] flex flex-col">
-                  {/* Top Header */}
-                  <div className="p-6 border-b border-neutral-800 bg-[#1B1C20]/90 space-y-4 shrink-0">
-                    <div className="flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex items-center gap-2">
-                        <span className="px-2.5 py-1 rounded-full bg-[#FA5A36]/15 border border-[#FA5A36]/30 text-[#FA5A36] text-[11px] font-bold">
-                          {selectedOpportunity.projectType || selectedOpportunity.category || 'Casting Call'}
-                        </span>
-                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[11px] font-semibold">
-                          <ShieldCheck className="w-3.5 h-3.5" />
-                          Verified Production
-                        </span>
-                      </div>
-                      {selectedOpportunity.deadline && (
-                        <span className="text-xs text-neutral-400 flex items-center gap-1.5">
-                          <Calendar className="w-3.5 h-3.5 text-[#FA5A36]" />
-                          <span>Deadline: <strong className="text-white">{selectedOpportunity.deadline}</strong></span>
-                        </span>
-                      )}
-                    </div>
-
-                    <div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-white leading-tight">
-                        {selectedOpportunity.title}
-                      </h2>
-                      <p className="text-xs sm:text-sm text-neutral-300 mt-1 flex items-center gap-2">
-                        <Building2 className="w-4 h-4 text-[#FA5A36]" />
-                        <span className="font-semibold">{selectedOpportunity.productionCompany || 'Verified Production House'}</span>
-                        <span className="text-neutral-600">•</span>
-                        <MapPin className="w-3.5 h-3.5 text-neutral-400" />
-                        <span>{selectedOpportunity.location || 'Remote / Worldwide'}</span>
-                      </p>
-                    </div>
-
-                    {/* Key Meta Pills + Primary CTA */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                      <div className="flex flex-wrap items-center gap-2 text-xs">
-                        {selectedOpportunity.compensation && (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-neutral-900 border border-neutral-800 text-emerald-400 font-semibold">
-                            <Banknote className="w-3.5 h-3.5" />
-                            {selectedOpportunity.compensation}
-                          </span>
-                        )}
-                        {selectedOpportunity.experienceLevel && (
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-neutral-900 border border-neutral-800 text-neutral-300 font-medium">
-                            <Briefcase className="w-3.5 h-3.5 text-[#FA5A36]" />
-                            {selectedOpportunity.experienceLevel}
-                          </span>
-                        )}
-                      </div>
-
-                      <Link
-                        to={`/opportunities/${selectedOpportunity.id}`}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#FA5A36] hover:bg-[#E64825] text-white text-xs font-bold rounded-xl shadow-lg shadow-[#FA5A36]/25 active:scale-[0.98] transition-all"
-                      >
-                        <span>View Full Role &amp; Apply</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </Link>
-                    </div>
-                  </div>
-
-                  {/* Scrollable Detail Body */}
-                  <div className="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm text-neutral-300 leading-relaxed">
-                    <div>
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-2">
-                        Project &amp; Role Overview
-                      </h4>
-                      <p className="text-neutral-300 whitespace-pre-line">
-                        {selectedOpportunity.description || selectedOpportunity.roleDescription || 'No detailed description provided.'}
-                      </p>
-                    </div>
-
-                    {(selectedOpportunity.requirementsSummary || selectedOpportunity.requirements) && (
-                      <div className="p-4 rounded-2xl bg-neutral-900/70 border border-neutral-800">
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-2">
-                          Requirements &amp; Audition Criteria
-                        </h4>
-                        <p className="text-xs text-neutral-300 leading-relaxed">
-                          {selectedOpportunity.requirementsSummary || selectedOpportunity.requirements}
-                        </p>
-                      </div>
-                    )}
-
-                    {Array.isArray(selectedOpportunity.roles) && selectedOpportunity.roles.length > 0 && (
-                      <div>
-                        <h4 className="text-xs font-bold uppercase tracking-wider text-neutral-400 mb-2.5">
-                          Open Roles ({selectedOpportunity.roles.length})
-                        </h4>
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                          {selectedOpportunity.roles.map((r, idx) => (
-                            <div key={idx} className="p-3.5 rounded-2xl bg-neutral-900 border border-neutral-800 space-y-1.5">
-                              <p className="text-xs font-bold text-white">{r.name || r.character}</p>
-                              {r.description && (
-                                <p className="text-[11px] text-neutral-400 line-clamp-2">{r.description}</p>
-                              )}
-                              {Array.isArray(r.skills) && r.skills.length > 0 && (
-                                <div className="flex flex-wrap gap-1 pt-1">
-                                  {r.skills.slice(0, 4).map((s, sIdx) => (
-                                    <span key={sIdx} className="px-2 py-0.5 rounded-md bg-neutral-800 text-neutral-300 text-[10px]">
-                                      {s}
-                                    </span>
-                                  ))}
-                                </div>
-                              )}
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-
-                    {Array.isArray(selectedOpportunity.tags) && selectedOpportunity.tags.length > 0 && (
-                      <div className="flex flex-wrap gap-1.5 pt-2">
-                        {selectedOpportunity.tags.map((tag, i) => (
-                          <span
-                            key={i}
-                            className="px-2.5 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-[11px] text-neutral-400"
-                          >
-                            #{tag}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-          </>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {displayedOpportunities.map((opp) => (

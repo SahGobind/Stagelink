@@ -175,7 +175,7 @@ const NotificationsCMSPage = () => {
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => setIsBroadcastModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer"
           >
             <Send className="w-3.5 h-3.5" />
             <span>New Broadcast Notice</span>
@@ -189,7 +189,7 @@ const NotificationsCMSPage = () => {
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{actionSuccessMsg}</span>
           </div>
-          <button onClick={() => setActionSuccessMsg('')} className="text-emerald-700 font-bold">✕</button>
+          <button onClick={() => setActionSuccessMsg('')} className="text-emerald-700 font-bold">Ã¢Å“â€¢</button>
         </div>
       )}
 
@@ -228,7 +228,7 @@ const NotificationsCMSPage = () => {
               {unreadCount > 0 && (
                 <button
                   onClick={markAllAsRead}
-                  className="text-xs font-semibold text-[#FA5A36] hover:underline cursor-pointer"
+                  className="text-xs font-semibold text-[#A3E635] hover:underline cursor-pointer"
                 >
                   Mark All Read
                 </button>
@@ -242,7 +242,7 @@ const NotificationsCMSPage = () => {
                   className="flex items-start justify-between p-3.5 rounded-xl border border-slate-100 hover:bg-slate-50 transition-colors"
                 >
                   <div className="flex items-start space-x-3">
-                    <div className="w-8 h-8 rounded-xl bg-orange-50 text-[#FA5A36] flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-8 h-8 rounded-xl bg-orange-50 text-[#A3E635] flex items-center justify-center shrink-0 mt-0.5">
                       <Bell className="w-4 h-4" />
                     </div>
                     <div>
@@ -250,7 +250,7 @@ const NotificationsCMSPage = () => {
                       <p className="text-xs text-slate-600 mt-0.5 leading-relaxed">{notif.message}</p>
                       <div className="flex items-center space-x-2 mt-1.5 text-[10px] text-slate-400 font-medium">
                         <span>{notif.time || 'Recent'}</span>
-                        <span>•</span>
+                        <span>Ã¢â‚¬Â¢</span>
                         <span>By {notif.sender || 'System'}</span>
                       </div>
                     </div>
@@ -288,7 +288,7 @@ const NotificationsCMSPage = () => {
                   }
                   className="sr-only peer"
                 />
-                <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#FA5A36]"></div>
+                <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-[#A3E635]"></div>
               </label>
             </div>
 
@@ -301,7 +301,7 @@ const NotificationsCMSPage = () => {
                     ? 'bg-slate-900 text-white'
                     : banner.theme === 'emerald'
                     ? 'bg-emerald-600 text-white'
-                    : 'bg-[#FA5A36] text-white'
+                    : 'bg-[#A3E635] text-neutral-950'
                 }`}
               >
                 <div className="flex items-center space-x-2 truncate">
@@ -310,7 +310,7 @@ const NotificationsCMSPage = () => {
                   </span>
                   <span className="truncate">{banner.text}</span>
                 </div>
-                <span className="font-bold underline text-[11px] shrink-0 ml-4">Learn More →</span>
+                <span className="font-bold underline text-[11px] shrink-0 ml-4">Learn More Ã¢â€ â€™</span>
               </div>
             </div>
 
@@ -327,7 +327,7 @@ const NotificationsCMSPage = () => {
                     })
                   }
                   placeholder="e.g. Hot Notice"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 />
               </div>
 
@@ -341,9 +341,9 @@ const NotificationsCMSPage = () => {
                       banner: { ...banner, theme: e.target.value },
                     })
                   }
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36]"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635]"
                 >
-                  <option value="orange">StageLink Brand Orange (#FA5A36)</option>
+                  <option value="orange">StageLink Brand Orange (#A3E635)</option>
                   <option value="navy">Midnight Navy (#0F172A)</option>
                   <option value="emerald">Emerald Green (#059669)</option>
                 </select>
@@ -360,7 +360,7 @@ const NotificationsCMSPage = () => {
                       banner: { ...banner, text: e.target.value },
                     })
                   }
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 />
               </div>
 
@@ -375,7 +375,7 @@ const NotificationsCMSPage = () => {
                       banner: { ...banner, link: e.target.value },
                     })
                   }
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 />
               </div>
             </div>
@@ -384,7 +384,7 @@ const NotificationsCMSPage = () => {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
               >
                 {saving ? 'Saving...' : 'Persist Website Banner Changes'}
               </button>
@@ -410,7 +410,7 @@ const NotificationsCMSPage = () => {
                   setEditingFaqIndex(null);
                   setIsFaqModalOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs cursor-pointer"
               >
                 <PlusCircle className="w-3.5 h-3.5" />
                 <span>Add FAQ</span>
@@ -425,7 +425,7 @@ const NotificationsCMSPage = () => {
                 >
                   <div className="space-y-1">
                     <h3 className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                      <HelpCircle className="w-3.5 h-3.5 text-[#FA5A36]" />
+                      <HelpCircle className="w-3.5 h-3.5 text-[#A3E635]" />
                       <span>{faq.q}</span>
                     </h3>
                     <p className="text-xs text-slate-600 pl-5 leading-relaxed">{faq.a}</p>
@@ -472,7 +472,7 @@ const NotificationsCMSPage = () => {
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700">Active</span>
               </div>
               <p className="text-slate-500 text-[11px]">Dispatched instantly upon registration to verify performer and studio email address.</p>
-              <div className="text-[10px] text-slate-400 pt-2 border-t border-slate-200">Subject: Welcome to StageLink – Verify your account</div>
+              <div className="text-[10px] text-slate-400 pt-2 border-t border-slate-200">Subject: Welcome to StageLink Ã¢â‚¬â€œ Verify your account</div>
             </div>
 
             <div className="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-2">
@@ -518,7 +518,7 @@ const NotificationsCMSPage = () => {
               <select
                 value={broadcastForm.targetRole}
                 onChange={(e) => setBroadcastForm({ ...broadcastForm, targetRole: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36]"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635]"
               >
                 <option value="all">All Platform Users (Talent + Studios + Staff)</option>
                 <option value="candidate">Artists & Performers Only</option>
@@ -532,7 +532,7 @@ const NotificationsCMSPage = () => {
                 value={broadcastForm.title}
                 onChange={(e) => setBroadcastForm({ ...broadcastForm, title: e.target.value })}
                 placeholder="e.g. Scheduled Maintenance or New Feature Announcement"
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 required
               />
             </div>
@@ -543,7 +543,7 @@ const NotificationsCMSPage = () => {
                 value={broadcastForm.message}
                 onChange={(e) => setBroadcastForm({ ...broadcastForm, message: e.target.value })}
                 placeholder="Detailed announcement notification message..."
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 required
               />
             </div>
@@ -557,7 +557,7 @@ const NotificationsCMSPage = () => {
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer"
+                className="px-4 py-2 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer"
               >
                 Dispatch Alert
               </button>
@@ -581,7 +581,7 @@ const NotificationsCMSPage = () => {
                 value={faqForm.q}
                 onChange={(e) => setFaqForm({ ...faqForm, q: e.target.value })}
                 placeholder="e.g. How does escrow payment work?"
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 required
               />
             </div>
@@ -592,7 +592,7 @@ const NotificationsCMSPage = () => {
                 value={faqForm.a}
                 onChange={(e) => setFaqForm({ ...faqForm, a: e.target.value })}
                 placeholder="Clear and detailed explanation..."
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 required
               />
             </div>
@@ -606,7 +606,7 @@ const NotificationsCMSPage = () => {
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer"
+                className="px-4 py-2 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer"
               >
                 Save FAQ
               </button>

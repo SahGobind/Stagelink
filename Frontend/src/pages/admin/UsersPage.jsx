@@ -269,12 +269,12 @@ const UsersPage = () => {
             disabled={refreshing}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#FA5A36]' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#A3E635]' : ''}`} />
             <span>{refreshing ? 'Refreshing...' : 'Refresh'}</span>
           </button>
           <button
             onClick={() => setIsCreateModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer"
           >
             <PlusCircle className="w-3.5 h-3.5" />
             <span>Provision User</span>
@@ -288,7 +288,7 @@ const UsersPage = () => {
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{actionSuccessMsg}</span>
           </div>
-          <button onClick={() => setActionSuccessMsg('')} className="text-emerald-700 font-bold">✕</button>
+          <button onClick={() => setActionSuccessMsg('')} className="text-emerald-700 font-bold">Ã¢Å“â€¢</button>
         </div>
       )}
 
@@ -301,7 +301,7 @@ const UsersPage = () => {
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
             placeholder="Search by name, email, phone, or ID..."
-            className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+            className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#A3E635] focus:bg-white"
           />
         </div>
 
@@ -309,7 +309,7 @@ const UsersPage = () => {
           <select
             value={roleFilter}
             onChange={(e) => { setRoleFilter(e.target.value); setPage(1); }}
-            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#FA5A36]"
+            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#A3E635]"
           >
             <option value="all">All Roles</option>
             <option value="artist">Artists / Talent</option>
@@ -321,7 +321,7 @@ const UsersPage = () => {
           <select
             value={statusFilter}
             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#FA5A36]"
+            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#A3E635]"
           >
             <option value="all">All Statuses</option>
             <option value="verified">Verified Only</option>
@@ -333,7 +333,7 @@ const UsersPage = () => {
           <select
             value={sortOrder}
             onChange={(e) => setSortOrder(e.target.value)}
-            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#FA5A36]"
+            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#A3E635]"
           >
             <option value="newest">Newest First</option>
             <option value="oldest">Oldest First</option>
@@ -484,7 +484,7 @@ const UsersPage = () => {
                             setIsEditModalOpen(true);
                           }}
                           title="Edit User Info"
-                          className="p-1.5 text-slate-500 hover:text-[#FA5A36] hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                          className="p-1.5 text-slate-500 hover:text-[#A3E635] hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
                         >
                           <Edit2 className="w-3.5 h-3.5" />
                         </button>
@@ -593,7 +593,7 @@ const UsersPage = () => {
                 type="text"
                 value={editForm.fullName || ''}
                 onChange={(e) => setEditForm({ ...editForm, fullName: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 required
               />
             </div>
@@ -603,7 +603,7 @@ const UsersPage = () => {
                 type="email"
                 value={editForm.email || ''}
                 onChange={(e) => setEditForm({ ...editForm, email: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 required
               />
             </div>
@@ -612,7 +612,7 @@ const UsersPage = () => {
               <select
                 value={editForm.role || 'candidate'}
                 onChange={(e) => setEditForm({ ...editForm, role: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36]"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635]"
               >
                 <option value="candidate">Artist / Performer</option>
                 <option value="recruiter">Studio / Production House</option>
@@ -626,7 +626,7 @@ const UsersPage = () => {
                 type="text"
                 value={editForm.location || ''}
                 onChange={(e) => setEditForm({ ...editForm, location: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
               />
             </div>
             <div className="pt-3 border-t border-slate-200 flex justify-end space-x-2">
@@ -639,7 +639,7 @@ const UsersPage = () => {
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer"
+                className="px-4 py-2 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer"
               >
                 Save Changes
               </button>
@@ -663,7 +663,7 @@ const UsersPage = () => {
                 value={createForm.fullName}
                 onChange={(e) => setCreateForm({ ...createForm, fullName: e.target.value })}
                 placeholder="e.g. Ramesh Kumar"
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 required
               />
             </div>
@@ -674,7 +674,7 @@ const UsersPage = () => {
                 value={createForm.email}
                 onChange={(e) => setCreateForm({ ...createForm, email: e.target.value })}
                 placeholder="user@example.com"
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 required
               />
             </div>
@@ -684,7 +684,7 @@ const UsersPage = () => {
                 type="password"
                 value={createForm.password}
                 onChange={(e) => setCreateForm({ ...createForm, password: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 required
               />
             </div>
@@ -693,7 +693,7 @@ const UsersPage = () => {
               <select
                 value={createForm.role}
                 onChange={(e) => setCreateForm({ ...createForm, role: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36]"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635]"
               >
                 <option value="candidate">Artist / Talent</option>
                 <option value="recruiter">Production Studio</option>
@@ -711,7 +711,7 @@ const UsersPage = () => {
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer"
+                className="px-4 py-2 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer"
               >
                 Provision Account
               </button>

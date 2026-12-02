@@ -218,12 +218,12 @@ const ArtistsManagementPage = () => {
             disabled={refreshing}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#FA5A36]' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#A3E635]' : ''}`} />
             <span>{refreshing ? 'Refreshing...' : 'Refresh'}</span>
           </button>
           <button
             onClick={() => setIsCreateModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer"
           >
             <PlusCircle className="w-3.5 h-3.5" />
             <span>Add Artist Profile</span>
@@ -237,7 +237,7 @@ const ArtistsManagementPage = () => {
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{actionSuccessMsg}</span>
           </div>
-          <button onClick={() => setActionSuccessMsg('')} className="text-emerald-700 font-bold">✕</button>
+          <button onClick={() => setActionSuccessMsg('')} className="text-emerald-700 font-bold">Ã¢Å“â€¢</button>
         </div>
       )}
 
@@ -270,7 +270,7 @@ const ArtistsManagementPage = () => {
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
             placeholder="Search by artist name, skills, email..."
-            className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+            className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#A3E635] focus:bg-white"
           />
         </div>
 
@@ -279,7 +279,7 @@ const ArtistsManagementPage = () => {
           <select
             value={verificationFilter}
             onChange={(e) => { setVerificationFilter(e.target.value); setPage(1); }}
-            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#FA5A36]"
+            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#A3E635]"
           >
             <option value="all">All Verifications</option>
             <option value="verified">Verified Only</option>
@@ -290,7 +290,7 @@ const ArtistsManagementPage = () => {
           <select
             value={categoryFilter}
             onChange={(e) => { setCategoryFilter(e.target.value); setPage(1); }}
-            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#FA5A36]"
+            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#A3E635]"
           >
             <option value="all">All Categories</option>
             <option value="actor">Actor</option>
@@ -304,7 +304,7 @@ const ArtistsManagementPage = () => {
           <select
             value={statusFilter}
             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#FA5A36]"
+            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-[#A3E635]"
           >
             <option value="all">All Statuses</option>
             <option value="active">Active</option>
@@ -451,7 +451,7 @@ const ArtistsManagementPage = () => {
                               });
                               setIsEditModalOpen(true);
                             }}
-                            className="p-1.5 text-slate-600 hover:text-[#FA5A36] hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
+                            className="p-1.5 text-slate-600 hover:text-[#A3E635] hover:bg-slate-100 rounded-lg transition-colors cursor-pointer"
                             title="Edit Profile"
                           >
                             <Edit2 className="w-3.5 h-3.5" />
@@ -519,7 +519,7 @@ const ArtistsManagementPage = () => {
                   </div>
 
                   <h3 className="text-sm font-bold text-slate-900">{name}</h3>
-                  <p className="text-xs text-[#FA5A36] font-semibold">{artist.category || 'Actor'}</p>
+                  <p className="text-xs text-[#A3E635] font-semibold">{artist.category || 'Actor'}</p>
                   <p className="text-[11px] text-slate-400 mt-1 flex items-center gap-1">
                     <MapPin className="w-3 h-3" />
                     <span>{artist.location || 'Mumbai, India'}</span>
@@ -532,7 +532,7 @@ const ArtistsManagementPage = () => {
                 <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between">
                   <button
                     onClick={() => { setSelectedArtist(artist); setIsDetailModalOpen(true); }}
-                    className="text-xs font-semibold text-[#FA5A36] hover:underline cursor-pointer"
+                    className="text-xs font-semibold text-[#A3E635] hover:underline cursor-pointer"
                   >
                     View Dossier
                   </button>
@@ -575,7 +575,7 @@ const ArtistsManagementPage = () => {
                 <h3 className="text-base font-bold text-slate-900">
                   {selectedArtist.fullName || selectedArtist.full_name || 'Performer'}
                 </h3>
-                <p className="text-xs text-[#FA5A36] font-semibold">{selectedArtist.category || 'Actor'}</p>
+                <p className="text-xs text-[#A3E635] font-semibold">{selectedArtist.category || 'Actor'}</p>
                 <p className="text-slate-400">{selectedArtist.email}</p>
               </div>
             </div>
@@ -618,7 +618,7 @@ const ArtistsManagementPage = () => {
                   />
                 </div>
                 <div className="aspect-square bg-slate-100 rounded-lg overflow-hidden border border-slate-200 flex flex-col items-center justify-center p-2 text-center text-slate-500">
-                  <Video className="w-5 h-5 text-[#FA5A36] mb-1" />
+                  <Video className="w-5 h-5 text-[#A3E635] mb-1" />
                   <span className="text-[10px] font-semibold">Video Reel</span>
                 </div>
               </div>
@@ -650,7 +650,7 @@ const ArtistsManagementPage = () => {
                 type="text"
                 value={editForm.fullName || ''}
                 onChange={(e) => setEditForm({ ...editForm, fullName: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 required
               />
             </div>
@@ -659,7 +659,7 @@ const ArtistsManagementPage = () => {
               <select
                 value={editForm.category || 'Actor'}
                 onChange={(e) => setEditForm({ ...editForm, category: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36]"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635]"
               >
                 <option value="Actor">Actor</option>
                 <option value="Model">Model</option>
@@ -674,7 +674,7 @@ const ArtistsManagementPage = () => {
                 type="text"
                 value={editForm.location || ''}
                 onChange={(e) => setEditForm({ ...editForm, location: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
               />
             </div>
             <div>
@@ -683,7 +683,7 @@ const ArtistsManagementPage = () => {
                 rows={3}
                 value={editForm.bio || ''}
                 onChange={(e) => setEditForm({ ...editForm, bio: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
               />
             </div>
             <div className="pt-3 border-t border-slate-200 flex justify-end space-x-2">
@@ -696,7 +696,7 @@ const ArtistsManagementPage = () => {
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer"
+                className="px-4 py-2 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer"
               >
                 Save Changes
               </button>
@@ -720,7 +720,7 @@ const ArtistsManagementPage = () => {
                 value={createForm.fullName}
                 onChange={(e) => setCreateForm({ ...createForm, fullName: e.target.value })}
                 placeholder="e.g. Ananya Sen"
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 required
               />
             </div>
@@ -731,7 +731,7 @@ const ArtistsManagementPage = () => {
                 value={createForm.email}
                 onChange={(e) => setCreateForm({ ...createForm, email: e.target.value })}
                 placeholder="artist@example.com"
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 required
               />
             </div>
@@ -741,7 +741,7 @@ const ArtistsManagementPage = () => {
                 type="password"
                 value={createForm.password}
                 onChange={(e) => setCreateForm({ ...createForm, password: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 required
               />
             </div>
@@ -750,7 +750,7 @@ const ArtistsManagementPage = () => {
               <select
                 value={createForm.category}
                 onChange={(e) => setCreateForm({ ...createForm, category: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36]"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635]"
               >
                 <option value="Actor">Actor</option>
                 <option value="Model">Model</option>
@@ -766,7 +766,7 @@ const ArtistsManagementPage = () => {
                 value={createForm.location}
                 onChange={(e) => setCreateForm({ ...createForm, location: e.target.value })}
                 placeholder="Mumbai, India"
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
               />
             </div>
             <div className="pt-3 border-t border-slate-200 flex justify-end space-x-2">
@@ -779,7 +779,7 @@ const ArtistsManagementPage = () => {
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer"
+                className="px-4 py-2 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer"
               >
                 Create Artist Profile
               </button>

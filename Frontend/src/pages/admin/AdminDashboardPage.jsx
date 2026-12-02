@@ -120,7 +120,7 @@ const AdminDashboardPage = () => {
     },
     {
       label: 'Total Revenue',
-      value: `₹${Math.round(totalRevAmount).toLocaleString()}`,
+      value: `Ã¢â€šÂ¹${Math.round(totalRevAmount).toLocaleString()}`,
       growth: '+16.9%',
       icon: CreditCard,
       bg: 'bg-teal-50 text-teal-600',
@@ -132,7 +132,7 @@ const AdminDashboardPage = () => {
   const sampleCastingCalls = [
     {
       id: 'opp-1',
-      title: 'Feature Film – Lead Role',
+      title: 'Feature Film Ã¢â‚¬â€œ Lead Role',
       category: 'Film',
       location: 'Mumbai, India',
       applications: 120,
@@ -159,7 +159,7 @@ const AdminDashboardPage = () => {
     },
     {
       id: 'opp-4',
-      title: 'Supporting Role – TV Series',
+      title: 'Supporting Role Ã¢â‚¬â€œ TV Series',
       category: 'TV Show',
       location: 'Hyderabad, India',
       applications: 64,
@@ -189,7 +189,7 @@ const AdminDashboardPage = () => {
             className="p-2 bg-white border border-slate-200/90 rounded-xl text-slate-600 hover:text-slate-900 shadow-2xs hover:bg-slate-50 transition-colors cursor-pointer"
             title="Refresh Live Data"
           >
-            <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-[#FA5A36]' : ''}`} />
+            <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-[#A3E635]' : ''}`} />
           </button>
 
           {/* Date Range Picker Dropdown */}
@@ -213,7 +213,7 @@ const AdminDashboardPage = () => {
                       setIsPeriodOpen(false);
                     }}
                     className={`w-full text-left px-3.5 py-2 hover:bg-slate-50 ${
-                      selectedPeriod === p ? 'text-[#FA5A36] font-bold bg-orange-50/50' : 'text-slate-700'
+                      selectedPeriod === p ? 'text-[#A3E635] font-bold bg-orange-50/50' : 'text-slate-700'
                     }`}
                   >
                     {p}
@@ -247,7 +247,7 @@ const AdminDashboardPage = () => {
                   {kpi.label}
                 </p>
                 <div className="flex items-center space-x-1 text-[11px] font-semibold text-emerald-600">
-                  <span>↑</span>
+                  <span>Ã¢â€ â€˜</span>
                   <span>{kpi.growth}</span>
                 </div>
               </div>
@@ -264,7 +264,7 @@ const AdminDashboardPage = () => {
             <h2 className="text-sm font-bold text-slate-900">Platform Growth</h2>
             <div className="flex items-center space-x-3 text-[10px] font-semibold">
               <span className="flex items-center space-x-1 text-slate-600">
-                <span className="w-2 h-2 rounded-full bg-[#FA5A36]" />
+                <span className="w-2 h-2 rounded-full bg-[#A3E635]" />
                 <span>Users</span>
               </span>
               <span className="flex items-center space-x-1 text-slate-600">
@@ -284,8 +284,8 @@ const AdminDashboardPage = () => {
               <svg className="w-full h-full" viewBox="0 0 450 160" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="growthGradOrange" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#FA5A36" stopOpacity="0.25" />
-                    <stop offset="100%" stopColor="#FA5A36" stopOpacity="0.0" />
+                    <stop offset="0%" stopColor="#A3E635" stopOpacity="0.25" />
+                    <stop offset="100%" stopColor="#A3E635" stopOpacity="0.0" />
                   </linearGradient>
                 </defs>
 
@@ -311,7 +311,7 @@ const AdminDashboardPage = () => {
                 <path
                   d="M 40,110 Q 100,75 160,70 T 280,50 T 400,25"
                   fill="none"
-                  stroke="#FA5A36"
+                  stroke="#A3E635"
                   strokeWidth="2.5"
                   strokeLinecap="round"
                 />
@@ -451,16 +451,16 @@ const AdminDashboardPage = () => {
           <div className="flex items-center justify-between pb-3 border-b border-slate-100">
             <div className="flex items-center space-x-2">
               <h2 className="text-sm font-bold text-slate-900">Pending Approvals</h2>
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#FA5A36] text-white">
+              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#A3E635] text-neutral-950">
                 23
               </span>
             </div>
             <Link
               to="/admin/verifications"
-              className="text-xs font-semibold text-[#FA5A36] hover:text-[#e04825] flex items-center space-x-0.5"
+              className="text-xs font-semibold text-[#A3E635] hover:text-[#e04825] flex items-center space-x-0.5"
             >
               <span>View All</span>
-              <span>→</span>
+              <span>Ã¢â€ â€™</span>
             </Link>
           </div>
 
@@ -468,7 +468,7 @@ const AdminDashboardPage = () => {
             {/* 1. Artist Verification */}
             <div className="flex items-center justify-between p-3 rounded-xl bg-slate-50 border border-slate-100">
               <div className="flex items-center space-x-3">
-                <div className="w-9 h-9 rounded-xl bg-orange-100/60 text-[#FA5A36] flex items-center justify-center">
+                <div className="w-9 h-9 rounded-xl bg-orange-100/60 text-[#A3E635] flex items-center justify-center">
                   <UserCheck className="w-4 h-4" />
                 </div>
                 <div>
@@ -478,7 +478,7 @@ const AdminDashboardPage = () => {
               </div>
               <button
                 onClick={() => navigate('/admin/verifications')}
-                className="px-3 py-1 bg-white border border-slate-200 text-slate-700 hover:border-[#FA5A36] hover:text-[#FA5A36] rounded-lg text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+                className="px-3 py-1 bg-white border border-slate-200 text-slate-700 hover:border-[#A3E635] hover:text-[#A3E635] rounded-lg text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
               >
                 Review
               </button>
@@ -497,7 +497,7 @@ const AdminDashboardPage = () => {
               </div>
               <button
                 onClick={() => navigate('/admin/verifications')}
-                className="px-3 py-1 bg-white border border-slate-200 text-slate-700 hover:border-[#FA5A36] hover:text-[#FA5A36] rounded-lg text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+                className="px-3 py-1 bg-white border border-slate-200 text-slate-700 hover:border-[#A3E635] hover:text-[#A3E635] rounded-lg text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
               >
                 Review
               </button>
@@ -516,7 +516,7 @@ const AdminDashboardPage = () => {
               </div>
               <button
                 onClick={() => navigate('/admin/verifications')}
-                className="px-3 py-1 bg-white border border-slate-200 text-slate-700 hover:border-[#FA5A36] hover:text-[#FA5A36] rounded-lg text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
+                className="px-3 py-1 bg-white border border-slate-200 text-slate-700 hover:border-[#A3E635] hover:text-[#A3E635] rounded-lg text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
               >
                 Review
               </button>
@@ -533,10 +533,10 @@ const AdminDashboardPage = () => {
             <h2 className="text-sm font-bold text-slate-900">Recent Casting Calls</h2>
             <Link
               to="/admin/casting-calls"
-              className="text-xs font-semibold text-[#FA5A36] hover:text-[#e04825] flex items-center space-x-0.5"
+              className="text-xs font-semibold text-[#A3E635] hover:text-[#e04825] flex items-center space-x-0.5"
             >
               <span>View All</span>
-              <span>→</span>
+              <span>Ã¢â€ â€™</span>
             </Link>
           </div>
 
@@ -559,7 +559,7 @@ const AdminDashboardPage = () => {
                   </span>
                 </div>
                 <div className="p-3">
-                  <h3 className="text-xs font-bold text-slate-900 group-hover:text-[#FA5A36] transition-colors truncate">
+                  <h3 className="text-xs font-bold text-slate-900 group-hover:text-[#A3E635] transition-colors truncate">
                     {call.title}
                   </h3>
                   <p className="text-[10px] text-slate-400 mt-0.5 truncate">{call.location}</p>
@@ -581,10 +581,10 @@ const AdminDashboardPage = () => {
             <h2 className="text-sm font-bold text-slate-900">Recent Activity</h2>
             <Link
               to="/admin/activity-logs"
-              className="text-xs font-semibold text-[#FA5A36] hover:text-[#e04825] flex items-center space-x-0.5"
+              className="text-xs font-semibold text-[#A3E635] hover:text-[#e04825] flex items-center space-x-0.5"
             >
               <span>View All</span>
-              <span>→</span>
+              <span>Ã¢â€ â€™</span>
             </Link>
           </div>
 
@@ -601,12 +601,12 @@ const AdminDashboardPage = () => {
             </div>
 
             <div className="flex items-start space-x-3">
-              <div className="w-8 h-8 rounded-xl bg-orange-50 text-[#FA5A36] flex items-center justify-center shrink-0 mt-0.5">
+              <div className="w-8 h-8 rounded-xl bg-orange-50 text-[#A3E635] flex items-center justify-center shrink-0 mt-0.5">
                 <Briefcase className="w-4 h-4" />
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-bold text-slate-900">Casting call published</p>
-                <p className="text-[11px] text-slate-500 truncate">Feature Film – Lead Role</p>
+                <p className="text-[11px] text-slate-500 truncate">Feature Film Ã¢â‚¬â€œ Lead Role</p>
               </div>
               <span className="text-[10px] text-slate-400 shrink-0">15 min ago</span>
             </div>
@@ -628,7 +628,7 @@ const AdminDashboardPage = () => {
               </div>
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-bold text-slate-900">Payment received</p>
-                <p className="text-[11px] text-slate-500 truncate">₹2,499 – Studio Casting Plan</p>
+                <p className="text-[11px] text-slate-500 truncate">Ã¢â€šÂ¹2,499 Ã¢â‚¬â€œ Studio Casting Plan</p>
               </div>
               <span className="text-[10px] text-slate-400 shrink-0">48 min ago</span>
             </div>
@@ -645,16 +645,16 @@ const AdminDashboardPage = () => {
               <h2 className="text-sm font-bold text-slate-900">Revenue Overview</h2>
               <div className="flex items-baseline space-x-2 mt-1">
                 <span className="text-xl font-black text-slate-900">
-                  ₹{Math.round(totalRevAmount).toLocaleString()}
+                  Ã¢â€šÂ¹{Math.round(totalRevAmount).toLocaleString()}
                 </span>
-                <span className="text-xs font-semibold text-emerald-600">↑ +16.9%</span>
+                <span className="text-xs font-semibold text-emerald-600">Ã¢â€ â€˜ +16.9%</span>
               </div>
             </div>
             <Link
               to="/admin/payments"
-              className="text-xs font-semibold text-[#FA5A36] hover:text-[#e04825]"
+              className="text-xs font-semibold text-[#A3E635] hover:text-[#e04825]"
             >
-              Ledger →
+              Ledger Ã¢â€ â€™
             </Link>
           </div>
 
@@ -674,7 +674,7 @@ const AdminDashboardPage = () => {
                   <div className="w-full bg-slate-100 rounded-t-lg h-28 relative flex items-end">
                     <div
                       style={{ height: `${bar.val}%` }}
-                      className="w-full bg-[#FA5A36] rounded-t-lg group-hover:bg-[#e04825] transition-all"
+                      className="w-full bg-[#A3E635] rounded-t-lg group-hover:bg-[#e04825] transition-all"
                     />
                   </div>
                   <span className="text-[10px] font-medium text-slate-400">{bar.month}</span>
@@ -690,9 +690,9 @@ const AdminDashboardPage = () => {
             <h2 className="text-sm font-bold text-slate-900">Top Performing Casting Calls</h2>
             <Link
               to="/admin/casting-calls"
-              className="text-xs font-semibold text-[#FA5A36] hover:text-[#e04825]"
+              className="text-xs font-semibold text-[#A3E635] hover:text-[#e04825]"
             >
-              Manage Calls →
+              Manage Calls Ã¢â€ â€™
             </Link>
           </div>
 
@@ -716,7 +716,7 @@ const AdminDashboardPage = () => {
                       />
                       <div className="truncate">
                         <p className="font-bold text-slate-900 truncate leading-tight">{opp.title}</p>
-                        <p className="text-[10px] text-slate-400">{opp.category} • {opp.location}</p>
+                        <p className="text-[10px] text-slate-400">{opp.category} Ã¢â‚¬Â¢ {opp.location}</p>
                       </div>
                     </td>
                     <td className="py-2.5 text-center font-bold text-slate-800">

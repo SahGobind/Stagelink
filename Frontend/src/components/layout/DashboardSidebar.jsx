@@ -122,7 +122,7 @@ const DashboardSidebar = ({ role = 'admin' }) => {
       <div className="flex flex-col flex-1 min-h-0">
         <div className="p-4 px-5 pb-3 border-b border-slate-100 flex items-center justify-between">
           <Link to="/admin/dashboard" className="flex items-center space-x-3 group focus-visible:outline-none">
-            <div className="w-8 h-8 rounded-xl bg-[#FA5A36] flex items-center justify-center text-white font-bold text-sm shadow-xs group-hover:scale-105 transition-transform duration-200">
+            <div className="w-8 h-8 rounded-xl bg-[#A3E635] flex items-center justify-center text-white font-bold text-sm shadow-xs group-hover:scale-105 transition-transform duration-200">
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                 <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
               </svg>
@@ -152,7 +152,7 @@ const DashboardSidebar = ({ role = 'admin' }) => {
                 to={item.path}
                 className={`flex items-center justify-between px-3 py-2 rounded-xl text-xs font-medium transition-all group ${
                   isActive
-                    ? 'bg-[#FA5A36] text-white font-semibold shadow-xs'
+                    ? 'bg-[#A3E635] text-neutral-950 font-semibold shadow-xs'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                 }`}
               >
@@ -167,7 +167,7 @@ const DashboardSidebar = ({ role = 'admin' }) => {
                       className={`px-1.5 py-0.5 rounded-full text-[10px] font-bold ${
                         isActive
                           ? 'bg-white/20 text-white'
-                          : 'bg-[#FA5A36] text-white shadow-2xs'
+                          : 'bg-[#A3E635] text-neutral-950 shadow-2xs'
                       }`}
                     >
                       {item.badge}

@@ -61,15 +61,15 @@ const PublicNavbar = () => {
       <header
         className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${
           isScrolled
-            ? 'bg-[#111214]/95 backdrop-blur-2xl border-b border-neutral-700/80 shadow-3d-card'
-            : 'bg-[#111214]/80 backdrop-blur-xl border-b border-neutral-800/60 shadow-3d-subtle'
+            ? 'bg-[#090D12]/95 backdrop-blur-2xl border-b border-neutral-700/80 shadow-3d-card'
+            : 'bg-[#090D12]/80 backdrop-blur-xl border-b border-neutral-800/60 shadow-3d-subtle'
         }`}
       >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Brand Logo with Orange S Emblem matching Screenshot */}
           <Link to="/" className="flex items-center space-x-2.5 group focus-visible:outline-none">
-            <div className="w-8 h-8 rounded-xl bg-[#FA5A36] flex items-center justify-center text-white font-black text-base shadow-md shadow-[#FA5A36]/30 group-hover:scale-105 transition-transform duration-200">
+            <div className="w-8 h-8 rounded-xl bg-[#A3E635] flex items-center justify-center text-white font-black text-base shadow-md shadow-[#A3E635]/30 group-hover:scale-105 transition-transform duration-200">
               <span>S</span>
             </div>
             <span className="text-xl sm:text-2xl font-bold font-sans tracking-tight text-white">
@@ -93,7 +93,7 @@ const PublicNavbar = () => {
                 >
                   {link.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#FA5A36] rounded-full shadow-xs" />
+                    <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#A3E635] rounded-full shadow-xs" />
                   )}
                 </NavLink>
               );
@@ -136,7 +136,7 @@ const PublicNavbar = () => {
                       animate={{ opacity: 1, scale: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.95, y: -6 }}
                       transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
-                      className="absolute right-0 mt-2 w-56 bg-[#18191C]/95 backdrop-blur-md rounded-2xl shadow-3d-floating border border-neutral-800 py-2 z-50 text-xs specular-top"
+                      className="absolute right-0 mt-2 w-56 bg-[#111821]/95 backdrop-blur-md rounded-2xl shadow-3d-floating border border-neutral-800 py-2 z-50 text-xs specular-top"
                       onClick={() => setUserMenuOpen(false)}
                     >
                       <Link
@@ -159,12 +159,12 @@ const PublicNavbar = () => {
                             to="/admin/saved-talent"
                             className="flex items-center gap-2.5 px-4 py-2 hover:bg-neutral-800 text-neutral-200 font-semibold transition-colors"
                           >
-                            <Briefcase className="w-4 h-4 text-[#FA5A36]" />
+                            <Briefcase className="w-4 h-4 text-[#A3E635]" />
                             <span>Saved Talent Roster</span>
                           </Link>
                           <Link
                             to="/post-job"
-                            className="flex items-center gap-2.5 px-4 py-2 hover:bg-[#FA5A36]/10 text-[#FA5A36] font-bold transition-colors"
+                            className="flex items-center gap-2.5 px-4 py-2 hover:bg-[#A3E635]/10 text-[#A3E635] font-bold transition-colors"
                           >
                             <Briefcase className="w-4 h-4" />
                             <span>Post New Casting</span>
@@ -210,7 +210,7 @@ const PublicNavbar = () => {
                 </Link>
                 <Link
                   to="/signup"
-                  className="group relative inline-flex items-center gap-1.5 px-5 py-2 text-xs sm:text-sm font-semibold tracking-wide text-white bg-gradient-to-r from-[#FA5A36] via-[#FB6947] to-[#FA5A36] bg-[length:200%_auto] hover:bg-[position:right_center] rounded-full border border-white/25 shadow-[0_4px_16px_rgba(250,90,54,0.35)] hover:shadow-[0_6px_22px_rgba(250,90,54,0.5)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer whitespace-nowrap"
+                  className="group relative inline-flex items-center gap-1.5 px-5 py-2 text-xs sm:text-sm font-semibold tracking-wide text-neutral-950 bg-gradient-to-r from-[#A3E635] via-[#BEF264] to-[#A3E635] bg-[length:200%_auto] hover:bg-[position:right_center] rounded-full border border-white/25 shadow-[0_4px_16px_rgba(163, 230, 53,0.35)] hover:shadow-[0_6px_22px_rgba(163, 230, 53,0.5)] transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] cursor-pointer whitespace-nowrap"
                 >
                   <span>Join StageLink</span>
                   <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0" />
@@ -240,7 +240,7 @@ const PublicNavbar = () => {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden border-b border-neutral-800 bg-[#141518] px-4 pt-3 pb-6 space-y-3 overflow-hidden"
+            className="md:hidden border-b border-neutral-800 bg-[#0E141C] px-4 pt-3 pb-6 space-y-3 overflow-hidden"
           >
             <nav className="flex flex-col space-y-1">
             {navLinks.map((link) => (
@@ -250,7 +250,7 @@ const PublicNavbar = () => {
                 onClick={() => setMobileMenuOpen(false)}
                 className={`px-3.5 py-2.5 rounded-xl text-sm font-medium ${
                   location.pathname === link.path
-                    ? 'bg-[#FA5A36]/15 text-[#FA5A36] font-bold'
+                    ? 'bg-[#A3E635]/15 text-[#A3E635] font-bold'
                     : 'text-neutral-300 hover:bg-neutral-800'
                 }`}
               >
@@ -278,7 +278,7 @@ const PublicNavbar = () => {
                   <Link
                     to="/post-job"
                     onClick={() => setMobileMenuOpen(false)}
-                    className="px-3.5 py-2 text-sm text-[#FA5A36] font-semibold hover:bg-neutral-800 rounded-xl"
+                    className="px-3.5 py-2 text-sm text-[#A3E635] font-semibold hover:bg-neutral-800 rounded-xl"
                   >
                     Post New Casting
                   </Link>
@@ -314,7 +314,7 @@ const PublicNavbar = () => {
                 <Link
                   to="/signup"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="group w-full py-2.5 px-5 text-center text-sm font-semibold text-white bg-gradient-to-r from-[#FA5A36] to-[#E64825] rounded-full shadow-[0_4px_16px_rgba(250,90,54,0.35)] border border-white/20 flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
+                  className="group w-full py-2.5 px-5 text-center text-sm font-semibold text-neutral-950 bg-gradient-to-r from-[#A3E635] to-[#84CC16] rounded-full shadow-[0_4px_16px_rgba(163, 230, 53,0.35)] border border-white/20 flex items-center justify-center gap-1.5 active:scale-[0.98] transition-all"
                 >
                   <span>Join StageLink</span>
                   <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

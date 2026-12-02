@@ -121,7 +121,7 @@ const AdminSettingsPage = () => {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
         >
           <Save className="w-4 h-4" />
           <span>{saving ? 'Persisting...' : 'Save All Settings'}</span>
@@ -134,7 +134,7 @@ const AdminSettingsPage = () => {
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{successMsg}</span>
           </div>
-          <button onClick={() => setSuccessMsg('')} className="text-emerald-700 font-bold">✕</button>
+          <button onClick={() => setSuccessMsg('')} className="text-emerald-700 font-bold">Ã¢Å“â€¢</button>
         </div>
       )}
 
@@ -151,7 +151,7 @@ const AdminSettingsPage = () => {
                 onClick={() => setActiveSection(s.key)}
                 className={`w-full flex items-center space-x-3 px-3.5 py-2.5 rounded-xl text-xs font-medium transition-colors text-left cursor-pointer ${
                   isSelected
-                    ? 'bg-[#FA5A36] text-white font-bold shadow-xs'
+                    ? 'bg-[#A3E635] text-neutral-950 font-bold shadow-xs'
                     : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50'
                 }`}
               >
@@ -179,7 +179,7 @@ const AdminSettingsPage = () => {
                       type="text"
                       value={gen.platform_name || ''}
                       onChange={(e) => updateField('general', 'platform_name', e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                     />
                   </div>
                   <div>
@@ -188,7 +188,7 @@ const AdminSettingsPage = () => {
                       type="text"
                       value={gen.tagline || ''}
                       onChange={(e) => updateField('general', 'tagline', e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                     />
                   </div>
                   <div>
@@ -197,7 +197,7 @@ const AdminSettingsPage = () => {
                       type="email"
                       value={gen.contact_email || ''}
                       onChange={(e) => updateField('general', 'contact_email', e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                     />
                   </div>
                   <div>
@@ -206,7 +206,7 @@ const AdminSettingsPage = () => {
                       type="text"
                       value={gen.contact_phone || ''}
                       onChange={(e) => updateField('general', 'contact_phone', e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                     />
                   </div>
                   <div>
@@ -214,12 +214,12 @@ const AdminSettingsPage = () => {
                     <select
                       value={gen.default_currency || 'INR'}
                       onChange={(e) => updateField('general', 'default_currency', e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36]"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635]"
                     >
-                      <option value="INR">INR (₹ Indian Rupee)</option>
+                      <option value="INR">INR (Ã¢â€šÂ¹ Indian Rupee)</option>
                       <option value="USD">USD ($ United States Dollar)</option>
-                      <option value="GBP">GBP (£ British Pound)</option>
-                      <option value="EUR">EUR (€ Euro)</option>
+                      <option value="GBP">GBP (Ã‚Â£ British Pound)</option>
+                      <option value="EUR">EUR (Ã¢â€šÂ¬ Euro)</option>
                     </select>
                   </div>
                   <div>
@@ -228,7 +228,7 @@ const AdminSettingsPage = () => {
                       type="text"
                       value={gen.timezone || 'Asia/Kolkata (IST)'}
                       onChange={(e) => updateField('general', 'timezone', e.target.value)}
-                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                      className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                     />
                   </div>
                 </div>
@@ -248,13 +248,13 @@ const AdminSettingsPage = () => {
                     <div className="flex items-center space-x-2">
                       <input
                         type="color"
-                        value={brand.accent_color || '#FA5A36'}
+                        value={brand.accent_color || '#A3E635'}
                         onChange={(e) => updateField('branding', 'accent_color', e.target.value)}
                         className="w-9 h-9 rounded-lg border border-slate-200 cursor-pointer p-0.5"
                       />
                       <input
                         type="text"
-                        value={brand.accent_color || '#FA5A36'}
+                        value={brand.accent_color || '#A3E635'}
                         onChange={(e) => updateField('branding', 'accent_color', e.target.value)}
                         className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono text-xs focus:outline-none"
                       />
@@ -369,7 +369,7 @@ const AdminSettingsPage = () => {
                         onChange={(e) => updateField('payments', 'razorpay_enabled', e.target.checked)}
                         className="sr-only peer"
                       />
-                      <div className="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#FA5A36]"></div>
+                      <div className="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#A3E635]"></div>
                     </label>
                   </div>
 
@@ -385,7 +385,7 @@ const AdminSettingsPage = () => {
                         onChange={(e) => updateField('payments', 'stripe_enabled', e.target.checked)}
                         className="sr-only peer"
                       />
-                      <div className="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#FA5A36]"></div>
+                      <div className="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#A3E635]"></div>
                     </label>
                   </div>
 
@@ -401,7 +401,7 @@ const AdminSettingsPage = () => {
                         onChange={(e) => updateField('payments', 'escrow_enabled', e.target.checked)}
                         className="sr-only peer"
                       />
-                      <div className="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#FA5A36]"></div>
+                      <div className="w-10 h-5 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#A3E635]"></div>
                     </label>
                   </div>
                 </div>
@@ -584,7 +584,7 @@ const AdminSettingsPage = () => {
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
+                className="px-5 py-2 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer disabled:opacity-50"
               >
                 {saving ? 'Persisting to MongoDB...' : 'Persist Settings Changes'}
               </button>

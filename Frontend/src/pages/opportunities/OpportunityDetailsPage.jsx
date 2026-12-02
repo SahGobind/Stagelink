@@ -205,7 +205,7 @@ const OpportunityDetailsPage = () => {
 
   if (!opportunity) {
     return (
-      <div className="bg-gray-50/50 min-h-screen py-16">
+      <div className="bg-gray-50/50 min-h-screen py-8 sm:py-10">
         <PageContainer maxWidth="md" className="text-center space-y-4">
           <div className="w-16 h-16 rounded-full bg-red-50 text-brand-error flex items-center justify-center mx-auto">
             <AlertCircle className="w-8 h-8" />

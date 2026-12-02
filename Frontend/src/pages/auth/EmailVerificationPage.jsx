@@ -162,16 +162,16 @@ const EmailVerificationPage = () => {
     <div className="max-w-xl mx-auto px-4 sm:px-6 text-left py-6">
       <div className="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-gray-100 space-y-6 relative overflow-hidden">
         {/* Glow decoration */}
-        <div className="absolute top-0 right-0 w-48 h-48 bg-[#FA5A36]/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-48 h-48 bg-[#A3E635]/5 rounded-full blur-3xl pointer-events-none" />
 
         {/* Verification Header */}
         <div className="flex items-center gap-4 border-b border-gray-100 pb-5">
-          <div className="w-12 h-12 rounded-2xl bg-[#fff1ee] border border-[#FA5A36]/20 text-[#FA5A36] flex items-center justify-center shrink-0 shadow-sm">
+          <div className="w-12 h-12 rounded-2xl bg-[#fff1ee] border border-[#A3E635]/20 text-[#A3E635] flex items-center justify-center shrink-0 shadow-sm">
             <Mail className="w-6 h-6 stroke-[2.2]" />
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-[#FA5A36] bg-[#fff1ee] px-2.5 py-0.5 rounded-full border border-[#FA5A36]/20">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-[#A3E635] bg-[#fff1ee] px-2.5 py-0.5 rounded-full border border-[#A3E635]/20">
                 Email Verification Required
               </span>
               <span className="text-[10px] font-mono text-gray-400">Step 1 of 2</span>
@@ -188,12 +188,12 @@ const EmailVerificationPage = () => {
             <div className="flex items-center gap-2 font-bold text-gray-800">
               {role === 'recruiter' ? (
                 <>
-                  <Building2 className="w-4 h-4 text-[#FA5A36]" />
+                  <Building2 className="w-4 h-4 text-[#A3E635]" />
                   <span>{company || 'Production Studio'}</span>
                 </>
               ) : (
                 <>
-                  <User className="w-4 h-4 text-[#FA5A36]" />
+                  <User className="w-4 h-4 text-[#A3E635]" />
                   <span>{name || 'Artist / Candidate'}</span>
                 </>
               )}
@@ -258,9 +258,9 @@ const EmailVerificationPage = () => {
                   onChange={(e) => handleOtpChange(idx, e.target.value)}
                   onKeyDown={(e) => handleKeyDown(idx, e)}
                   onPaste={handlePaste}
-                  placeholder="•"
+                  placeholder="Ã¢â‚¬Â¢"
                   disabled={isVerifying}
-                  className="w-12 h-14 text-center text-xl font-bold font-mono bg-gray-50 border-2 border-gray-200 rounded-2xl focus:bg-white focus:outline-none focus:border-[#FA5A36] focus:ring-4 focus:ring-[#FA5A36]/10 transition-all text-gray-900 shadow-xs"
+                  className="w-12 h-14 text-center text-xl font-bold font-mono bg-gray-50 border-2 border-gray-200 rounded-2xl focus:bg-white focus:outline-none focus:border-[#A3E635] focus:ring-4 focus:ring-[#A3E635]/10 transition-all text-gray-900 shadow-xs"
                 />
               ))}
             </div>
@@ -274,7 +274,7 @@ const EmailVerificationPage = () => {
               type="button"
               onClick={handleVerify}
               disabled={isVerifying || otp.join('').length !== 6}
-              className="w-full py-3.5 px-6 bg-[#FA5A36] hover:bg-[#e04825] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md shadow-[#FA5A36]/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full py-3.5 px-6 bg-[#A3E635] hover:bg-[#e04825] text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md shadow-[#A3E635]/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {isVerifying ? (
                 <>
@@ -306,7 +306,7 @@ const EmailVerificationPage = () => {
 
               <Link
                 to={role === 'recruiter' ? '/login?role=recruiter' : '/login'}
-                className="text-[#FA5A36] hover:underline font-bold"
+                className="text-[#A3E635] hover:underline font-bold"
               >
                 Back to Sign In
               </Link>

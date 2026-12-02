@@ -70,7 +70,7 @@ const OpportunityCard = ({ opportunity, onApplyClick }) => {
       : opportunity.compensationType || 'Negotiable';
 
   return (
-    <div className="bg-[#18191C] rounded-3xl border border-neutral-800 hover:border-[#FA5A36]/40 shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group h-full relative overflow-hidden">
+    <div className="bg-[#111821] rounded-3xl border border-neutral-800 hover:border-[#A3E635]/40 shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group h-full relative overflow-hidden">
       <div>
         {/* Card Image Banner with Badges & Save Control */}
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-950">
@@ -85,7 +85,7 @@ const OpportunityCard = ({ opportunity, onApplyClick }) => {
             />
           ) : (
             <div className="w-full h-full bg-gradient-to-br from-neutral-950 via-neutral-900 to-black p-4 flex flex-col justify-end relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#FA5A36]/15 rounded-full blur-2xl pointer-events-none" />
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#A3E635]/15 rounded-full blur-2xl pointer-events-none" />
               <div className="relative z-10 space-y-0.5">
                 <span className="text-[10px] uppercase font-bold tracking-wider text-neutral-400 block truncate">
                   {opportunity.productionCompany || 'StageLink Studio'}
@@ -128,7 +128,7 @@ const OpportunityCard = ({ opportunity, onApplyClick }) => {
           >
             <Heart
               className={`w-4 h-4 transition-colors ${
-                isSaved ? 'fill-[#FA5A36] text-[#FA5A36] drop-shadow-xs' : 'text-white'
+                isSaved ? 'fill-[#A3E635] text-[#A3E635] drop-shadow-xs' : 'text-white'
               }`}
             />
           </button>
@@ -156,7 +156,7 @@ const OpportunityCard = ({ opportunity, onApplyClick }) => {
           </div>
 
           {/* Casting Title */}
-          <h3 className="text-base font-bold text-white font-sans tracking-tight group-hover:text-[#FA5A36] transition-colors line-clamp-1">
+          <h3 className="text-base font-bold text-white font-sans tracking-tight group-hover:text-[#A3E635] transition-colors line-clamp-1">
             {opportunity.title}
           </h3>
 
@@ -165,7 +165,7 @@ const OpportunityCard = ({ opportunity, onApplyClick }) => {
             {talentList.slice(0, 3).map((talent, idx) => (
               <span
                 key={idx}
-                className="px-2.5 py-0.5 rounded-full bg-[#FA5A36]/10 text-[#FA5A36] border border-[#FA5A36]/30 text-[10px] font-bold shadow-2xs"
+                className="px-2.5 py-0.5 rounded-full bg-[#A3E635]/10 text-[#A3E635] border border-[#A3E635]/30 text-[10px] font-bold shadow-2xs"
               >
                 {talent}
               </span>
@@ -181,7 +181,7 @@ const OpportunityCard = ({ opportunity, onApplyClick }) => {
           <div className="space-y-1.5 text-xs text-neutral-400 pt-1">
             <div className="flex items-center justify-between text-[11px]">
               <span className="flex items-center text-neutral-300 truncate">
-                <MapPin className="w-3.5 h-3.5 text-[#FA5A36] mr-1 shrink-0" />
+                <MapPin className="w-3.5 h-3.5 text-[#A3E635] mr-1 shrink-0" />
                 <span className="truncate">{opportunity.location || 'Pan-India / Flexible'}</span>
               </span>
               <span className="flex items-center gap-1 text-neutral-400 font-mono text-[10px] shrink-0">
@@ -200,7 +200,7 @@ const OpportunityCard = ({ opportunity, onApplyClick }) => {
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
                 <span className="truncate">
                   Opening: {opportunity.openingStartDate && opportunity.openingEndDate
-                    ? `${opportunity.openingStartDate} – ${opportunity.openingEndDate}`
+                    ? `${opportunity.openingStartDate} Ã¢â‚¬â€œ ${opportunity.openingEndDate}`
                     : opportunity.jobOpeningRange}
                 </span>
               </div>
@@ -251,7 +251,7 @@ const OpportunityCard = ({ opportunity, onApplyClick }) => {
           className={`inline-flex items-center justify-center py-2.5 px-3 text-xs font-bold rounded-full transition-all duration-200 text-center active:translate-y-0.5 ${
             isClosed
               ? 'bg-neutral-800 text-neutral-500 cursor-not-allowed pointer-events-none'
-              : 'bg-[#FA5A36] hover:bg-[#E64825] text-white shadow-md'
+              : 'bg-[#A3E635] hover:bg-[#84CC16] text-neutral-950 shadow-md'
           }`}
         >
           <span>{isClosed ? 'Closed' : 'Apply Now'}</span>

@@ -134,7 +134,7 @@ const CinematicBackground = ({
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = p.isWarm
-          ? `rgba(250, 110, 60, ${alphaPulse.toFixed(3)})`
+          ? `rgba(163, 230, 53, ${alphaPulse.toFixed(3)})`
           : `rgba(200, 225, 255, ${alphaPulse.toFixed(3)})`;
         ctx.fill();
       }
@@ -163,7 +163,7 @@ const CinematicBackground = ({
   return (
     <div
       aria-hidden="true"
-      className="fixed inset-0 w-screen h-screen z-0 pointer-events-none overflow-hidden select-none bg-[#0B0C0E]"
+      className="fixed inset-0 w-screen h-screen z-0 pointer-events-none overflow-hidden select-none bg-[#070A0E]"
       style={{ contain: 'strict' }}
     >
       {/* 1. Base Static Cinematic Poster Fallback */}
@@ -207,7 +207,7 @@ const CinematicBackground = ({
             className="absolute -top-24 right-[-5%] w-[900px] h-[900px] rounded-full blur-[110px] pointer-events-none animate-cinematic-keylight"
             style={{
               background:
-                'radial-gradient(circle at 40% 40%, rgba(250, 90, 54, 0.32) 0%, rgba(230, 72, 37, 0.12) 50%, transparent 75%)',
+                'radial-gradient(circle at 40% 40%, rgba(163, 230, 53, 0.32) 0%, rgba(132, 204, 22, 0.12) 50%, transparent 75%)',
             }}
           />
 
@@ -225,7 +225,7 @@ const CinematicBackground = ({
             className="absolute top-1/3 left-1/4 w-[550px] h-[550px] rounded-full blur-[130px] pointer-events-none"
             style={{
               background:
-                'radial-gradient(circle, rgba(250, 90, 54, 0.10) 0%, transparent 70%)',
+                'radial-gradient(circle, rgba(163, 230, 53, 0.10) 0%, transparent 70%)',
             }}
           />
         </div>
@@ -249,8 +249,8 @@ const CinematicBackground = ({
       />
 
       {/* 6. Subtle Edge Fade Gradients */}
-      <div className="absolute top-0 inset-x-0 h-20 bg-gradient-to-b from-[#0B0C0E]/70 to-transparent pointer-events-none" />
-      <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-[#0B0C0E]/90 to-transparent pointer-events-none" />
+      <div className="absolute top-0 inset-x-0 h-20 bg-gradient-to-b from-[#070A0E]/70 to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 inset-x-0 h-24 bg-gradient-to-t from-[#070A0E]/90 to-transparent pointer-events-none" />
     </div>
   );
 };

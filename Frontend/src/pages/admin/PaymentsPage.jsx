@@ -188,7 +188,7 @@ const PaymentsPage = () => {
             disabled={refreshing}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#FA5A36]' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#A3E635]' : ''}`} />
             <span>{refreshing ? 'Refreshing...' : 'Refresh'}</span>
           </button>
           <button
@@ -207,7 +207,7 @@ const PaymentsPage = () => {
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{actionSuccessMsg}</span>
           </div>
-          <button onClick={() => setActionSuccessMsg('')} className="text-emerald-700 font-bold">✕</button>
+          <button onClick={() => setActionSuccessMsg('')} className="text-emerald-700 font-bold">Ã¢Å“â€¢</button>
         </div>
       )}
 
@@ -219,7 +219,7 @@ const PaymentsPage = () => {
             <DollarSign className="w-4 h-4 text-emerald-600" />
           </div>
           <p className="text-2xl font-black text-slate-900">
-            ₹{stats.totalVolume.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
+            Ã¢â€šÂ¹{stats.totalVolume.toLocaleString('en-IN', { maximumFractionDigits: 2 })}
           </p>
           <span className="text-[10px] text-emerald-600 font-medium">Platform-wide Lifetime</span>
         </div>
@@ -245,10 +245,10 @@ const PaymentsPage = () => {
         <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
           <div className="flex items-center justify-between text-slate-400 mb-1.5">
             <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">Average Ticket</span>
-            <TrendingUp className="w-4 h-4 text-[#FA5A36]" />
+            <TrendingUp className="w-4 h-4 text-[#A3E635]" />
           </div>
           <p className="text-2xl font-black text-slate-900">
-            ₹{stats.avgOrderValue.toLocaleString('en-IN')}
+            Ã¢â€šÂ¹{stats.avgOrderValue.toLocaleString('en-IN')}
           </p>
           <span className="text-[10px] text-slate-400">Per Casting Transaction</span>
         </div>
@@ -263,7 +263,7 @@ const PaymentsPage = () => {
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
             placeholder="Search by Order ID, Transaction ID, description..."
-            className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+            className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#A3E635] focus:bg-white"
           />
         </div>
 
@@ -271,7 +271,7 @@ const PaymentsPage = () => {
           <select
             value={statusFilter}
             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#FA5A36]"
+            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#A3E635]"
           >
             <option value="all">All Transactions</option>
             <option value="paid">Settled / Succeeded</option>
@@ -321,7 +321,7 @@ const PaymentsPage = () => {
                         {p.description || p.plan_name || 'Casting Call Publication Package'}
                       </td>
                       <td className="py-3 px-4 font-bold text-slate-900">
-                        ₹{Number(p.amount || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}
+                        Ã¢â€šÂ¹{Number(p.amount || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}
                       </td>
                       <td className="py-3 px-4 text-center">
                         {isSettled ? (
@@ -414,7 +414,7 @@ const PaymentsPage = () => {
                 <div>
                   <span className="text-slate-400 block text-[10px]">Total Captured:</span>
                   <span className="font-bold text-slate-900 text-base">
-                    ₹{Number(selectedPayment.amount || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}
+                    Ã¢â€šÂ¹{Number(selectedPayment.amount || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}
                   </span>
                 </div>
                 <div>
@@ -455,7 +455,7 @@ const PaymentsPage = () => {
             <div className="p-3 bg-amber-50 border border-amber-200 text-amber-800 rounded-xl">
               <p className="font-bold">Refund Authorization</p>
               <p className="mt-1 text-[11px]">
-                Are you sure you want to refund <strong>₹{refundTarget.amount}</strong> for Order #{refundTarget.order_id || refundTarget.id}?
+                Are you sure you want to refund <strong>Ã¢â€šÂ¹{refundTarget.amount}</strong> for Order #{refundTarget.order_id || refundTarget.id}?
               </p>
             </div>
 
@@ -465,7 +465,7 @@ const PaymentsPage = () => {
                 type="text"
                 value={refundReason}
                 onChange={(e) => setRefundReason(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#A3E635] focus:bg-white"
               />
             </div>
 

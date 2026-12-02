@@ -78,7 +78,7 @@ const AdminLoginPage = () => {
       <div className="bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-slate-200">
         {/* Simple Header */}
         <div className="text-center mb-6">
-          <div className="w-12 h-12 rounded-2xl bg-[#FA5A36] text-white flex items-center justify-center font-black text-xl mx-auto mb-3 shadow-md shadow-[#FA5A36]/30">
+          <div className="w-12 h-12 rounded-2xl bg-[#A3E635] text-neutral-950 flex items-center justify-center font-black text-xl mx-auto mb-3 shadow-md shadow-[#A3E635]/30">
             S
           </div>
           <h1 className="text-2xl font-bold text-slate-900 tracking-tight">Admin Login</h1>
@@ -111,7 +111,7 @@ const AdminLoginPage = () => {
                 type="text"
                 autoComplete="username email"
                 placeholder="admin@stagelink.com"
-                className={`w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#FA5A36] focus:ring-1 focus:ring-[#FA5A36] transition-all ${
+                className={`w-full pl-10 pr-4 py-2.5 bg-slate-50 border rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#A3E635] focus:ring-1 focus:ring-[#A3E635] transition-all ${
                   errors.email ? 'border-red-400 bg-red-50/30' : 'border-slate-200 hover:border-slate-300'
                 }`}
                 {...register('email')}
@@ -135,8 +135,8 @@ const AdminLoginPage = () => {
                 id="admin-password"
                 type={showPassword ? 'text' : 'password'}
                 autoComplete="current-password"
-                placeholder="••••••••"
-                className={`w-full pl-10 pr-10 py-2.5 bg-slate-50 border rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#FA5A36] focus:ring-1 focus:ring-[#FA5A36] transition-all ${
+                placeholder="Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢Ã¢â‚¬Â¢"
+                className={`w-full pl-10 pr-10 py-2.5 bg-slate-50 border rounded-xl text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#A3E635] focus:ring-1 focus:ring-[#A3E635] transition-all ${
                   errors.password ? 'border-red-400 bg-red-50/30' : 'border-slate-200 hover:border-slate-300'
                 }`}
                 {...register('password')}
@@ -159,7 +159,7 @@ const AdminLoginPage = () => {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-2.5 bg-[#FA5A36] hover:bg-[#e04825] active:bg-[#c93b1a] text-white font-semibold rounded-xl text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2 shadow-sm"
+            className="w-full py-2.5 bg-[#A3E635] hover:bg-[#e04825] active:bg-[#c93b1a] text-white font-semibold rounded-xl text-sm transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50 mt-2 shadow-sm"
           >
             {loading ? 'Signing in...' : 'Sign In'}
           </button>
@@ -169,9 +169,9 @@ const AdminLoginPage = () => {
         <div className="text-center mt-5 pt-4 border-t border-slate-100">
           <Link
             to="/login"
-            className="text-xs text-slate-500 hover:text-[#FA5A36] transition-colors"
+            className="text-xs text-slate-500 hover:text-[#A3E635] transition-colors"
           >
-            ← Candidate / Recruiter Login
+            Ã¢â€ Â Candidate / Recruiter Login
           </Link>
         </div>
       </div>

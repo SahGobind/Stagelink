@@ -210,12 +210,12 @@ const CompaniesPage = () => {
             disabled={refreshing}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#FA5A36]' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#A3E635]' : ''}`} />
             <span>{refreshing ? 'Refreshing...' : 'Refresh'}</span>
           </button>
           <button
             onClick={() => setIsCreateModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer"
           >
             <PlusCircle className="w-3.5 h-3.5" />
             <span>Register Studio</span>
@@ -229,7 +229,7 @@ const CompaniesPage = () => {
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{actionSuccessMsg}</span>
           </div>
-          <button onClick={() => setActionSuccessMsg('')} className="text-emerald-700 font-bold">✕</button>
+          <button onClick={() => setActionSuccessMsg('')} className="text-emerald-700 font-bold">Ã¢Å“â€¢</button>
         </div>
       )}
 
@@ -249,7 +249,7 @@ const CompaniesPage = () => {
         </div>
         <div className="bg-white p-4 rounded-xl border border-slate-200/80 shadow-xs">
           <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">Active Casting Calls</p>
-          <p className="text-2xl font-black text-[#FA5A36] mt-1">7</p>
+          <p className="text-2xl font-black text-[#A3E635] mt-1">7</p>
         </div>
       </div>
 
@@ -262,7 +262,7 @@ const CompaniesPage = () => {
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
             placeholder="Search studios by name, location, email..."
-            className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+            className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#A3E635] focus:bg-white"
           />
         </div>
 
@@ -270,7 +270,7 @@ const CompaniesPage = () => {
           <select
             value={statusFilter}
             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#FA5A36]"
+            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#A3E635]"
           >
             <option value="all">All Verification Statuses</option>
             <option value="verified">Verified Studios</option>
@@ -301,7 +301,7 @@ const CompaniesPage = () => {
               >
                 <div>
                   <div className="flex items-start justify-between mb-3">
-                    <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#FA5A36] flex items-center justify-center border border-orange-100">
+                    <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#A3E635] flex items-center justify-center border border-orange-100">
                       <Building2 className="w-5 h-5" />
                     </div>
                     {isVer ? (
@@ -318,7 +318,7 @@ const CompaniesPage = () => {
                   </div>
 
                   <h3 className="text-sm font-bold text-slate-900 truncate">{c.name}</h3>
-                  <p className="text-xs text-[#FA5A36] font-semibold mt-0.5">{c.industry || 'Film & TV Production'}</p>
+                  <p className="text-xs text-[#A3E635] font-semibold mt-0.5">{c.industry || 'Film & TV Production'}</p>
 
                   <div className="mt-3 space-y-1.5 text-xs text-slate-500">
                     <p className="flex items-center gap-2 truncate">
@@ -336,7 +336,7 @@ const CompaniesPage = () => {
                         href={c.website}
                         target="_blank"
                         rel="noreferrer"
-                        className="flex items-center gap-2 text-[#FA5A36] hover:underline truncate"
+                        className="flex items-center gap-2 text-[#A3E635] hover:underline truncate"
                       >
                         <Globe className="w-3.5 h-3.5 shrink-0" />
                         <span className="truncate">{c.website.replace('https://', '')}</span>
@@ -348,7 +348,7 @@ const CompaniesPage = () => {
                 <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
                   <button
                     onClick={() => { setSelectedCompany(c); setIsDetailModalOpen(true); }}
-                    className="font-bold text-[#FA5A36] hover:underline cursor-pointer"
+                    className="font-bold text-[#A3E635] hover:underline cursor-pointer"
                   >
                     View Dossier
                   </button>
@@ -376,7 +376,7 @@ const CompaniesPage = () => {
                         });
                         setIsEditModalOpen(true);
                       }}
-                      className="p-1.5 text-slate-500 hover:text-[#FA5A36] hover:bg-slate-100 rounded-lg cursor-pointer"
+                      className="p-1.5 text-slate-500 hover:text-[#A3E635] hover:bg-slate-100 rounded-lg cursor-pointer"
                       title="Edit Studio"
                     >
                       <Edit2 className="w-4 h-4" />
@@ -405,13 +405,13 @@ const CompaniesPage = () => {
         >
           <div className="space-y-4 text-xs font-sans">
             <div className="flex items-center space-x-3 p-3 bg-slate-50 rounded-xl border border-slate-200">
-              <div className="w-12 h-12 rounded-xl bg-orange-100 text-[#FA5A36] flex items-center justify-center font-bold text-lg">
+              <div className="w-12 h-12 rounded-xl bg-orange-100 text-[#A3E635] flex items-center justify-center font-bold text-lg">
                 <Building2 className="w-6 h-6" />
               </div>
               <div>
                 <h3 className="font-bold text-slate-900 text-sm">{selectedCompany.name}</h3>
                 <p className="text-slate-500">{selectedCompany.industry || 'Film Production'}</p>
-                <span className="inline-block mt-1 text-[10px] font-bold text-[#FA5A36]">
+                <span className="inline-block mt-1 text-[10px] font-bold text-[#A3E635]">
                   {selectedCompany.location || 'India'}
                 </span>
               </div>
@@ -421,7 +421,7 @@ const CompaniesPage = () => {
               <span className="font-bold text-slate-700 block">Submitted Accreditation Documents</span>
               <div className="flex items-center justify-between p-2 bg-white rounded-lg border border-slate-200">
                 <div className="flex items-center space-x-2">
-                  <FileText className="w-4 h-4 text-[#FA5A36]" />
+                  <FileText className="w-4 h-4 text-[#A3E635]" />
                   <span className="font-medium text-slate-800">Certificate of Incorporation & Studio GST</span>
                 </div>
                 <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">Verified Legal</span>
@@ -464,7 +464,7 @@ const CompaniesPage = () => {
                 value={createForm.name}
                 onChange={(e) => setCreateForm({ ...createForm, name: e.target.value })}
                 placeholder="e.g. Dharma Productions or StarCast Casting"
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 required
               />
             </div>
@@ -474,7 +474,7 @@ const CompaniesPage = () => {
                 type="text"
                 value={createForm.industry}
                 onChange={(e) => setCreateForm({ ...createForm, industry: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
               />
             </div>
             <div>
@@ -483,7 +483,7 @@ const CompaniesPage = () => {
                 type="text"
                 value={createForm.location}
                 onChange={(e) => setCreateForm({ ...createForm, location: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
@@ -493,7 +493,7 @@ const CompaniesPage = () => {
                   type="email"
                   value={createForm.email}
                   onChange={(e) => setCreateForm({ ...createForm, email: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 />
               </div>
               <div>
@@ -502,7 +502,7 @@ const CompaniesPage = () => {
                   type="url"
                   value={createForm.website}
                   onChange={(e) => setCreateForm({ ...createForm, website: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 />
               </div>
             </div>
@@ -517,7 +517,7 @@ const CompaniesPage = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-4 py-2 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer disabled:opacity-50"
               >
                 {isSubmitting ? 'Registering...' : 'Register Company'}
               </button>
@@ -540,7 +540,7 @@ const CompaniesPage = () => {
                 type="text"
                 value={editForm.name || ''}
                 onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
                 required
               />
             </div>
@@ -550,7 +550,7 @@ const CompaniesPage = () => {
                 type="text"
                 value={editForm.location || ''}
                 onChange={(e) => setEditForm({ ...editForm, location: e.target.value })}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
               />
             </div>
             <div className="pt-3 border-t border-slate-200 flex justify-end space-x-2">
@@ -563,7 +563,7 @@ const CompaniesPage = () => {
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer"
+                className="px-4 py-2 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer"
               >
                 Save Changes
               </button>

@@ -139,7 +139,7 @@ const VerificationsPage = () => {
             disabled={refreshing}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#FA5A36]' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#A3E635]' : ''}`} />
             <span>{refreshing ? 'Refreshing...' : 'Refresh Queue'}</span>
           </button>
         </div>
@@ -151,7 +151,7 @@ const VerificationsPage = () => {
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{actionMsg}</span>
           </div>
-          <button onClick={() => setActionMsg('')} className="text-emerald-700 font-bold">✕</button>
+          <button onClick={() => setActionMsg('')} className="text-emerald-700 font-bold">Ã¢Å“â€¢</button>
         </div>
       )}
 
@@ -162,7 +162,7 @@ const VerificationsPage = () => {
             onClick={() => setActiveQueue('artists')}
             className={`flex items-center space-x-2 px-3 py-2 rounded-xl font-semibold transition-colors cursor-pointer ${
               activeQueue === 'artists'
-                ? 'bg-[#FA5A36] text-white shadow-2xs'
+                ? 'bg-[#A3E635] text-neutral-950 shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
@@ -174,7 +174,7 @@ const VerificationsPage = () => {
             onClick={() => setActiveQueue('studios')}
             className={`flex items-center space-x-2 px-3 py-2 rounded-xl font-semibold transition-colors cursor-pointer ${
               activeQueue === 'studios'
-                ? 'bg-[#FA5A36] text-white shadow-2xs'
+                ? 'bg-[#A3E635] text-neutral-950 shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
@@ -186,7 +186,7 @@ const VerificationsPage = () => {
             onClick={() => setActiveQueue('casting')}
             className={`flex items-center space-x-2 px-3 py-2 rounded-xl font-semibold transition-colors cursor-pointer ${
               activeQueue === 'casting'
-                ? 'bg-[#FA5A36] text-white shadow-2xs'
+                ? 'bg-[#A3E635] text-neutral-950 shadow-2xs'
                 : 'text-slate-600 hover:bg-slate-100'
             }`}
           >
@@ -240,7 +240,7 @@ const VerificationsPage = () => {
                     />
                     <div>
                       <h3 className="font-bold text-slate-900 text-sm">{artist.fullName || artist.full_name || 'Artist Member'}</h3>
-                      <p className="text-xs text-slate-500">{artist.category || 'Actor'} • {artist.location || 'India'}</p>
+                      <p className="text-xs text-slate-500">{artist.category || 'Actor'} Ã¢â‚¬Â¢ {artist.location || 'India'}</p>
                       <p className="text-[11px] text-slate-400 font-mono mt-0.5">{artist.email}</p>
                     </div>
                   </div>
@@ -287,12 +287,12 @@ const VerificationsPage = () => {
               {pendingStudios.map((studio) => (
                 <div key={studio.id} className="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/60 transition-colors">
                   <div className="flex items-center space-x-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#FA5A36] flex items-center justify-center border border-orange-100 font-bold">
+                    <div className="w-10 h-10 rounded-xl bg-orange-50 text-[#A3E635] flex items-center justify-center border border-orange-100 font-bold">
                       <Building2 className="w-5 h-5" />
                     </div>
                     <div>
                       <h3 className="font-bold text-slate-900 text-sm">{studio.fullName || studio.companyName || studio.email}</h3>
-                      <p className="text-xs text-slate-500">{studio.location || 'India'} • Production Recruiter</p>
+                      <p className="text-xs text-slate-500">{studio.location || 'India'} Ã¢â‚¬Â¢ Production Recruiter</p>
                     </div>
                   </div>
 
@@ -343,7 +343,7 @@ const VerificationsPage = () => {
                       {opp.category || 'Casting Notice'}
                     </span>
                     <h3 className="font-bold text-slate-900 text-sm mt-1">{opp.title}</h3>
-                    <p className="text-xs text-slate-500 mt-0.5">{opp.location || 'Mumbai, India'} • {opp.compensation || 'Paid Role'}</p>
+                    <p className="text-xs text-slate-500 mt-0.5">{opp.location || 'Mumbai, India'} Ã¢â‚¬Â¢ {opp.compensation || 'Paid Role'}</p>
                   </div>
 
                   <div className="flex items-center space-x-2 self-end sm:self-center">
@@ -371,7 +371,7 @@ const VerificationsPage = () => {
           <div className="space-y-4 text-xs font-sans">
             <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
               <h4 className="font-bold text-slate-900">{reviewTarget.fullName || reviewTarget.name || reviewTarget.email}</h4>
-              <p className="text-slate-500">{reviewTarget.role} • ID: {reviewTarget.id}</p>
+              <p className="text-slate-500">{reviewTarget.role} Ã¢â‚¬Â¢ ID: {reviewTarget.id}</p>
             </div>
 
             <div className="space-y-2">
@@ -379,15 +379,15 @@ const VerificationsPage = () => {
               <div className="p-3 rounded-xl border border-slate-200 bg-white space-y-2">
                 <div className="flex items-center justify-between">
                   <span>1. Government ID / Passport Match</span>
-                  <span className="text-emerald-600 font-bold">✓ Match</span>
+                  <span className="text-emerald-600 font-bold">Ã¢Å“â€œ Match</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span>2. Production Credit History Proof</span>
-                  <span className="text-emerald-600 font-bold">✓ Verified</span>
+                  <span className="text-emerald-600 font-bold">Ã¢Å“â€œ Verified</span>
                 </div>
                 <div className="flex items-center justify-between">
                   <span>3. Representation Agency Contact</span>
-                  <span className="text-emerald-600 font-bold">✓ Confirmed</span>
+                  <span className="text-emerald-600 font-bold">Ã¢Å“â€œ Confirmed</span>
                 </div>
               </div>
             </div>
@@ -418,7 +418,7 @@ const VerificationsPage = () => {
                 rows={3}
                 value={rejectReason}
                 onChange={(e) => setRejectReason(e.target.value)}
-                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+                className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:border-[#A3E635] focus:bg-white"
               />
               <p className="text-[10px] text-slate-400 mt-1">This notification will be transmitted to the member's account.</p>
             </div>

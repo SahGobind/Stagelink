@@ -39,7 +39,7 @@ const AdminLayout = () => {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 pb-16 md:pb-0">
         <DashboardHeader title={headerTitle} subtitle={headerSubtitle} />
-        <main className="flex-1 p-4 sm:p-6 md:p-8 max-w-7xl mx-auto w-full">
+        <main className="flex-1 px-2 sm:px-4 py-4 sm:py-6 max-w-7xl mx-auto w-full">
           <ErrorBoundary>
             <AnimatedPage>
               <Outlet />

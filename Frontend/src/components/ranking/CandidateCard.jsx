@@ -64,7 +64,7 @@ const CandidateCard = ({
     <div
       className={`p-4 sm:p-5 rounded-2xl border transition-all duration-200 bg-white shadow-2xs hover:shadow-md ${
         isSelected
-          ? 'border-[#FA5A36] ring-2 ring-[#FA5A36]/20 bg-orange-50/10'
+          ? 'border-[#A3E635] ring-2 ring-[#A3E635]/20 bg-orange-50/10'
           : 'border-neutral-200 hover:border-neutral-300'
       }`}
     >
@@ -77,7 +77,7 @@ const CandidateCard = ({
               checked={isSelected}
               onChange={() => onToggleSelect(application.id)}
               aria-label={`Select ${candidate.fullName || application.candidateName}`}
-              className="mt-1 w-4 h-4 rounded text-[#FA5A36] focus:ring-[#FA5A36] border-neutral-300 cursor-pointer"
+              className="mt-1 w-4 h-4 rounded text-[#A3E635] focus:ring-[#A3E635] border-neutral-300 cursor-pointer"
             />
           )}
 
@@ -147,7 +147,7 @@ const CandidateCard = ({
         {/* Skills Snippet */}
         <div className="space-y-1.5 p-3 rounded-xl bg-neutral-50/80 border border-neutral-100">
           <div className="flex items-center gap-1 text-[11px] font-bold text-neutral-700 uppercase tracking-wider">
-            <Award className="w-3.5 h-3.5 text-[#FA5A36]" />
+            <Award className="w-3.5 h-3.5 text-[#A3E635]" />
             <span>Key Skills</span>
           </div>
           <div className="flex flex-wrap gap-1">
@@ -174,13 +174,13 @@ const CandidateCard = ({
         <div className="space-y-1.5 p-3 rounded-xl bg-neutral-50/80 border border-neutral-100">
           <div className="flex items-center justify-between text-[11px] font-bold text-neutral-700 uppercase tracking-wider">
             <span className="flex items-center gap-1">
-              <Video className="w-3.5 h-3.5 text-[#FA5A36]" />
+              <Video className="w-3.5 h-3.5 text-[#A3E635]" />
               <span>Media &amp; Portfolio</span>
             </span>
             <button
               type="button"
               onClick={() => onViewPortfolio && onViewPortfolio(application)}
-              className="text-[10px] font-bold text-[#FA5A36] hover:underline cursor-pointer"
+              className="text-[10px] font-bold text-[#A3E635] hover:underline cursor-pointer"
             >
               Open
             </button>
@@ -205,7 +205,7 @@ const CandidateCard = ({
         <div className="space-y-1.5 p-3 rounded-xl bg-neutral-50/80 border border-neutral-100">
           <div className="flex items-center justify-between text-[11px] font-bold text-neutral-700 uppercase tracking-wider">
             <span className="flex items-center gap-1">
-              <Briefcase className="w-3.5 h-3.5 text-[#FA5A36]" />
+              <Briefcase className="w-3.5 h-3.5 text-[#A3E635]" />
               <span>Experience &amp; Languages</span>
             </span>
             <span className="font-bold text-neutral-900 font-mono text-[11px]">
@@ -213,7 +213,7 @@ const CandidateCard = ({
             </span>
           </div>
           <p className="text-[11px] text-neutral-600 truncate">
-            {candidateLanguages.join(', ')} • {candidate.availabilityStatus || 'Available'}
+            {candidateLanguages.join(', ')} Ã¢â‚¬Â¢ {candidate.availabilityStatus || 'Available'}
           </p>
         </div>
       </div>
@@ -227,12 +227,12 @@ const CandidateCard = ({
         >
           {showDetailedPoints ? (
             <>
-              <ChevronUp className="w-3.5 h-3.5 text-[#FA5A36]" />
+              <ChevronUp className="w-3.5 h-3.5 text-[#A3E635]" />
               <span>Hide Detailed Scoring Points</span>
             </>
           ) : (
             <>
-              <ChevronDown className="w-3.5 h-3.5 text-[#FA5A36]" />
+              <ChevronDown className="w-3.5 h-3.5 text-[#A3E635]" />
               <span>View Detailed Scoring Points Breakdown</span>
             </>
           )}
@@ -284,7 +284,7 @@ const CandidateCard = ({
             onClick={() => onViewPortfolio && onViewPortfolio(application)}
             className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl border border-neutral-200 hover:border-neutral-400 bg-white text-neutral-800 text-xs font-semibold shadow-2xs hover:bg-neutral-50 transition-colors cursor-pointer"
           >
-            <Video className="w-3.5 h-3.5 text-[#FA5A36]" />
+            <Video className="w-3.5 h-3.5 text-[#A3E635]" />
             <span>View Portfolio</span>
           </button>
         </div>
@@ -308,7 +308,7 @@ const CandidateCard = ({
           <button
             type="button"
             onClick={() => onInviteAudition && onInviteAudition(application)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#FA5A36] hover:bg-[#E64825] text-white text-xs font-bold shadow-2xs transition-colors cursor-pointer active:scale-[0.98]"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#A3E635] hover:bg-[#84CC16] text-neutral-950 text-xs font-bold shadow-2xs transition-colors cursor-pointer active:scale-[0.98]"
           >
             <Calendar className="w-3.5 h-3.5" />
             <span>Invite to Audition</span>

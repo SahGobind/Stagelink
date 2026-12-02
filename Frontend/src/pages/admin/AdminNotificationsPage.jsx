@@ -75,7 +75,7 @@ const AdminNotificationsPage = () => {
           )}
           <button
             onClick={() => setIsBroadcastModalOpen(true)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer"
           >
             <Send className="w-3.5 h-3.5" />
             <span>Broadcast Announcement</span>
@@ -89,7 +89,7 @@ const AdminNotificationsPage = () => {
             <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
             <span>{successMsg}</span>
           </div>
-          <button onClick={() => setSuccessMsg('')} className="text-emerald-700 font-bold">✕</button>
+          <button onClick={() => setSuccessMsg('')} className="text-emerald-700 font-bold">Ã¢Å“â€¢</button>
         </div>
       )}
 
@@ -131,7 +131,7 @@ const AdminNotificationsPage = () => {
                   n.type === 'system'
                     ? 'bg-purple-50 text-purple-600'
                     : n.type === 'audition'
-                    ? 'bg-[#FA5A36]/10 text-[#FA5A36]'
+                    ? 'bg-[#A3E635]/10 text-[#A3E635]'
                     : 'bg-blue-50 text-blue-600'
                 }`}>
                   <Bell className="w-4 h-4" />
@@ -146,7 +146,7 @@ const AdminNotificationsPage = () => {
               </div>
 
               {!n.read && (
-                <span className="w-2 h-2 rounded-full bg-[#FA5A36] shrink-0 mt-2" />
+                <span className="w-2 h-2 rounded-full bg-[#A3E635] shrink-0 mt-2" />
               )}
             </div>
           ))
@@ -168,7 +168,7 @@ const AdminNotificationsPage = () => {
               placeholder="e.g. Scheduled Maintenance, Important Policy Update"
               value={broadcastForm.title}
               onChange={(e) => setBroadcastForm({ ...broadcastForm, title: e.target.value })}
-              className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:bg-white focus:border-[#FA5A36]"
+              className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:bg-white focus:border-[#A3E635]"
             />
           </div>
 
@@ -177,7 +177,7 @@ const AdminNotificationsPage = () => {
             <select
               value={broadcastForm.targetRole}
               onChange={(e) => setBroadcastForm({ ...broadcastForm, targetRole: e.target.value })}
-              className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:bg-white focus:border-[#FA5A36]"
+              className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:bg-white focus:border-[#A3E635]"
             >
               <option value="all">All Platform Members (Artists & Studios)</option>
               <option value="candidate">Artists & Performers Only</option>
@@ -193,7 +193,7 @@ const AdminNotificationsPage = () => {
               placeholder="Write your announcement details here..."
               value={broadcastForm.message}
               onChange={(e) => setBroadcastForm({ ...broadcastForm, message: e.target.value })}
-              className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:bg-white focus:border-[#FA5A36]"
+              className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-900 focus:outline-none focus:bg-white focus:border-[#A3E635]"
             />
           </div>
 
@@ -207,7 +207,7 @@ const AdminNotificationsPage = () => {
             </button>
             <button
               type="submit"
-              className="px-4 py-1.5 bg-[#FA5A36] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer"
+              className="px-4 py-1.5 bg-[#A3E635] hover:bg-[#e04825] text-white rounded-xl font-semibold cursor-pointer"
             >
               Dispatch Announcement
             </button>

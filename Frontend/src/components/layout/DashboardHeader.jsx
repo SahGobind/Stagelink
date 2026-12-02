@@ -33,7 +33,7 @@ const DashboardHeader = ({ title, subtitle }) => {
     <header className="bg-white border-b border-slate-200/90 px-4 sm:px-6 md:px-8 py-3 flex items-center justify-between sticky top-0 z-30 shadow-xs">
       {/* Left: Global Search matching Reference Image */}
       <div className="flex-1 max-w-lg">
-        <div className="flex items-center bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2 w-full max-w-md shadow-2xs focus-within:bg-white focus-within:border-[#FA5A36] focus-within:ring-2 focus-within:ring-[#FA5A36]/10 transition-all">
+        <div className="flex items-center bg-slate-50 border border-slate-200/80 rounded-xl px-3.5 py-2 w-full max-w-md shadow-2xs focus-within:bg-white focus-within:border-[#A3E635] focus-within:ring-2 focus-within:ring-[#A3E635]/10 transition-all">
           <Search className="w-4 h-4 text-slate-400 mr-2.5 shrink-0" />
           <input
             type="text"
@@ -59,7 +59,7 @@ const DashboardHeader = ({ title, subtitle }) => {
           >
             <Bell className="w-5 h-5" />
             {unreadCount > 0 && (
-              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#FA5A36] rounded-full ring-2 ring-white" />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-[#A3E635] rounded-full ring-2 ring-white" />
             )}
           </button>
           <NotificationDropdown

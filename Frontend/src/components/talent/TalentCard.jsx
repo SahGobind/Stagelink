@@ -59,18 +59,18 @@ const TalentCard = ({
   // Resolve country flag emoji
   const countryFlag =
     COUNTRY_FLAGS[talent.country] ||
-    (talent.country?.toLowerCase().includes('india') ? '🇮🇳' : '') ||
-    (talent.country?.toLowerCase().includes('uk') || talent.location?.toLowerCase().includes('uk') ? '🇬🇧' : '') ||
-    (talent.country?.toLowerCase().includes('france') || talent.location?.toLowerCase().includes('paris') ? '🇫🇷' : '') ||
-    (talent.country?.toLowerCase().includes('germany') || talent.location?.toLowerCase().includes('berlin') ? '🇩🇪' : '') ||
-    (talent.country?.toLowerCase().includes('italy') || talent.location?.toLowerCase().includes('rome') ? '🇮🇹' : '') ||
-    (talent.country?.toLowerCase().includes('spain') || talent.location?.toLowerCase().includes('madrid') ? '🇪🇸' : '') ||
-    (talent.country?.toLowerCase().includes('ireland') || talent.location?.toLowerCase().includes('dublin') ? '🇮🇪' : '') ||
-    (talent.country?.toLowerCase().includes('sweden') || talent.location?.toLowerCase().includes('stockholm') ? '🇸🇪' : '') ||
+    (talent.country?.toLowerCase().includes('india') ? 'Ã°Å¸â€¡Â®Ã°Å¸â€¡Â³' : '') ||
+    (talent.country?.toLowerCase().includes('uk') || talent.location?.toLowerCase().includes('uk') ? 'Ã°Å¸â€¡Â¬Ã°Å¸â€¡Â§' : '') ||
+    (talent.country?.toLowerCase().includes('france') || talent.location?.toLowerCase().includes('paris') ? 'Ã°Å¸â€¡Â«Ã°Å¸â€¡Â·' : '') ||
+    (talent.country?.toLowerCase().includes('germany') || talent.location?.toLowerCase().includes('berlin') ? 'Ã°Å¸â€¡Â©Ã°Å¸â€¡Âª' : '') ||
+    (talent.country?.toLowerCase().includes('italy') || talent.location?.toLowerCase().includes('rome') ? 'Ã°Å¸â€¡Â®Ã°Å¸â€¡Â¹' : '') ||
+    (talent.country?.toLowerCase().includes('spain') || talent.location?.toLowerCase().includes('madrid') ? 'Ã°Å¸â€¡ÂªÃ°Å¸â€¡Â¸' : '') ||
+    (talent.country?.toLowerCase().includes('ireland') || talent.location?.toLowerCase().includes('dublin') ? 'Ã°Å¸â€¡Â®Ã°Å¸â€¡Âª' : '') ||
+    (talent.country?.toLowerCase().includes('sweden') || talent.location?.toLowerCase().includes('stockholm') ? 'Ã°Å¸â€¡Â¸Ã°Å¸â€¡Âª' : '') ||
     '';
 
   return (
-    <div className="group bg-[#18191C] rounded-3xl border border-neutral-800 hover:border-[#FA5A36]/40 shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden text-left relative text-neutral-100">
+    <div className="group bg-[#111821] rounded-3xl border border-neutral-800 hover:border-[#A3E635]/40 shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col overflow-hidden text-left relative text-neutral-100">
       {/* Top Image & Header */}
       <div className="relative aspect-4/3 w-full bg-neutral-900 overflow-hidden">
         <img
@@ -110,7 +110,7 @@ const TalentCard = ({
             }}
             className={`w-8 h-8 rounded-full flex items-center justify-center backdrop-blur-md transition-all shadow-xs shrink-0 cursor-pointer hover:scale-105 active:scale-90 ${
               isSaved
-                ? 'bg-[#FA5A36] text-white shadow-md'
+                ? 'bg-[#A3E635] text-neutral-950 shadow-md'
                 : 'bg-black/50 text-neutral-300 hover:text-white hover:bg-black/70 border border-white/20'
             }`}
             title={isSaved ? 'Saved to Roster' : 'Save Talent'}
@@ -127,13 +127,13 @@ const TalentCard = ({
               {talent.fullName}
             </h3>
             {talent.verificationStatus === 'verified' && (
-              <span className="shrink-0 text-[#FA5A36]" title="StageLink Verified Artist">
-                <CheckCircle2 className="w-4 h-4 fill-white text-[#FA5A36]" />
+              <span className="shrink-0 text-[#A3E635]" title="StageLink Verified Artist">
+                <CheckCircle2 className="w-4 h-4 fill-white text-[#A3E635]" />
               </span>
             )}
           </div>
           <div className="flex items-center gap-1.5 text-[11px] text-neutral-300 mt-0.5 font-medium">
-            <MapPin className="w-3 h-3 text-[#FA5A36] shrink-0" />
+            <MapPin className="w-3 h-3 text-[#A3E635] shrink-0" />
             <span className="truncate flex items-center gap-1">
               {countryFlag && <span className="text-xs">{countryFlag}</span>}
               <span>{talent.city && talent.country ? `${talent.city}, ${talent.country}` : talent.location}</span>
@@ -172,7 +172,7 @@ const TalentCard = ({
             </span>
           ))}
           {remainingSkillsCount > 0 && (
-            <span className="px-2 py-0.5 rounded-full bg-[#FA5A36]/10 text-[10px] font-bold text-[#FA5A36] border border-[#FA5A36]/30">
+            <span className="px-2 py-0.5 rounded-full bg-[#A3E635]/10 text-[10px] font-bold text-[#A3E635] border border-[#A3E635]/30">
               +{remainingSkillsCount}
             </span>
           )}
@@ -194,8 +194,8 @@ const TalentCard = ({
             onClick={() => onToggleSave?.(talent)}
             className={`py-2 px-3 rounded-full text-xs font-semibold transition-all flex items-center justify-center gap-1.5 border shadow-2xs active:translate-y-0.5 shrink-0 cursor-pointer ${
               isSaved
-                ? 'bg-[#FA5A36]/20 border-[#FA5A36] text-[#FA5A36] shadow-xs'
-                : 'bg-neutral-800/80 border-neutral-700 text-neutral-300 hover:border-[#FA5A36] hover:text-[#FA5A36]'
+                ? 'bg-[#A3E635]/20 border-[#A3E635] text-[#A3E635] shadow-xs'
+                : 'bg-neutral-800/80 border-neutral-700 text-neutral-300 hover:border-[#A3E635] hover:text-[#A3E635]'
             }`}
           >
             <Heart className={`w-3.5 h-3.5 ${isSaved ? 'fill-current' : ''}`} />
@@ -207,7 +207,7 @@ const TalentCard = ({
             <button
               type="button"
               onClick={() => onInvite(talent)}
-              className="p-2 rounded-full bg-[#FA5A36] text-white hover:bg-[#E64825] transition-all shadow-md active:translate-y-0.5 cursor-pointer"
+              className="p-2 rounded-full bg-[#A3E635] text-neutral-950 hover:bg-[#84CC16] transition-all shadow-md active:translate-y-0.5 cursor-pointer"
               title="Invite to Casting Call"
               aria-label={`Invite ${talent.fullName} to audition`}
             >

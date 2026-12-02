@@ -120,7 +120,7 @@ const DashboardPage = () => {
   const recentApplications = applications.slice(0, 3);
 
   return (
-    <PageContainer maxWidth="7xl" className="space-y-8 text-left pb-12">
+    <PageContainer maxWidth="7xl" className="space-y-6 text-left pb-8">
       {/* 1. TOP WELCOME & PROFILE COMPLETION BANNER */}
       <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-3d-card specular-top space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
@@ -131,14 +131,14 @@ const DashboardPage = () => {
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
                 <span>Verified Candidate Account</span>
               </span>
-              <span className="text-xs text-slate-400">•</span>
+              <span className="text-xs text-slate-400">Ã¢â‚¬Â¢</span>
               <span className="text-xs font-semibold text-brand-text-secondary">
                 {candidate.location || 'London, UK / Los Angeles, CA'}
               </span>
             </div>
 
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold font-serif text-brand-navy tracking-tight">
-              Welcome back, {firstName}! 👋
+              Welcome back, {firstName}! Ã°Å¸â€˜â€¹
             </h1>
 
             <p className="text-xs sm:text-sm text-brand-text-secondary max-w-2xl leading-relaxed">
@@ -165,7 +165,7 @@ const DashboardPage = () => {
                     cy="28"
                     r="23"
                     fill="none"
-                    stroke={isProfileComplete ? '#10B981' : '#FA5A36'}
+                    stroke={isProfileComplete ? '#10B981' : '#A3E635'}
                     strokeWidth="5"
                     strokeLinecap="round"
                     strokeDasharray={2 * Math.PI * 23}
@@ -204,7 +204,7 @@ const DashboardPage = () => {
                 </p>
                 <Link
                   to="/candidate/profile/setup"
-                  className="block w-full text-center py-2.5 px-3.5 bg-[#FA5A36] hover:bg-[#E64825] text-white text-xs font-bold rounded-xl shadow-md shadow-[#FA5A36]/20 active:translate-y-0.5 transition-all"
+                  className="block w-full text-center py-2.5 px-3.5 bg-[#A3E635] hover:bg-[#84CC16] text-neutral-950 text-xs font-bold rounded-xl shadow-md shadow-[#A3E635]/20 active:translate-y-0.5 transition-all"
                 >
                   Complete Profile &amp; Portfolio
                 </Link>
@@ -397,7 +397,7 @@ const DashboardPage = () => {
                           </h3>
 
                           <p className="text-xs text-brand-text-secondary">
-                            Role: <strong className="text-brand-navy font-semibold">{app.roleAppliedFor}</strong> • {app.productionCompany}
+                            Role: <strong className="text-brand-navy font-semibold">{app.roleAppliedFor}</strong> Ã¢â‚¬Â¢ {app.productionCompany}
                           </p>
 
                           {app.notes && (
@@ -409,7 +409,7 @@ const DashboardPage = () => {
 
                         <Link
                           to={`/candidate/applications/${app.id}`}
-                          className="px-4 py-2 bg-white border border-slate-200 hover:border-[#FA5A36] hover:text-[#FA5A36] rounded-xl text-xs font-bold text-brand-navy shadow-2xs hover:shadow-xs active:translate-y-0.5 flex items-center justify-center gap-1.5 transition-all self-start sm:self-center shrink-0"
+                          className="px-4 py-2 bg-white border border-slate-200 hover:border-[#A3E635] hover:text-[#A3E635] rounded-xl text-xs font-bold text-brand-navy shadow-2xs hover:shadow-xs active:translate-y-0.5 flex items-center justify-center gap-1.5 transition-all self-start sm:self-center shrink-0"
                         >
                           <span>Application Details</span>
                           <ChevronRight className="w-3.5 h-3.5" />
@@ -429,7 +429,7 @@ const DashboardPage = () => {
                                     className={`h-1.5 rounded-full transition-all ${
                                       completed
                                         ? isCurrent
-                                          ? 'bg-[#FA5A36]'
+                                          ? 'bg-[#A3E635]'
                                           : 'bg-emerald-500'
                                         : 'bg-slate-200'
                                     }`}
@@ -438,7 +438,7 @@ const DashboardPage = () => {
                                     className={`block text-[10px] font-bold ${
                                       completed
                                         ? isCurrent
-                                          ? 'text-[#FA5A36]'
+                                          ? 'text-[#A3E635]'
                                           : 'text-emerald-700'
                                         : 'text-slate-400'
                                     }`}

@@ -291,10 +291,10 @@ const RankedCandidatesPage = () => {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-[#FA5A36] border border-orange-200">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-orange-50 text-[#A3E635] border border-orange-200">
                 {opportunity?.category || 'Casting Call'}
               </span>
-              <span className="text-xs text-neutral-300">•</span>
+              <span className="text-xs text-neutral-300">Ã¢â‚¬Â¢</span>
               <span className="text-xs font-semibold text-neutral-600 flex items-center gap-1">
                 <Building className="w-3.5 h-3.5 text-neutral-400" />
                 {opportunity?.production_company || 'StageLink Productions'}
@@ -302,7 +302,7 @@ const RankedCandidatesPage = () => {
             </div>
 
             <h1 className="text-2xl sm:text-3xl font-bold font-serif text-neutral-900 tracking-tight">
-              Ranked Candidates — {opportunity?.title || 'Production Opportunity'}
+              Ranked Candidates Ã¢â‚¬â€ {opportunity?.title || 'Production Opportunity'}
             </h1>
             <p className="text-xs text-neutral-500 max-w-2xl leading-relaxed">
               Review, compare, and shortlist applicants ranked automatically against your role requirements.
@@ -347,7 +347,7 @@ const RankedCandidatesPage = () => {
               {opportunity.requirements_summary}
             </span>
             <span className="text-[11px] font-mono text-neutral-500">
-              Dialogue: {opportunity.languages || 'Hindi, English'} • Location: {opportunity.location || 'Mumbai'}
+              Dialogue: {opportunity.languages || 'Hindi, English'} Ã¢â‚¬Â¢ Location: {opportunity.location || 'Mumbai'}
             </span>
           </div>
         )}
@@ -365,7 +365,7 @@ const RankedCandidatesPage = () => {
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search candidate by name, skills (e.g. Combat, Dance, Improv)..."
-              className="w-full pl-10 pr-4 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#FA5A36]/20 focus:border-[#FA5A36] focus:bg-white transition-all"
+              className="w-full pl-10 pr-4 py-2.5 bg-neutral-50 border border-neutral-200 rounded-xl text-xs text-neutral-900 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#A3E635]/20 focus:border-[#A3E635] focus:bg-white transition-all"
             />
           </div>
 
@@ -377,7 +377,7 @@ const RankedCandidatesPage = () => {
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
                 aria-label="Sort candidates"
-                className="px-3 py-2 bg-white border border-neutral-200 rounded-xl text-xs font-bold text-neutral-800 focus:outline-none focus:border-[#FA5A36] cursor-pointer"
+                className="px-3 py-2 bg-white border border-neutral-200 rounded-xl text-xs font-bold text-neutral-800 focus:outline-none focus:border-[#A3E635] cursor-pointer"
               >
                 <option value="match_score">Highest Match Score (Default)</option>
                 <option value="latest_application">Latest Application Date</option>
@@ -398,7 +398,7 @@ const RankedCandidatesPage = () => {
               <Filter className="w-3.5 h-3.5" />
               <span>Filters</span>
               {activeAdvancedCount > 0 && (
-                <span className="w-4 h-4 rounded-full bg-[#FA5A36] text-white text-[10px] flex items-center justify-center font-bold">
+                <span className="w-4 h-4 rounded-full bg-[#A3E635] text-neutral-950 text-[10px] flex items-center justify-center font-bold">
                   {activeAdvancedCount}
                 </span>
               )}
@@ -420,7 +420,7 @@ const RankedCandidatesPage = () => {
                 onClick={() => setSelectedStatus(tab.value)}
                 className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-[#FA5A36] text-white shadow-xs'
+                    ? 'bg-[#A3E635] text-neutral-950 shadow-xs'
                     : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200 hover:text-neutral-900'
                 }`}
               >
@@ -442,7 +442,7 @@ const RankedCandidatesPage = () => {
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="w-full p-2 bg-white border border-neutral-200 rounded-xl text-xs font-medium text-neutral-800 focus:outline-none focus:border-[#FA5A36] cursor-pointer"
+                  className="w-full p-2 bg-white border border-neutral-200 rounded-xl text-xs font-medium text-neutral-800 focus:outline-none focus:border-[#A3E635] cursor-pointer"
                 >
                   <option value="all">All Categories</option>
                   <option value="actor">Actor</option>
@@ -460,7 +460,7 @@ const RankedCandidatesPage = () => {
                 <select
                   value={selectedSkill}
                   onChange={(e) => setSelectedSkill(e.target.value)}
-                  className="w-full p-2 bg-white border border-neutral-200 rounded-xl text-xs font-medium text-neutral-800 focus:outline-none focus:border-[#FA5A36] cursor-pointer"
+                  className="w-full p-2 bg-white border border-neutral-200 rounded-xl text-xs font-medium text-neutral-800 focus:outline-none focus:border-[#A3E635] cursor-pointer"
                 >
                   <option value="all">All Skills</option>
                   <option value="acting">Acting</option>
@@ -480,7 +480,7 @@ const RankedCandidatesPage = () => {
                 <select
                   value={selectedLanguage}
                   onChange={(e) => setSelectedLanguage(e.target.value)}
-                  className="w-full p-2 bg-white border border-neutral-200 rounded-xl text-xs font-medium text-neutral-800 focus:outline-none focus:border-[#FA5A36] cursor-pointer"
+                  className="w-full p-2 bg-white border border-neutral-200 rounded-xl text-xs font-medium text-neutral-800 focus:outline-none focus:border-[#A3E635] cursor-pointer"
                 >
                   <option value="all">All Languages</option>
                   <option value="hindi">Hindi</option>
@@ -499,7 +499,7 @@ const RankedCandidatesPage = () => {
                 <select
                   value={selectedLocation}
                   onChange={(e) => setSelectedLocation(e.target.value)}
-                  className="w-full p-2 bg-white border border-neutral-200 rounded-xl text-xs font-medium text-neutral-800 focus:outline-none focus:border-[#FA5A36] cursor-pointer"
+                  className="w-full p-2 bg-white border border-neutral-200 rounded-xl text-xs font-medium text-neutral-800 focus:outline-none focus:border-[#A3E635] cursor-pointer"
                 >
                   <option value="all">All Locations</option>
                   <option value="mumbai">Mumbai, India</option>
@@ -517,7 +517,7 @@ const RankedCandidatesPage = () => {
                 <select
                   value={selectedAvailability}
                   onChange={(e) => setSelectedAvailability(e.target.value)}
-                  className="w-full p-2 bg-white border border-neutral-200 rounded-xl text-xs font-medium text-neutral-800 focus:outline-none focus:border-[#FA5A36] cursor-pointer"
+                  className="w-full p-2 bg-white border border-neutral-200 rounded-xl text-xs font-medium text-neutral-800 focus:outline-none focus:border-[#A3E635] cursor-pointer"
                 >
                   <option value="all">All Availability</option>
                   <option value="project">Immediate / Projects</option>
@@ -533,7 +533,7 @@ const RankedCandidatesPage = () => {
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="inline-flex items-center gap-1.5 text-xs text-neutral-600 hover:text-[#FA5A36] font-semibold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 text-xs text-neutral-600 hover:text-[#A3E635] font-semibold transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                   <span>Reset All Filters</span>
@@ -552,7 +552,7 @@ const RankedCandidatesPage = () => {
               type="checkbox"
               checked={applications.length > 0 && selectedAppIds.length === applications.length}
               onChange={handleSelectAll}
-              className="w-4 h-4 rounded text-[#FA5A36] focus:ring-[#FA5A36] border-neutral-300"
+              className="w-4 h-4 rounded text-[#A3E635] focus:ring-[#A3E635] border-neutral-300"
             />
             <span>Select All ({selectedAppIds.length} Selected)</span>
           </label>
@@ -588,7 +588,7 @@ const RankedCandidatesPage = () => {
               onClick={() => setViewLayout('pipeline')}
               className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 viewLayout === 'pipeline'
-                  ? 'bg-white text-[#FA5A36] shadow-2xs'
+                  ? 'bg-white text-[#A3E635] shadow-2xs'
                   : 'text-neutral-500 hover:text-neutral-800'
               }`}
             >
@@ -715,7 +715,7 @@ const RankedCandidatesPage = () => {
                         <div
                           key={app.id}
                           onClick={() => setDrawerApp(app)}
-                          className="p-3.5 rounded-xl bg-neutral-50/70 hover:bg-white border border-neutral-200/80 hover:border-[#FA5A36]/50 hover:shadow-md transition-all cursor-pointer space-y-2.5 group"
+                          className="p-3.5 rounded-xl bg-neutral-50/70 hover:bg-white border border-neutral-200/80 hover:border-[#A3E635]/50 hover:shadow-md transition-all cursor-pointer space-y-2.5 group"
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="flex items-center gap-2.5 min-w-0">
@@ -725,7 +725,7 @@ const RankedCandidatesPage = () => {
                                 className="w-9 h-9 rounded-full object-cover border border-neutral-200 shrink-0"
                               />
                               <div className="min-w-0">
-                                <h4 className="text-xs font-bold text-neutral-900 truncate group-hover:text-[#FA5A36] transition-colors">
+                                <h4 className="text-xs font-bold text-neutral-900 truncate group-hover:text-[#A3E635] transition-colors">
                                   {cand.fullName || app.candidateName || 'Candidate'}
                                 </h4>
                                 <p className="text-[11px] text-neutral-500 truncate">
@@ -733,7 +733,7 @@ const RankedCandidatesPage = () => {
                                 </p>
                               </div>
                             </div>
-                            <span className="px-2 py-0.5 rounded-full bg-[#FA5A36]/10 text-[#FA5A36] text-[10px] font-bold shrink-0 tabular-nums">
+                            <span className="px-2 py-0.5 rounded-full bg-[#A3E635]/10 text-[#A3E635] text-[10px] font-bold shrink-0 tabular-nums">
                               {score}%
                             </span>
                           </div>
@@ -743,8 +743,8 @@ const RankedCandidatesPage = () => {
                               <MapPin className="w-3 h-3 text-neutral-400 shrink-0" />
                               <span className="truncate">{cand.location || 'Remote'}</span>
                             </span>
-                            <span className="font-semibold text-[#FA5A36] group-hover:underline shrink-0">
-                              Quick Review →
+                            <span className="font-semibold text-[#A3E635] group-hover:underline shrink-0">
+                              Quick Review Ã¢â€ â€™
                             </span>
                           </div>
                         </div>
@@ -785,7 +785,7 @@ const RankedCandidatesPage = () => {
               <button
                 type="button"
                 onClick={() => setDrawerApp(app)}
-                className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-neutral-500 hover:text-[#FA5A36] absolute top-4 right-4 px-2.5 py-1 rounded-lg bg-neutral-50 hover:bg-[#FA5A36]/10 border border-neutral-200 transition-colors cursor-pointer"
+                className="hidden sm:inline-flex items-center gap-1 text-[11px] font-semibold text-neutral-500 hover:text-[#A3E635] absolute top-4 right-4 px-2.5 py-1 rounded-lg bg-neutral-50 hover:bg-[#A3E635]/10 border border-neutral-200 transition-colors cursor-pointer"
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span>Quick Drawer</span>
@@ -986,13 +986,13 @@ const RankedCandidatesPage = () => {
                       <h3 className="text-base font-bold text-neutral-900 truncate">
                         {drawerApp.candidate?.fullName || drawerApp.candidateName || 'Candidate'}
                       </h3>
-                      <span className="px-2 py-0.5 rounded-full bg-[#FA5A36]/10 text-[#FA5A36] text-[10px] font-bold tabular-nums shrink-0">
+                      <span className="px-2 py-0.5 rounded-full bg-[#A3E635]/10 text-[#A3E635] text-[10px] font-bold tabular-nums shrink-0">
                         {drawerApp.matchScore ?? drawerApp.score ?? 85}% Match
                       </span>
                     </div>
                     <p className="text-xs text-neutral-500 truncate flex items-center gap-1.5">
                       <span>{drawerApp.candidate?.category || 'Performer'}</span>
-                      <span>•</span>
+                      <span>Ã¢â‚¬Â¢</span>
                       <MapPin className="w-3 h-3 text-neutral-400 shrink-0" />
                       <span className="truncate">{drawerApp.candidate?.location || 'Remote'}</span>
                     </p>
@@ -1028,7 +1028,7 @@ const RankedCandidatesPage = () => {
                     setIsAuditionOpen(true);
                     setDrawerApp(null);
                   }}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FA5A36] hover:bg-[#E64825] text-white text-xs font-bold transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#A3E635] hover:bg-[#84CC16] text-neutral-950 text-xs font-bold transition-colors cursor-pointer"
                 >
                   <Calendar className="w-3.5 h-3.5" />
                   <span>Invite Audition</span>
@@ -1089,9 +1089,9 @@ const RankedCandidatesPage = () => {
                       setPortfolioApp(drawerApp);
                       setIsPortfolioOpen(true);
                     }}
-                    className="p-3 rounded-2xl border border-neutral-200 hover:border-[#FA5A36]/50 hover:bg-[#FA5A36]/5 flex items-center gap-2.5 transition-all cursor-pointer text-left"
+                    className="p-3 rounded-2xl border border-neutral-200 hover:border-[#A3E635]/50 hover:bg-[#A3E635]/5 flex items-center gap-2.5 transition-all cursor-pointer text-left"
                   >
-                    <Video className="w-4 h-4 text-[#FA5A36] shrink-0" />
+                    <Video className="w-4 h-4 text-[#A3E635] shrink-0" />
                     <div>
                       <p className="font-bold text-neutral-900">View Portfolio</p>
                       <p className="text-[10px] text-neutral-500">Reels &amp; Headshots</p>
@@ -1103,9 +1103,9 @@ const RankedCandidatesPage = () => {
                       setBreakdownApp(drawerApp);
                       setIsBreakdownOpen(true);
                     }}
-                    className="p-3 rounded-2xl border border-neutral-200 hover:border-[#FA5A36]/50 hover:bg-[#FA5A36]/5 flex items-center gap-2.5 transition-all cursor-pointer text-left"
+                    className="p-3 rounded-2xl border border-neutral-200 hover:border-[#A3E635]/50 hover:bg-[#A3E635]/5 flex items-center gap-2.5 transition-all cursor-pointer text-left"
                   >
-                    <Award className="w-4 h-4 text-[#FA5A36] shrink-0" />
+                    <Award className="w-4 h-4 text-[#A3E635] shrink-0" />
                     <div>
                       <p className="font-bold text-neutral-900">Match Score</p>
                       <p className="text-[10px] text-neutral-500">AI Breakdown</p>
@@ -1116,7 +1116,7 @@ const RankedCandidatesPage = () => {
                 {/* Internal Recruiter Notes */}
                 <div className="space-y-2 pt-2 border-t border-neutral-100">
                   <label className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-neutral-500">
-                    <MessageSquare className="w-3.5 h-3.5 text-[#FA5A36]" />
+                    <MessageSquare className="w-3.5 h-3.5 text-[#A3E635]" />
                     <span>Internal Casting Notes (Private)</span>
                   </label>
                   <textarea
@@ -1129,7 +1129,7 @@ const RankedCandidatesPage = () => {
                       }))
                     }
                     placeholder="Add private notes about screen presence, availability, or callback feedback..."
-                    className="w-full p-3 rounded-2xl border border-neutral-200 bg-neutral-50 focus:bg-white focus:outline-none focus:border-[#FA5A36] text-xs text-neutral-800 resize-none"
+                    className="w-full p-3 rounded-2xl border border-neutral-200 bg-neutral-50 focus:bg-white focus:outline-none focus:border-[#A3E635] text-xs text-neutral-800 resize-none"
                   />
                 </div>
               </div>

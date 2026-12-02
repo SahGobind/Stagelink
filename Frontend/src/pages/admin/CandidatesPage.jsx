@@ -238,9 +238,9 @@ const CandidatesPage = () => {
 
       setCandidates((prev) => [newCand, ...prev]);
       setIsCreateModalOpen(false);
-      showToast(`✓ Candidate "${newCand.fullName}" successfully created!`);
+      showToast(`Ã¢Å“â€œ Candidate "${newCand.fullName}" successfully created!`);
     } catch (err) {
-      showToast(`✕ Error creating candidate: ${err.message}`);
+      showToast(`Ã¢Å“â€¢ Error creating candidate: ${err.message}`);
     }
   };
 
@@ -291,9 +291,9 @@ const CandidatesPage = () => {
       const updated = await candidateService.update(activeCandidate.id, updates);
       setCandidates((prev) => prev.map((c) => (c.id === activeCandidate.id ? { ...c, ...updated } : c)));
       setIsEditModalOpen(false);
-      showToast(`✓ Candidate "${updated.fullName || activeCandidate.fullName}" updated successfully!`);
+      showToast(`Ã¢Å“â€œ Candidate "${updated.fullName || activeCandidate.fullName}" updated successfully!`);
     } catch (err) {
-      showToast(`✕ Error updating candidate: ${err.message}`);
+      showToast(`Ã¢Å“â€¢ Error updating candidate: ${err.message}`);
     }
   };
 
@@ -310,10 +310,10 @@ const CandidatesPage = () => {
       await candidateService.delete(activeCandidate.id);
       setCandidates((prev) => prev.filter((c) => c.id !== activeCandidate.id));
       setIsDeleteModalOpen(false);
-      showToast(`✓ Candidate "${activeCandidate.fullName}" removed from platform.`);
+      showToast(`Ã¢Å“â€œ Candidate "${activeCandidate.fullName}" removed from platform.`);
       setActiveCandidate(null);
     } catch (err) {
-      showToast(`✕ Error deleting candidate: ${err.message}`);
+      showToast(`Ã¢Å“â€¢ Error deleting candidate: ${err.message}`);
     }
   };
 
@@ -338,7 +338,7 @@ const CandidatesPage = () => {
       );
       showToast(`Updated ${candidate.fullName}'s status to ${nextStatus.replace('_', ' ')}`);
     } catch (err) {
-      showToast(`✕ Status update failed: ${err.message}`);
+      showToast(`Ã¢Å“â€¢ Status update failed: ${err.message}`);
     }
   };
 
@@ -390,11 +390,11 @@ const CandidatesPage = () => {
   };
 
   return (
-    <PageContainer>
+    <PageContainer className="py-0">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-6 right-6 z-50 animate-bounce duration-300 bg-[#18191C] border border-[#FA5A36]/40 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-semibold">
-          <Sparkles className="w-4 h-4 text-[#FA5A36]" />
+        <div className="fixed top-6 right-6 z-50 animate-bounce duration-300 bg-[#111821] border border-[#A3E635]/40 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs font-semibold">
+          <Sparkles className="w-4 h-4 text-[#A3E635]" />
           <span>{toastMessage}</span>
         </div>
       )}
@@ -404,10 +404,10 @@ const CandidatesPage = () => {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#FA5A36]/10 text-[#FA5A36] border border-[#FA5A36]/20">
+              <span className="px-2.5 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-[#A3E635]/10 text-[#A3E635] border border-[#A3E635]/20">
                 Admin Control
               </span>
-              <span className="text-xs text-neutral-500">• Performer Management</span>
+              <span className="text-xs text-neutral-500">Ã¢â‚¬Â¢ Performer Management</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 font-sans tracking-tight">
               Talent & Candidate Directory
@@ -421,7 +421,7 @@ const CandidatesPage = () => {
             <button
               type="button"
               onClick={openCreateModal}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#FA5A36] hover:bg-[#E64825] text-white text-xs font-bold transition-all shadow-md shadow-[#FA5A36]/20 active:translate-y-0.5 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#A3E635] hover:bg-[#84CC16] text-neutral-950 text-xs font-bold transition-all shadow-md shadow-[#A3E635]/20 active:translate-y-0.5 cursor-pointer"
             >
               <PlusCircle className="w-4 h-4" />
               <span>+ Add New Candidate</span>
@@ -498,7 +498,7 @@ const CandidatesPage = () => {
                   onClick={() => setSearch('')}
                   className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-black cursor-pointer text-xs"
                 >
-                  ✕
+                  Ã¢Å“â€¢
                 </button>
               )}
             </div>
@@ -587,7 +587,7 @@ const CandidatesPage = () => {
               <button
                 type="button"
                 onClick={openCreateModal}
-                className="px-4 py-2 bg-[#FA5A36] text-white text-xs font-bold rounded-xl hover:bg-[#E64825] transition-colors"
+                className="px-4 py-2 bg-[#A3E635] text-neutral-950 text-xs font-bold rounded-xl hover:bg-[#84CC16] transition-colors"
               >
                 + Add New Candidate
               </button>
@@ -617,7 +617,7 @@ const CandidatesPage = () => {
                           <div className="flex items-center gap-1.5">
                             <span
                               onClick={() => openQuickView(candidate)}
-                              className="font-bold text-sm text-black hover:text-[#FA5A36] cursor-pointer truncate max-w-[180px] transition-colors"
+                              className="font-bold text-sm text-black hover:text-[#A3E635] cursor-pointer truncate max-w-[180px] transition-colors"
                             >
                               {candidate.fullName}
                             </span>
@@ -854,7 +854,7 @@ const CandidatesPage = () => {
                   type="text"
                   value={formData.headline}
                   onChange={(e) => setFormData({ ...formData, headline: e.target.value })}
-                  placeholder="e.g. Lead Theatrical Actor • Method Acting & Screen Presence"
+                  placeholder="e.g. Lead Theatrical Actor Ã¢â‚¬Â¢ Method Acting & Screen Presence"
                   className="w-full px-3 py-2 text-xs border border-neutral-200 rounded-xl focus:outline-none focus:border-black"
                 />
               </div>
@@ -966,7 +966,7 @@ const CandidatesPage = () => {
               </button>
               <button
                 type="submit"
-                className="px-5 py-2 text-xs font-bold text-white bg-[#FA5A36] hover:bg-[#E64825] rounded-xl shadow-md transition-all cursor-pointer"
+                className="px-5 py-2 text-xs font-bold text-neutral-950 bg-[#A3E635] hover:bg-[#84CC16] rounded-xl shadow-md transition-all cursor-pointer"
               >
                 Create Candidate
               </button>
@@ -1228,7 +1228,7 @@ const CandidatesPage = () => {
                     <MapPin className="w-3 h-3 text-neutral-400" />
                     {activeCandidate.location}
                   </span>
-                  <span>•</span>
+                  <span>Ã¢â‚¬Â¢</span>
                   <span>{activeCandidate.yearsOfExperience || 2} Years Experience</span>
                 </div>
               </div>

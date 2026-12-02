@@ -129,10 +129,10 @@ const ContactPage = () => {
   };
 
   return (
-    <div className="bg-[#111214] text-neutral-100 min-h-screen py-10 pb-24 text-left font-sans relative overflow-hidden">
+    <div className="bg-[#090D12] text-neutral-100 min-h-screen py-10 pb-24 text-left font-sans relative overflow-hidden">
       {/* Ambient background glows */}
-      <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#FA5A36]/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute top-1/3 -left-20 w-[400px] h-[400px] bg-[#FA5A36]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#A3E635]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/3 -left-20 w-[400px] h-[400px] bg-[#A3E635]/5 rounded-full blur-3xl pointer-events-none" />
 
       <PageContainer maxWidth="lg" className="space-y-8 relative z-10">
         <div>
@@ -141,7 +141,7 @@ const ContactPage = () => {
 
         {/* Top Header */}
         <div className="space-y-3">
-          <span className="text-[#FA5A36] font-bold tracking-widest text-xs uppercase block font-sans">
+          <span className="text-[#A3E635] font-bold tracking-widest text-xs uppercase block font-sans">
             Get In Touch
           </span>
           <h1 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight font-sans">
@@ -154,8 +154,8 @@ const ContactPage = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left Column: Form or Success Confirmation */}
-          <div className="lg:col-span-7 bg-[#18191C] p-7 sm:p-10 rounded-3xl border border-neutral-800 shadow-2xl space-y-6 relative overflow-hidden">
-            <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#FA5A36]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="lg:col-span-7 bg-[#111821] p-7 sm:p-10 rounded-3xl border border-neutral-800 shadow-2xl space-y-6 relative overflow-hidden">
+            <div className="absolute -top-12 -right-12 w-48 h-48 bg-[#A3E635]/10 rounded-full blur-3xl pointer-events-none" />
 
             {submittedTicket ? (
               <div className="space-y-6 animate-in fade-in duration-300 relative z-10">
@@ -201,7 +201,7 @@ const ContactPage = () => {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center justify-center px-6 py-3 bg-[#FA5A36] hover:bg-[#E64825] text-white text-xs font-bold rounded-xl shadow-md shadow-[#FA5A36]/30 transition-all cursor-pointer"
+                    className="inline-flex items-center justify-center px-6 py-3 bg-[#A3E635] hover:bg-[#84CC16] text-neutral-950 text-xs font-bold rounded-xl shadow-md shadow-[#A3E635]/30 transition-all cursor-pointer"
                   >
                     Send Another Message
                   </button>
@@ -219,14 +219,14 @@ const ContactPage = () => {
                   {/* Full Name */}
                   <div className="space-y-1.5">
                     <label className="block text-xs font-bold uppercase tracking-wider text-neutral-300">
-                      Full Name <span className="text-[#FA5A36]">*</span>
+                      Full Name <span className="text-[#A3E635]">*</span>
                     </label>
                     <input
                       type="text"
                       placeholder="e.g. Maya Sharma"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      className="w-full px-4 py-3 bg-neutral-900/90 border border-neutral-800 rounded-xl text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#FA5A36] focus:ring-2 focus:ring-[#FA5A36]/20 transition-all"
+                      className="w-full px-4 py-3 bg-neutral-900/90 border border-neutral-800 rounded-xl text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#A3E635] focus:ring-2 focus:ring-[#A3E635]/20 transition-all"
                     />
                     {errors.fullName && (
                       <p className="text-xs text-rose-400 font-medium">{errors.fullName}</p>
@@ -236,14 +236,14 @@ const ContactPage = () => {
                   {/* Email Address */}
                   <div className="space-y-1.5">
                     <label className="block text-xs font-bold uppercase tracking-wider text-neutral-300">
-                      Email Address <span className="text-[#FA5A36]">*</span>
+                      Email Address <span className="text-[#A3E635]">*</span>
                     </label>
                     <input
                       type="email"
                       placeholder="maya@example.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-4 py-3 bg-neutral-900/90 border border-neutral-800 rounded-xl text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#FA5A36] focus:ring-2 focus:ring-[#FA5A36]/20 transition-all"
+                      className="w-full px-4 py-3 bg-neutral-900/90 border border-neutral-800 rounded-xl text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#A3E635] focus:ring-2 focus:ring-[#A3E635]/20 transition-all"
                     />
                     {errors.email && (
                       <p className="text-xs text-rose-400 font-medium">{errors.email}</p>
@@ -254,12 +254,12 @@ const ContactPage = () => {
                 {/* Inquiry Category */}
                 <div className="space-y-1.5">
                   <label className="block text-xs font-bold uppercase tracking-wider text-neutral-300">
-                    Category <span className="text-[#FA5A36]">*</span>
+                    Category <span className="text-[#A3E635]">*</span>
                   </label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full px-4 py-3 bg-neutral-900/90 border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-[#FA5A36] focus:ring-2 focus:ring-[#FA5A36]/20 transition-all cursor-pointer"
+                    className="w-full px-4 py-3 bg-neutral-900/90 border border-neutral-800 rounded-xl text-sm text-white focus:outline-none focus:border-[#A3E635] focus:ring-2 focus:ring-[#A3E635]/20 transition-all cursor-pointer"
                   >
                     {SUPPORT_CATEGORIES.map((cat) => (
                       <option key={cat.value} value={cat.value} className="bg-neutral-900 text-white">
@@ -275,14 +275,14 @@ const ContactPage = () => {
                 {/* Subject */}
                 <div className="space-y-1.5">
                   <label className="block text-xs font-bold uppercase tracking-wider text-neutral-300">
-                    Subject <span className="text-[#FA5A36]">*</span>
+                    Subject <span className="text-[#A3E635]">*</span>
                   </label>
                   <input
                     type="text"
                     placeholder="e.g. Casting Inquiry / Portfolio Verification"
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
-                    className="w-full px-4 py-3 bg-neutral-900/90 border border-neutral-800 rounded-xl text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#FA5A36] focus:ring-2 focus:ring-[#FA5A36]/20 transition-all"
+                    className="w-full px-4 py-3 bg-neutral-900/90 border border-neutral-800 rounded-xl text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#A3E635] focus:ring-2 focus:ring-[#A3E635]/20 transition-all"
                   />
                   {errors.subject && (
                     <p className="text-xs text-rose-400 font-medium">{errors.subject}</p>
@@ -292,14 +292,14 @@ const ContactPage = () => {
                 {/* Message */}
                 <div className="space-y-1.5">
                   <label className="block text-xs font-bold uppercase tracking-wider text-neutral-300">
-                    Message <span className="text-[#FA5A36]">*</span>
+                    Message <span className="text-[#A3E635]">*</span>
                   </label>
                   <textarea
                     rows={5}
                     placeholder="Please describe how our team can assist you..."
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="w-full px-4 py-3 bg-neutral-900/90 border border-neutral-800 rounded-xl text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#FA5A36] focus:ring-2 focus:ring-[#FA5A36]/20 transition-all resize-y"
+                    className="w-full px-4 py-3 bg-neutral-900/90 border border-neutral-800 rounded-xl text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-[#A3E635] focus:ring-2 focus:ring-[#A3E635]/20 transition-all resize-y"
                   />
                   {errors.message && (
                     <p className="text-xs text-rose-400 font-medium">{errors.message}</p>
@@ -310,7 +310,7 @@ const ContactPage = () => {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full py-3.5 bg-[#FA5A36] hover:bg-[#E64825] disabled:opacity-60 text-white text-sm font-bold rounded-xl shadow-md shadow-[#FA5A36]/30 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
+                    className="w-full py-3.5 bg-[#A3E635] hover:bg-[#84CC16] disabled:opacity-60 text-white text-sm font-bold rounded-xl shadow-md shadow-[#A3E635]/30 transition-all flex items-center justify-center gap-2 cursor-pointer active:scale-[0.99]"
                   >
                     {loading ? (
                       <>
@@ -331,9 +331,9 @@ const ContactPage = () => {
 
           {/* Right Column: Studio Information & Quick Action */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="bg-[#18191C] p-6 sm:p-8 rounded-3xl border border-neutral-800 shadow-2xl space-y-6">
+            <div className="bg-[#111821] p-6 sm:p-8 rounded-3xl border border-neutral-800 shadow-2xl space-y-6">
               <div className="flex items-center gap-2.5 pb-2 border-b border-neutral-800">
-                <div className="w-8 h-8 rounded-lg bg-[#FA5A36]/15 border border-[#FA5A36]/30 flex items-center justify-center text-[#FA5A36]">
+                <div className="w-8 h-8 rounded-lg bg-[#A3E635]/15 border border-[#A3E635]/30 flex items-center justify-center text-[#A3E635]">
                   <Headphones className="w-4 h-4" />
                 </div>
                 <h3 className="text-base font-bold font-sans text-white">
@@ -343,7 +343,7 @@ const ContactPage = () => {
 
               <div className="space-y-5 text-xs text-neutral-400">
                 <div className="flex items-start space-x-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#FA5A36] shrink-0 mt-0.5">
+                  <div className="w-9 h-9 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#A3E635] shrink-0 mt-0.5">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
@@ -354,18 +354,18 @@ const ContactPage = () => {
                 </div>
 
                 <div className="flex items-start space-x-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#FA5A36] shrink-0 mt-0.5">
+                  <div className="w-9 h-9 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#A3E635] shrink-0 mt-0.5">
                     <Clock className="w-4 h-4" />
                   </div>
                   <div>
                     <h4 className="font-bold text-white text-xs">Response Time</h4>
-                    <p className="mt-0.5 text-neutral-300">Monday to Saturday: 9:00 AM – 7:00 PM IST</p>
-                    <p className="text-[11px] text-neutral-500">Typically replies within 2–4 hours</p>
+                    <p className="mt-0.5 text-neutral-300">Monday to Saturday: 9:00 AM Ã¢â‚¬â€œ 7:00 PM IST</p>
+                    <p className="text-[11px] text-neutral-500">Typically replies within 2Ã¢â‚¬â€œ4 hours</p>
                   </div>
                 </div>
 
                 <div className="flex items-start space-x-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#FA5A36] shrink-0 mt-0.5">
+                  <div className="w-9 h-9 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#A3E635] shrink-0 mt-0.5">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
@@ -376,7 +376,7 @@ const ContactPage = () => {
                 </div>
 
                 <div className="flex items-start space-x-3.5">
-                  <div className="w-9 h-9 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#FA5A36] shrink-0 mt-0.5">
+                  <div className="w-9 h-9 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#A3E635] shrink-0 mt-0.5">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
@@ -389,10 +389,10 @@ const ContactPage = () => {
             </div>
 
             {/* Quick Action Card for Casting Call */}
-            <div className="bg-gradient-to-br from-[#18191C] to-neutral-900 border border-neutral-800 p-6 sm:p-7 rounded-3xl space-y-3 relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#FA5A36]/10 rounded-full blur-2xl pointer-events-none" />
+            <div className="bg-gradient-to-br from-[#111821] to-neutral-900 border border-neutral-800 p-6 sm:p-7 rounded-3xl space-y-3 relative overflow-hidden group">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#A3E635]/10 rounded-full blur-2xl pointer-events-none" />
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#FA5A36]" />
+                <Sparkles className="w-4 h-4 text-[#A3E635]" />
                 <h4 className="text-sm font-bold text-white font-sans">
                   Looking to Post a Casting Call?
                 </h4>
@@ -403,7 +403,7 @@ const ContactPage = () => {
               <div className="pt-2">
                 <Link
                   to="/post-job"
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FA5A36] hover:text-[#FB6947] group-hover:underline transition-colors"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold text-[#A3E635] hover:text-[#BEF264] group-hover:underline transition-colors"
                 >
                   <span>Post a Casting Notice</span>
                   <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />

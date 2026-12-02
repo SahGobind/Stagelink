@@ -71,7 +71,7 @@ const HowItWorksPage = () => {
     {
       num: '04',
       title: 'Schedule Auditions & Callbacks',
-      desc: 'Send callback invitations, request script readings, and coordinate audition slots directly via StageLink’s messaging suite.',
+      desc: 'Send callback invitations, request script readings, and coordinate audition slots directly via StageLinkÃ¢â‚¬â„¢s messaging suite.',
       icon: Calendar,
     },
   ];
@@ -100,14 +100,14 @@ const HowItWorksPage = () => {
   ];
 
   return (
-    <div className="space-y-16 sm:space-y-24 pb-20 text-left bg-[#111214] text-neutral-100">
+    <div className="space-y-10 sm:space-y-12 pb-12 text-left bg-[#090D12] text-neutral-100">
       {/* 1. HERO SECTION */}
-      <section className="bg-[#18191C]/60 pt-10 pb-14 border-b border-neutral-800/80">
-        <PageContainer maxWidth="lg" className="space-y-4">
+      <section className="bg-[#111821]/60 pt-8 pb-10 border-b border-neutral-800/80">
+        <PageContainer maxWidth="lg" className="py-0 space-y-4">
           <div>
             <BackButton fallback="/" variant="dark" />
           </div>
-          <span className="text-xs font-bold text-[#FA5A36] uppercase tracking-widest block">
+          <span className="text-xs font-bold text-[#A3E635] uppercase tracking-widest block">
             The Process
           </span>
           <h1 className="text-3xl sm:text-5xl font-bold font-sans text-white tracking-tight leading-tight">
@@ -122,8 +122,8 @@ const HowItWorksPage = () => {
       {/* 2. FOR PERFORMERS & CANDIDATES */}
       <section>
         <PageContainer maxWidth="lg">
-          <div className="mb-10 space-y-2">
-            <span className="text-xs font-bold text-[#FA5A36] uppercase tracking-widest block">
+          <div className="mb-6 space-y-1.5">
+            <span className="text-xs font-bold text-[#A3E635] uppercase tracking-widest block">
               For Artists &amp; Performers
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold font-sans text-white">
@@ -140,13 +140,13 @@ const HowItWorksPage = () => {
               return (
                 <div
                   key={step.num}
-                  className="bg-[#18191C] p-8 rounded-3xl border border-neutral-800 shadow-xl relative flex flex-col justify-between"
+                  className="bg-[#111821] p-8 rounded-3xl border border-neutral-800 shadow-xl relative flex flex-col justify-between"
                 >
-                  <span className="text-3xl font-sans font-bold text-[#FA5A36]/30 absolute top-6 right-6">
+                  <span className="text-3xl font-sans font-bold text-[#A3E635]/30 absolute top-6 right-6">
                     {step.num}
                   </span>
                   <div>
-                    <div className="w-12 h-12 rounded-2xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#FA5A36] mb-4">
+                    <div className="w-12 h-12 rounded-2xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#A3E635] mb-4">
                       <Icon className="w-6 h-6" />
                     </div>
                     <h3 className="text-base font-bold font-sans text-white mb-2">
@@ -164,7 +164,7 @@ const HowItWorksPage = () => {
           <div className="mt-8 pt-4 flex items-center gap-4">
             <Link
               to="/signup?redirect=/candidate/profile/setup"
-              className="inline-flex items-center justify-center px-6 py-3.5 bg-[#FA5A36] hover:bg-[#E64825] text-white text-xs font-semibold rounded-full shadow-md transition-colors gap-2"
+              className="inline-flex items-center justify-center px-6 py-3.5 bg-[#A3E635] hover:bg-[#84CC16] text-neutral-950 text-xs font-semibold rounded-full shadow-md transition-colors gap-2"
             >
               <span>Create Performer Profile</span>
               <ArrowRight className="w-4 h-4" />
@@ -174,10 +174,10 @@ const HowItWorksPage = () => {
       </section>
 
       {/* 3. FOR CASTING TEAMS & DIRECTORS */}
-      <section className="bg-[#0E0F12] py-14 border-y border-neutral-800">
+      <section className="bg-[#0B1016] py-10 sm:py-12 border-y border-neutral-800">
         <PageContainer maxWidth="lg">
-          <div className="mb-10 space-y-2">
-            <span className="text-xs font-bold text-[#FA5A36] uppercase tracking-widest block">
+          <div className="mb-6 space-y-1.5">
+            <span className="text-xs font-bold text-[#A3E635] uppercase tracking-widest block">
               For Casting Teams &amp; Studios
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold font-sans text-white">
@@ -194,13 +194,13 @@ const HowItWorksPage = () => {
               return (
                 <div
                   key={step.num}
-                  className="bg-[#18191C] p-8 rounded-3xl border border-neutral-800 shadow-xl relative flex flex-col justify-between"
+                  className="bg-[#111821] p-8 rounded-3xl border border-neutral-800 shadow-xl relative flex flex-col justify-between"
                 >
-                  <span className="text-3xl font-sans font-bold text-[#FA5A36]/30 absolute top-6 right-6">
+                  <span className="text-3xl font-sans font-bold text-[#A3E635]/30 absolute top-6 right-6">
                     {step.num}
                   </span>
                   <div>
-                    <div className="w-12 h-12 rounded-2xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#FA5A36] mb-4">
+                    <div className="w-12 h-12 rounded-2xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#A3E635] mb-4">
                       <Icon className="w-6 h-6" />
                     </div>
                     <h3 className="text-base font-bold font-sans text-white mb-2">
@@ -218,7 +218,7 @@ const HowItWorksPage = () => {
           <div className="mt-8 pt-4 flex flex-wrap items-center gap-4">
             <Link
               to={isRecruiter ? '/post-job' : '/signup?role=recruiter&redirect=/post-job'}
-              className="inline-flex items-center justify-center px-6 py-3.5 bg-[#FA5A36] hover:bg-[#E64825] text-white text-xs font-semibold rounded-full shadow-md transition-colors gap-2"
+              className="inline-flex items-center justify-center px-6 py-3.5 bg-[#A3E635] hover:bg-[#84CC16] text-neutral-950 text-xs font-semibold rounded-full shadow-md transition-colors gap-2"
             >
               <Briefcase className="w-4 h-4" />
               <span>Post a Job / Casting Call</span>
@@ -235,10 +235,10 @@ const HowItWorksPage = () => {
       </section>
 
       {/* 4. FREQUENTLY ASKED QUESTIONS */}
-      <section className="py-14 sm:py-20">
+      <section className="py-10 sm:py-12">
         <PageContainer maxWidth="lg">
-          <div className="mb-10 space-y-2">
-            <span className="text-xs font-bold text-[#FA5A36] uppercase tracking-widest block">
+          <div className="mb-6 space-y-1.5">
+            <span className="text-xs font-bold text-[#A3E635] uppercase tracking-widest block">
               Got Questions?
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold font-sans text-white">
@@ -252,16 +252,16 @@ const HowItWorksPage = () => {
               return (
                 <div
                   key={idx}
-                  className="bg-[#18191C] rounded-2xl border border-neutral-800 overflow-hidden transition-all duration-150"
+                  className="bg-[#111821] rounded-2xl border border-neutral-800 overflow-hidden transition-all duration-150"
                 >
                   <button
                     onClick={() => setActiveFaq(isOpen ? null : idx)}
-                    className="w-full p-5 text-left flex items-center justify-between text-xs sm:text-sm font-semibold text-white hover:text-[#FA5A36] transition-colors"
+                    className="w-full p-5 text-left flex items-center justify-between text-xs sm:text-sm font-semibold text-white hover:text-[#A3E635] transition-colors"
                   >
                     <span>{faq.q}</span>
                     <ChevronDown
                       className={`w-4 h-4 text-neutral-500 transition-transform duration-200 shrink-0 ml-4 ${
-                        isOpen ? 'rotate-180 text-[#FA5A36]' : ''
+                        isOpen ? 'rotate-180 text-[#A3E635]' : ''
                       }`}
                     />
                   </button>

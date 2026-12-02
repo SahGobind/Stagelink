@@ -337,22 +337,6 @@ const SignUpPage = () => {
               </button>
             </div>
 
-            {/* Direct Google Sign-Up */}
-            <div className="mb-6 space-y-4">
-              <GoogleAuthButton
-                role={activeTab}
-                buttonText={activeTab === 'recruiter' ? 'Register with Google as Casting Director' : 'Register with Google as Candidate'}
-                onSuccess={handleGoogleSuccess}
-              />
-              <div className="relative flex items-center justify-center">
-                <div className="border-t border-slate-200 w-full" />
-                <span className="bg-white/95 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 absolute">
-                  or register with email
-                </span>
-              </div>
-            </div>
-
-
         {/* Server Error Message */}
         {serverError && (
           <div className="p-3 bg-red-50 border border-red-200 text-brand-error rounded-xl text-xs font-medium flex items-center gap-2">
@@ -609,6 +593,21 @@ const SignUpPage = () => {
             </button>
           </form>
         )}
+
+        {/* Direct Google Sign-Up (Bottom) */}
+        <div className="mt-5 space-y-4">
+          <div className="relative flex items-center justify-center">
+            <div className="border-t border-slate-200 w-full" />
+            <span className="bg-white/95 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 absolute">
+              or
+            </span>
+          </div>
+          <GoogleAuthButton
+            role={activeTab}
+            buttonText={activeTab === 'recruiter' ? 'Register with Google as Casting Director' : 'Register with Google as Candidate'}
+            onSuccess={handleGoogleSuccess}
+          />
+        </div>
         </>
       )}
 

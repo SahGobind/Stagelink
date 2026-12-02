@@ -115,7 +115,7 @@ const ActivityLogsPage = () => {
             disabled={refreshing}
             className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl text-xs font-semibold shadow-2xs transition-colors cursor-pointer"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#FA5A36]' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-[#A3E635]' : ''}`} />
             <span>{refreshing ? 'Refreshing...' : 'Refresh'}</span>
           </button>
           <button
@@ -137,7 +137,7 @@ const ActivityLogsPage = () => {
             value={search}
             onChange={(e) => { setSearch(e.target.value); setPage(1); }}
             placeholder="Search by action, administrator, resource ID..."
-            className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#FA5A36] focus:bg-white"
+            className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-[#A3E635] focus:bg-white"
           />
         </div>
 
@@ -145,7 +145,7 @@ const ActivityLogsPage = () => {
           <select
             value={actionFilter}
             onChange={(e) => { setActionFilter(e.target.value); setPage(1); }}
-            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#FA5A36]"
+            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#A3E635]"
           >
             <option value="all">All Action Categories</option>
             <option value="user">User Operations</option>
@@ -158,7 +158,7 @@ const ActivityLogsPage = () => {
           <select
             value={statusFilter}
             onChange={(e) => { setStatusFilter(e.target.value); setPage(1); }}
-            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#FA5A36]"
+            className="bg-slate-50 border border-slate-200 text-slate-700 text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#A3E635]"
           >
             <option value="all">All Statuses</option>
             <option value="success">Success</option>
@@ -270,7 +270,7 @@ const ActivityLogsPage = () => {
         >
           <div className="space-y-3.5 text-xs font-sans">
             <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-1">
-              <p><strong>Action:</strong> <span className="font-mono text-[#FA5A36]">{selectedLog.action}</span></p>
+              <p><strong>Action:</strong> <span className="font-mono text-[#A3E635]">{selectedLog.action}</span></p>
               <p><strong>Actor:</strong> {selectedLog.actor?.email || 'Super Admin'}</p>
               <p><strong>Resource:</strong> {selectedLog.resource_type} ({selectedLog.resource_id})</p>
               <p><strong>Timestamp:</strong> {selectedLog.timestamp}</p>

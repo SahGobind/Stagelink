@@ -2,7 +2,7 @@ import React, { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion';
 
 /**
- * TiltCard3D — Interactive 3D perspective tilt card with cursor-tracking spotlight glare.
+ * TiltCard3D Ã¢â‚¬â€ Interactive 3D perspective tilt card with cursor-tracking spotlight glare.
  */
 const TiltCard3D = ({ children, className = '', maxTilt = 9 }) => {
   const cardRef = useRef(null);
@@ -61,7 +61,7 @@ const TiltCard3D = ({ children, className = '', maxTilt = 9 }) => {
             background: useTransform(
               [glareX, glareY],
               ([x, y]) =>
-                `radial-gradient(circle 240px at ${x} ${y}, rgba(250, 90, 54, 0.16), transparent 70%)`
+                `radial-gradient(circle 240px at ${x} ${y}, rgba(163, 230, 53, 0.16), transparent 70%)`
             ),
           }}
         />

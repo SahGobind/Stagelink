@@ -187,7 +187,7 @@ const LoginPage = () => {
   ];
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
       {/* Centered 3D Floating Login Card */}
       <div className="max-w-xl mx-auto bg-white/95 rounded-3xl p-7 sm:p-10 shadow-3d-floating border border-slate-200/90 flex flex-col justify-center text-left relative overflow-hidden specular-top">
         {/* Subtle Ambient Glow */}
@@ -255,21 +255,6 @@ const LoginPage = () => {
             )}
           </div>
         )}
-
-        {/* Direct Google Sign-In */}
-        <div className="mb-5 space-y-4">
-          <GoogleAuthButton
-            role={userType}
-            buttonText="Continue with Google"
-            onSuccess={handleGoogleSuccess}
-          />
-          <div className="relative flex items-center justify-center">
-            <div className="border-t border-slate-200 w-full" />
-            <span className="bg-white/95 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 absolute">
-              or continue with email
-            </span>
-          </div>
-        </div>
 
         {/* Login Form */}
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
@@ -375,6 +360,21 @@ const LoginPage = () => {
           </button>
         </form>
 
+        {/* Direct Google Sign-In (Bottom) */}
+        <div className="mt-5 space-y-4">
+          <div className="relative flex items-center justify-center">
+            <div className="border-t border-slate-200 w-full" />
+            <span className="bg-white/95 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 absolute">
+              or
+            </span>
+          </div>
+          <GoogleAuthButton
+            role={userType}
+            buttonText="Continue with Google"
+            onSuccess={handleGoogleSuccess}
+          />
+        </div>
+
         {/* Bottom Sign Up Link */}
         <div className="text-center text-xs text-brand-text-secondary mt-6 pt-4 border-t border-gray-100">
           Don't have an account?{' '}
@@ -388,8 +388,8 @@ const LoginPage = () => {
       </div>
 
       {/* Bottom Section: Why Artists Choose StageLink */}
-      <div className="pt-6 pb-4">
-        <h3 className="text-2xl sm:text-3xl font-bold font-serif text-brand-navy text-center mb-10">
+      <div className="pt-2 pb-4">
+        <h3 className="text-2xl sm:text-3xl font-bold font-serif text-brand-navy text-center mb-6">
           Why Artists & Studios Choose StageLink
         </h3>
 
