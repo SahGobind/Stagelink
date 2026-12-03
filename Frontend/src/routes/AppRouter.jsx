@@ -1,5 +1,6 @@
 import React, { Suspense, lazy } from 'react';
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 // Common Fallback Component
 import LoadingSpinner from '../components/common/LoadingSpinner';
@@ -102,9 +103,21 @@ const PageFallback = () => (
 );
 
 const AppRouter = () => {
+  const location = useLocation();
+  const shouldReduceMotion = useReducedMotion();
+
   return (
     <Suspense fallback={<PageFallback />}>
-      <Routes>
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={location.pathname}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 10, rotateX: 1.5 }}
+          animate={{ opacity: 1, y: 0, rotateX: 0 }}
+          exit={shouldReduceMotion ? undefined : { opacity: 0, y: -8 }}
+          transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+          style={{ transformPerspective: 1200 }}
+        >
+          <Routes location={location}>
         {/* Public Routes */}
         <Route element={<PublicLayout />}>
           <Route path="/" element={<HomePage />} />
@@ -454,7 +467,9 @@ const AppRouter = () => {
           <Route path="/unauthorized" element={<UnauthorizedPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
-      </Routes>
+          </Routes>
+        </motion.div>
+      </AnimatePresence>
     </Suspense>
   );
 };

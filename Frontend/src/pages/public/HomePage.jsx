@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -32,6 +32,13 @@ import { candidateService } from '../../services/candidateService';
 import { motion, AnimatePresence } from 'framer-motion';
 import ScrollReveal from '../../components/common/ScrollReveal';
 import TiltCard3D from '../../components/common/TiltCard3D';
+import MagneticButton from '../../components/common/MagneticButton';
+import HeroVideoBackground from '../../components/common/HeroVideoBackground';
+
+const Scene3D = lazy(() => import('../../components/common/Scene3D'));
+
+const HERO_LINE_1 = ['Where', 'talent', 'meets'];
+const HERO_LINE_2 = ['the', 'next', 'big', 'idea.'];
 
 export const TOP_PRODUCTION_COUNTRIES = [
   {
@@ -274,34 +281,22 @@ const HomePage = () => {
     },
   ];
 
+  const heroSectionRef = useRef(null);
+
   return (
     <div>
       {/* 1. HERO SECTION */}
-      <section className="relative overflow-hidden bg-[#070A0E] py-10 sm:py-14 lg:py-16 border-b border-neutral-800/60 flex items-center">
-        {/* Film Shooting Background Video */}
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          poster="/images/cinematic-poster.jpg"
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover opacity-50 pointer-events-none select-none"
-        >
-          <source src="/videos/film-shooting.webm" type="video/webm" />
-          <source src="/videos/cinematic-bg.mp4" type="video/mp4" />
-        </video>
+      <section
+        ref={heroSectionRef}
+        className="relative overflow-hidden bg-[#050A0E] py-10 sm:py-14 lg:py-16 border-b border-neutral-800/60 flex items-center"
+      >
+        {/* Layer 1-4: Catwalk Video Background + Dark Gradient + Lime Tint + Bottom Fade */}
+        <HeroVideoBackground containerRef={heroSectionRef} />
 
-        {/* Dark Midnight Slate-Navy Cinematic Overlay for Text & Card Contrast */}
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#070A0E]/90 via-[#090D12]/70 to-[#090D12]/55 pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#070A0E]/55 via-transparent to-[#090D12]/85 pointer-events-none"
-        />
+        {/* Layer 5: Existing 3D Interactive Stage Scene (Particles, Spotlights & Rings) */}
+        <Suspense fallback={null}>
+          <Scene3D className="absolute inset-0 z-[2]" />
+        </Suspense>
 
         {/* Cinematic right-side volumetric glow + subtle arc */}
         <div
@@ -327,9 +322,44 @@ const HomePage = () => {
               className="text-left flex-1 min-w-0"
             >
               <div className="space-y-5 sm:space-y-6">
-                <h1 className="text-[34px] sm:text-[46px] md:text-[52px] lg:text-[56px] xl:text-[62px] font-black tracking-[-0.03em] leading-[1.06] font-sans">
-                  <span className="block text-white">Where talent meets</span>
-                  <span className="block text-[#A3E635] mt-0.5 sm:mt-1">the next big idea.</span>
+                <h1
+                  className="text-[34px] sm:text-[46px] md:text-[52px] lg:text-[56px] xl:text-[62px] font-black tracking-[-0.03em] leading-[1.06] font-sans"
+                  style={{ perspective: 900 }}
+                >
+                  <span className="block text-white">
+                    {HERO_LINE_1.map((word, i) => (
+                      <motion.span
+                        key={word}
+                        initial={{ opacity: 0, y: 24, rotateX: -45 }}
+                        animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                        transition={{
+                          duration: 0.55,
+                          delay: 0.08 * i,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        className="inline-block mr-[0.26em] origin-bottom"
+                      >
+                        {word}
+                      </motion.span>
+                    ))}
+                  </span>
+                  <span className="block text-[#A3E635] mt-0.5 sm:mt-1">
+                    {HERO_LINE_2.map((word, i) => (
+                      <motion.span
+                        key={word}
+                        initial={{ opacity: 0, y: 26, rotateX: -45 }}
+                        animate={{ opacity: 1, y: 0, rotateX: 0 }}
+                        transition={{
+                          duration: 0.55,
+                          delay: 0.24 + 0.08 * i,
+                          ease: [0.16, 1, 0.3, 1],
+                        }}
+                        className="inline-block mr-[0.26em] origin-bottom"
+                      >
+                        {word}
+                      </motion.span>
+                    ))}
+                  </span>
                 </h1>
 
                 {/* Signature Accent Bar */}
@@ -349,7 +379,7 @@ const HomePage = () => {
               className="flex flex-col gap-4 text-left w-full max-w-[430px] lg:ml-auto shrink-0"
             >
             {/* Card 1 (Left Corner): For Company & Production */}
-            <TiltCard3D className="bg-[#111821]/90 rounded-2xl p-5 sm:p-6 border border-neutral-800 shadow-xl hover:border-[#A3E635]/50 hover:shadow-3d-card-hover transition-colors duration-300 space-y-4 relative overflow-hidden group flex flex-col justify-between">
+            <TiltCard3D idleFloat className="bg-[#111821]/90 rounded-2xl p-5 sm:p-6 border border-neutral-800 shadow-xl hover:border-[#A3E635]/50 hover:shadow-3d-card-hover transition-colors duration-300 space-y-4 relative overflow-hidden group flex flex-col justify-between">
               <div className="absolute -top-10 -right-10 w-36 h-36 bg-[#A3E635]/10 rounded-full blur-2xl pointer-events-none" />
 
               <div className="space-y-3 relative z-10" style={{ transform: 'translateZ(20px)' }}>
@@ -373,42 +403,48 @@ const HomePage = () => {
                   <>
                     <Link
                       to="/admin/dashboard"
-                      className="text-xs font-semibold text-neutral-400 hover:text-white underline underline-offset-4 transition-colors"
+                      className="group/link inline-flex items-center gap-1 text-xs font-semibold text-neutral-400 hover:text-white underline underline-offset-4 transition-colors"
                     >
-                      Studio Dashboard Ã¢â€ â€™
+                      <span>Studio Dashboard</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5" />
                     </Link>
-                    <Link
-                      to="/post-job"
-                      className="inline-flex items-center justify-center px-4 py-2.5 bg-[#A3E635] hover:bg-[#84CC16] text-neutral-950 text-xs font-bold rounded-xl shadow-md shadow-[#A3E635]/30 active:translate-y-0.5 transition-all gap-2"
-                    >
-                      <Briefcase className="w-4 h-4" />
-                      <span>Post a Casting Call</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
+                    <MagneticButton>
+                      <Link
+                        to="/post-job"
+                        className="btn-ripple inline-flex items-center justify-center px-4 py-2.5 bg-[#A3E635] hover:bg-[#84CC16] text-neutral-950 text-xs font-bold rounded-xl shadow-md shadow-[#A3E635]/30 active:translate-y-0.5 transition-all gap-2"
+                      >
+                        <Briefcase className="w-4 h-4" />
+                        <span>Post a Casting Call</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </MagneticButton>
                   </>
                 ) : (
                   <>
                     <Link
                       to="/login?role=recruiter&redirect=/admin/dashboard"
-                      className="text-xs font-semibold text-neutral-400 hover:text-white underline underline-offset-4 transition-colors"
+                      className="group/link inline-flex items-center gap-1 text-xs font-semibold text-neutral-400 hover:text-white underline underline-offset-4 transition-colors"
                     >
-                      Already registered? Log In Ã¢â€ â€™
+                      <span>Already registered? Log In</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5" />
                     </Link>
-                    <Link
-                      to="/signup?role=recruiter&redirect=/post-job"
-                      className="inline-flex items-center justify-center px-4 py-2.5 bg-[#A3E635] hover:bg-[#84CC16] text-neutral-950 text-xs font-bold rounded-xl shadow-md shadow-[#A3E635]/30 active:translate-y-0.5 transition-all gap-2"
-                    >
-                      <Building2 className="w-4 h-4" />
-                      <span>Join as Company &amp; Production</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
+                    <MagneticButton>
+                      <Link
+                        to="/signup?role=recruiter&redirect=/post-job"
+                        className="btn-ripple inline-flex items-center justify-center px-4 py-2.5 bg-[#A3E635] hover:bg-[#84CC16] text-neutral-950 text-xs font-bold rounded-xl shadow-md shadow-[#A3E635]/30 active:translate-y-0.5 transition-all gap-2"
+                      >
+                        <Building2 className="w-4 h-4" />
+                        <span>Join as Company &amp; Production</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </MagneticButton>
                   </>
                 )}
               </div>
             </TiltCard3D>
 
             {/* Card 2: For Artists & Performers */}
-            <TiltCard3D className="bg-[#111821]/90 rounded-2xl p-5 sm:p-6 border border-neutral-800 shadow-xl hover:border-[#A3E635]/50 hover:shadow-3d-card-hover transition-colors duration-300 space-y-4 relative overflow-hidden group flex flex-col justify-between">
+            <TiltCard3D idleFloat className="bg-[#111821]/90 rounded-2xl p-5 sm:p-6 border border-neutral-800 shadow-xl hover:border-[#A3E635]/50 hover:shadow-3d-card-hover transition-colors duration-300 space-y-4 relative overflow-hidden group flex flex-col justify-between">
               <div className="absolute -top-10 -right-10 w-36 h-36 bg-[#A3E635]/10 rounded-full blur-2xl pointer-events-none" />
 
               <div className="space-y-3 relative z-10" style={{ transform: 'translateZ(20px)' }}>
@@ -432,35 +468,41 @@ const HomePage = () => {
                   <>
                     <Link
                       to="/candidate/profile"
-                      className="text-xs font-semibold text-neutral-400 hover:text-white underline underline-offset-4 transition-colors"
+                      className="group/link inline-flex items-center gap-1 text-xs font-semibold text-neutral-400 hover:text-white underline underline-offset-4 transition-colors"
                     >
-                      View Profile Ã¢â€ â€™
+                      <span>View Profile</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5" />
                     </Link>
-                    <Link
-                      to="/candidate/dashboard"
-                      className="inline-flex items-center justify-center px-4 py-2.5 bg-[#A3E635] hover:bg-[#84CC16] text-neutral-950 text-xs font-bold rounded-xl shadow-md shadow-[#A3E635]/30 active:translate-y-0.5 transition-all gap-2"
-                    >
-                      <UserPlus className="w-4 h-4" />
-                      <span>Performer Dashboard</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
+                    <MagneticButton>
+                      <Link
+                        to="/candidate/dashboard"
+                        className="btn-ripple inline-flex items-center justify-center px-4 py-2.5 bg-[#A3E635] hover:bg-[#84CC16] text-neutral-950 text-xs font-bold rounded-xl shadow-md shadow-[#A3E635]/30 active:translate-y-0.5 transition-all gap-2"
+                      >
+                        <UserPlus className="w-4 h-4" />
+                        <span>Performer Dashboard</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </MagneticButton>
                   </>
                 ) : (
                   <>
                     <Link
                       to="/login?role=candidate&redirect=/candidate/dashboard"
-                      className="text-xs font-semibold text-neutral-400 hover:text-white underline underline-offset-4 transition-colors"
+                      className="group/link inline-flex items-center gap-1 text-xs font-semibold text-neutral-400 hover:text-white underline underline-offset-4 transition-colors"
                     >
-                      Already registered? Log In Ã¢â€ â€™
+                      <span>Already registered? Log In</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5" />
                     </Link>
-                    <Link
-                      to="/signup?role=candidate&redirect=/candidate/profile/setup"
-                      className="inline-flex items-center justify-center px-4 py-2.5 bg-[#A3E635] hover:bg-[#84CC16] text-neutral-950 text-xs font-bold rounded-xl shadow-md shadow-[#A3E635]/30 active:translate-y-0.5 transition-all gap-2"
-                    >
-                      <UserPlus className="w-4 h-4" />
-                      <span>Join as Performer</span>
-                      <ArrowRight className="w-4 h-4" />
-                    </Link>
+                    <MagneticButton>
+                      <Link
+                        to="/signup?role=candidate&redirect=/candidate/profile/setup"
+                        className="btn-ripple inline-flex items-center justify-center px-4 py-2.5 bg-[#A3E635] hover:bg-[#84CC16] text-neutral-950 text-xs font-bold rounded-xl shadow-md shadow-[#A3E635]/30 active:translate-y-0.5 transition-all gap-2"
+                      >
+                        <UserPlus className="w-4 h-4" />
+                        <span>Join as Performer</span>
+                        <ArrowRight className="w-4 h-4" />
+                      </Link>
+                    </MagneticButton>
                   </>
                 )}
               </div>

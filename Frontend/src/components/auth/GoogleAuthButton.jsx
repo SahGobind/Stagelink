@@ -14,6 +14,7 @@ const GoogleAuthButton = ({
   role = 'candidate',
   companyName = '',
   buttonText = 'Continue with Google',
+  variant = 'default',
   onSuccess,
   onError,
 }) => {
@@ -80,7 +81,11 @@ const GoogleAuthButton = ({
       <button
         type="button"
         onClick={() => setIsModalOpen(true)}
-        className="w-full py-3 px-4 bg-white hover:bg-neutral-50 text-neutral-800 text-xs sm:text-sm font-semibold rounded-xl border border-neutral-300 hover:border-neutral-400 shadow-sm transition-all flex items-center justify-center gap-3 cursor-pointer group active:scale-[0.99]"
+        className={`w-full py-3 px-4 text-xs sm:text-sm font-semibold rounded-xl border transition-all flex items-center justify-center gap-3 cursor-pointer group active:scale-[0.99] ${
+          variant === 'glass'
+            ? 'bg-white/[0.04] hover:bg-white/[0.09] text-white border-white/15 hover:border-[#A3E635]/50 backdrop-blur-md shadow-lg'
+            : 'bg-white hover:bg-neutral-50 text-neutral-800 border-neutral-300 hover:border-neutral-400 shadow-sm'
+        }`}
       >
         <svg className="w-4 h-4 shrink-0 transition-transform group-hover:scale-110" viewBox="0 0 24 24">
           <path

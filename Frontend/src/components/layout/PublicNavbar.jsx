@@ -20,17 +20,26 @@ const PublicNavbar = () => {
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isHidden, setIsHidden] = useState(false);
 
   const location = useLocation();
   const { isAuthenticated, user, logout } = useAuth();
 
   useEffect(() => {
+    let lastScrollY = window.scrollY;
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      const currentY = window.scrollY;
+      setIsScrolled(currentY > 20);
+      if (currentY > 120 && currentY > lastScrollY + 6 && !mobileMenuOpen && !userMenuOpen) {
+        setIsHidden(true);
+      } else if (currentY < lastScrollY - 4 || currentY <= 80) {
+        setIsHidden(false);
+      }
+      lastScrollY = currentY;
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  }, [mobileMenuOpen, userMenuOpen]);
 
   // Global keyboard shortcut for quick search (Ctrl+K or Cmd+K)
   useEffect(() => {
@@ -60,9 +69,11 @@ const PublicNavbar = () => {
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${
+          isHidden ? '-translate-y-full' : 'translate-y-0'
+        } ${
           isScrolled
-            ? 'bg-[#090D12]/95 backdrop-blur-2xl border-b border-neutral-700/80 shadow-3d-card'
-            : 'bg-[#090D12]/80 backdrop-blur-xl border-b border-neutral-800/60 shadow-3d-subtle'
+            ? 'bg-[#090D12]/90 backdrop-blur-2xl border-b border-neutral-700/80 shadow-3d-card'
+            : 'bg-[#090D12]/70 backdrop-blur-xl border-b border-neutral-800/60 shadow-3d-subtle'
         }`}
       >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -85,15 +96,21 @@ const PublicNavbar = () => {
                 <NavLink
                   key={link.path}
                   to={link.path}
-                  className={`text-xs sm:text-sm font-medium transition-all relative px-3.5 py-1.5 rounded-full ${
+                  className={`group/nav text-xs sm:text-sm font-medium transition-all relative px-3.5 py-1.5 rounded-full ${
                     isActive
                       ? 'text-white font-semibold bg-neutral-800/80'
                       : 'text-neutral-300 hover:text-white hover:bg-neutral-800/40'
                   }`}
                 >
                   {link.label}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#A3E635] rounded-full shadow-xs" />
+                  {isActive ? (
+                    <motion.span
+                      layoutId="navbar-active-underline"
+                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                      className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#A3E635] rounded-full shadow-[0_0_8px_rgba(163,230,53,0.7)]"
+                    />
+                  ) : (
+                    <span className="absolute bottom-0 left-3 right-3 h-0.5 bg-[#A3E635]/70 rounded-full scale-x-0 group-hover/nav:scale-x-100 transition-transform duration-200 origin-left" />
                   )}
                 </NavLink>
               );

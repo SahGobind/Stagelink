@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, lazy, Suspense } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -24,6 +24,11 @@ import { apiRequest } from '../../services/api';
 import Input from '../../components/common/Input';
 import Checkbox from '../../components/common/Checkbox';
 import PasswordStrengthIndicator from '../../components/common/PasswordStrengthIndicator';
+import TiltCard3D from '../../components/common/TiltCard3D';
+import MagneticButton from '../../components/common/MagneticButton';
+import { motion, AnimatePresence } from 'framer-motion';
+
+const AuthScene3D = lazy(() => import('../../components/auth/AuthScene3D'));
 
 // 1. Candidate Registration Schema
 const candidateSignUpSchema = z
@@ -126,6 +131,8 @@ const SignUpPage = () => {
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [serverError, setServerError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitBurst, setSubmitBurst] = useState(false);
+  const [formShakeKey, setFormShakeKey] = useState(0);
   const [registrationSuccess, setRegistrationSuccess] = useState(null);
 
   // Form for candidate
@@ -174,6 +181,8 @@ const SignUpPage = () => {
         phoneNumber: data.phoneNumber,
         role: 'candidate',
       });
+      setSubmitBurst(true);
+      await new Promise((r) => setTimeout(r, 420));
       // Whenever anyone registers, email verification is strictly required
       navigate(
         `/verify-email?email=${encodeURIComponent(data.email)}&role=candidate&name=${encodeURIComponent(data.fullName)}${
@@ -206,6 +215,8 @@ const SignUpPage = () => {
         role: 'recruiter',
       });
 
+      setSubmitBurst(true);
+      await new Promise((r) => setTimeout(r, 420));
       // Whenever anyone registers, email verification is strictly required
       navigate(
         `/verify-email?email=${encodeURIComponent(data.email.trim().toLowerCase())}&role=recruiter&name=${encodeURIComponent(data.fullName)}&company=${encodeURIComponent(data.companyName)}${
@@ -229,10 +240,24 @@ const SignUpPage = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 text-left">
-      <div className="bg-white/95 rounded-3xl p-7 sm:p-10 shadow-3d-floating border border-slate-200/90 space-y-6 relative overflow-hidden specular-top">
+    <div className="max-w-2xl mx-auto px-4 sm:px-6 text-left relative">
+      {/* Subtle Noise Texture Overlay */}
+      <div aria-hidden="true" className="fixed inset-0 z-0 pointer-events-none auth-noise-bg" />
+
+      {/* 3D Animated Auth Background Scene */}
+      <Suspense fallback={null}>
+        <AuthScene3D />
+      </Suspense>
+
+      <motion.div
+        initial={{ opacity: 0, y: 28, rotateX: 8 }}
+        animate={{ opacity: 1, y: 0, rotateX: 0 }}
+        transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+        style={{ transformPerspective: 1100 }}
+      >
+        <TiltCard3D maxTilt={6} idleFloat className="relative z-10 auth-glass-card auth-glass-scope rounded-3xl p-7 sm:p-10 space-y-6 overflow-hidden group">
         {/* Ambient illumination */}
-        <div className="absolute top-0 right-0 w-48 h-48 bg-brand-pink/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-12 -right-12 w-56 h-56 bg-[#A3E635]/10 rounded-full blur-3xl pointer-events-none" />
 
         {registrationSuccess ? (
           <div className="text-center py-4 space-y-6">
@@ -298,26 +323,33 @@ const SignUpPage = () => {
           <>
             {/* Heading */}
             <div className="space-y-1.5 mb-5">
-              <h2 className="text-2xl sm:text-3xl font-bold font-serif text-neutral-950 tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold font-sans text-white tracking-tight">
                 {activeTab === 'recruiter' ? 'Register as Company / Casting Director' : 'Register as Candidate'}
               </h2>
             </div>
 
-            {/* Role Switcher Tabs */}
-            <div className="flex p-1.5 bg-slate-100/90 rounded-2xl border border-slate-200/70 shadow-inner-bevel mb-6">
+            {/* Role Switcher Tabs with Sliding Lime Pill */}
+            <div className="relative flex p-1.5 bg-white/[0.04] rounded-2xl border border-white/10 backdrop-blur-md mb-6">
               <button
                 type="button"
                 onClick={() => {
                   setActiveTab('candidate');
                   setServerError('');
                 }}
-                className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                className={`relative z-10 flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer ${
                   activeTab === 'candidate'
-                    ? 'bg-white text-neutral-950 shadow-3d-subtle border border-slate-200/80'
-                    : 'text-slate-500 hover:text-neutral-950'
+                    ? 'text-neutral-950'
+                    : 'text-neutral-400 hover:text-white'
                 }`}
               >
-                <User className={`w-4 h-4 ${activeTab === 'candidate' ? 'text-brand-pink' : ''}`} />
+                {activeTab === 'candidate' && (
+                  <motion.span
+                    layoutId="auth-role-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 bg-[#A3E635] rounded-xl shadow-[0_0_20px_rgba(163,230,53,0.35)] -z-10"
+                  />
+                )}
+                <User className="w-4 h-4" />
                 <span>Candidate</span>
               </button>
               <button
@@ -326,30 +358,44 @@ const SignUpPage = () => {
                   setActiveTab('recruiter');
                   setServerError('');
                 }}
-                className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-2 cursor-pointer ${
+                className={`relative z-10 flex-1 py-2.5 px-3 rounded-xl text-xs font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer ${
                   activeTab === 'recruiter'
-                    ? 'bg-white text-neutral-950 shadow-3d-subtle border border-slate-200/80'
-                    : 'text-slate-500 hover:text-neutral-950'
+                    ? 'text-neutral-950'
+                    : 'text-neutral-400 hover:text-white'
                 }`}
               >
-                <Building2 className={`w-4 h-4 ${activeTab === 'recruiter' ? 'text-brand-pink' : ''}`} />
+                {activeTab === 'recruiter' && (
+                  <motion.span
+                    layoutId="auth-role-pill"
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 bg-[#A3E635] rounded-xl shadow-[0_0_20px_rgba(163,230,53,0.35)] -z-10"
+                  />
+                )}
+                <Building2 className="w-4 h-4" />
                 <span>Company / Casting Director</span>
               </button>
             </div>
 
         {/* Server Error Message */}
         {serverError && (
-          <div className="p-3 bg-red-50 border border-red-200 text-brand-error rounded-xl text-xs font-medium flex items-center gap-2">
-            <AlertCircle className="w-4 h-4 shrink-0" />
+          <div className="p-3 bg-red-500/10 border border-red-500/35 text-red-300 rounded-xl text-xs font-medium flex items-center gap-2 animate-auth-shake shadow-[0_0_20px_rgba(239,68,68,0.15)]">
+            <AlertCircle className="w-4 h-4 shrink-0 text-red-400" />
             <span>{serverError}</span>
           </div>
         )}
 
         {/* ================= RECRUITER / CASTING DIRECTOR REGISTRATION FORM ================= */}
+        <AnimatePresence mode="wait">
         {activeTab === 'recruiter' && (
-          <form
-            onSubmit={recruiterForm.handleSubmit(onRecruiterSubmit)}
-            className="space-y-4"
+          <motion.form
+            key={`recruiter-${formShakeKey}`}
+            initial={{ opacity: 0, rotateY: 6, y: 8 }}
+            animate={{ opacity: 1, rotateY: 0, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            style={{ transformPerspective: 1000 }}
+            onSubmit={recruiterForm.handleSubmit(onRecruiterSubmit, () => setFormShakeKey((k) => k + 1))}
+            className={`space-y-4 ${formShakeKey > 0 ? 'animate-auth-shake' : ''}`}
             noValidate
           >
             {/* Casting Director Full Name */}
@@ -402,9 +448,20 @@ const SignUpPage = () => {
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="text-gray-400 hover:text-brand-navy focus:outline-none p-1 cursor-pointer"
+                  className="text-neutral-400 hover:text-[#A3E635] focus:outline-none p-1 cursor-pointer transition-colors"
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={showPassword ? 'hide' : 'show'}
+                      initial={{ opacity: 0, scale: 0.65, rotate: -20 }}
+                      animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                      exit={{ opacity: 0, scale: 0.65, rotate: 20 }}
+                      transition={{ duration: 0.15 }}
+                      className="inline-flex"
+                    >
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </motion.span>
+                  </AnimatePresence>
                 </button>
               }
               {...recruiterForm.register('password')}
@@ -428,9 +485,20 @@ const SignUpPage = () => {
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                   aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
-                  className="text-gray-400 hover:text-brand-navy focus:outline-none p-1 cursor-pointer"
+                  className="text-neutral-400 hover:text-[#A3E635] focus:outline-none p-1 cursor-pointer transition-colors"
                 >
-                  {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={showConfirmPassword ? 'hide-c' : 'show-c'}
+                      initial={{ opacity: 0, scale: 0.65, rotate: -20 }}
+                      animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                      exit={{ opacity: 0, scale: 0.65, rotate: 20 }}
+                      transition={{ duration: 0.15 }}
+                      className="inline-flex"
+                    >
+                      {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </motion.span>
+                  </AnimatePresence>
                 </button>
               }
               {...recruiterForm.register('confirmPassword')}
@@ -440,16 +508,16 @@ const SignUpPage = () => {
             <div className="pt-1">
               <Checkbox
                 label={
-                  <span className="text-xs text-brand-navy/90">
+                  <span className="text-xs text-neutral-300">
                     I agree to StageLink's{' '}
-                    <a href="#terms" className="text-brand-pink font-semibold hover:underline">
+                    <a href="#terms" className="text-[#A3E635] font-semibold hover:underline">
                       Terms of Service
                     </a>{' '}
                     and{' '}
-                    <a href="#privacy" className="text-brand-pink font-semibold hover:underline">
+                    <a href="#privacy" className="text-[#A3E635] font-semibold hover:underline">
                       Privacy Policy
                     </a>{' '}
-                    <span className="text-brand-error">*</span>
+                    <span className="text-red-400">*</span>
                   </span>
                 }
                 error={recruiterForm.formState.errors.agreeToTerms?.message}
@@ -458,31 +526,48 @@ const SignUpPage = () => {
             </div>
 
             {/* Submit Button */}
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full py-3.5 bg-brand-pink hover:bg-rose-700 text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-md transition-all mt-2 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-            >
-              {isSubmitting ? (
-                <>
-                  <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                  <span>Registering Casting Director Account...</span>
-                </>
-              ) : (
-                <>
-                  <Sparkles className="w-4 h-4" />
-                  <span>Register as Casting Director</span>
-                </>
-              )}
-            </button>
-          </form>
+            <MagneticButton className="w-full" strength={0.18}>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="btn-shine w-full py-3.5 bg-gradient-to-r from-[#BEF264] via-[#A3E635] to-[#84CC16] text-neutral-950 text-xs font-bold uppercase tracking-wider rounded-xl shadow-[0_0_25px_rgba(163,230,53,0.35)] hover:shadow-[0_0_35px_rgba(163,230,53,0.55)] transition-all mt-2 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              >
+                {submitBurst ? (
+                  <motion.span
+                    initial={{ scale: 0.6, opacity: 0 }}
+                    animate={{ scale: 1.05, opacity: 1 }}
+                    className="inline-flex items-center gap-2"
+                  >
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>Account Created!</span>
+                  </motion.span>
+                ) : isSubmitting ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-neutral-950/30 border-t-neutral-950 rounded-full animate-spin" />
+                    <span>Registering Casting Director Account...</span>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-4 h-4" />
+                    <span>Register as Casting Director</span>
+                  </>
+                )}
+              </button>
+            </MagneticButton>
+          </motion.form>
         )}
 
         {/* ================= CANDIDATE REGISTRATION FORM ================= */}
         {activeTab === 'candidate' && (
-          <form
-            onSubmit={candidateForm.handleSubmit(onCandidateSubmit)}
-            className="space-y-3.5"
+          <motion.form
+            key={`candidate-${formShakeKey}`}
+            initial={{ opacity: 0, rotateY: -6, y: 8 }}
+            animate={{ opacity: 1, rotateY: 0, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+            style={{ transformPerspective: 1000 }}
+            onSubmit={candidateForm.handleSubmit(onCandidateSubmit, () => setFormShakeKey((k) => k + 1))}
+            className={`space-y-3.5 ${formShakeKey > 0 ? 'animate-auth-shake' : ''}`}
             noValidate
           >
             <Input
@@ -524,9 +609,20 @@ const SignUpPage = () => {
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="text-gray-400 hover:text-brand-navy focus:outline-none p-1 cursor-pointer"
+                  className="text-neutral-400 hover:text-[#A3E635] focus:outline-none p-1 cursor-pointer transition-colors"
                 >
-                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={showPassword ? 'hide' : 'show'}
+                      initial={{ opacity: 0, scale: 0.65, rotate: -20 }}
+                      animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                      exit={{ opacity: 0, scale: 0.65, rotate: 20 }}
+                      transition={{ duration: 0.15 }}
+                      className="inline-flex"
+                    >
+                      {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </motion.span>
+                  </AnimatePresence>
                 </button>
               }
               {...candidateForm.register('password')}
@@ -549,9 +645,20 @@ const SignUpPage = () => {
                   type="button"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
                   aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
-                  className="text-gray-400 hover:text-brand-navy focus:outline-none p-1 cursor-pointer"
+                  className="text-neutral-400 hover:text-[#A3E635] focus:outline-none p-1 cursor-pointer transition-colors"
                 >
-                  {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={showConfirmPassword ? 'hide-c' : 'show-c'}
+                      initial={{ opacity: 0, scale: 0.65, rotate: -20 }}
+                      animate={{ opacity: 1, scale: 1, rotate: 0 }}
+                      exit={{ opacity: 0, scale: 0.65, rotate: 20 }}
+                      transition={{ duration: 0.15 }}
+                      className="inline-flex"
+                    >
+                      {showConfirmPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                    </motion.span>
+                  </AnimatePresence>
                 </button>
               }
               {...candidateForm.register('confirmPassword')}
@@ -560,16 +667,16 @@ const SignUpPage = () => {
             <div className="pt-1">
               <Checkbox
                 label={
-                  <span className="text-xs text-brand-navy/90">
+                  <span className="text-xs text-neutral-300">
                     I agree to the{' '}
-                    <a href="#terms" className="text-brand-pink font-semibold hover:underline">
+                    <a href="#terms" className="text-[#A3E635] font-semibold hover:underline">
                       Terms of Service
                     </a>{' '}
                     and{' '}
-                    <a href="#privacy" className="text-brand-pink font-semibold hover:underline">
+                    <a href="#privacy" className="text-[#A3E635] font-semibold hover:underline">
                       Privacy Policy
                     </a>{' '}
-                    <span className="text-brand-error">*</span>
+                    <span className="text-red-400">*</span>
                   </span>
                 }
                 error={candidateForm.formState.errors.agreeToTerms?.message}
@@ -577,33 +684,49 @@ const SignUpPage = () => {
               />
             </div>
 
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full py-3.5 bg-neutral-950 hover:bg-black text-white text-xs font-bold uppercase tracking-wider rounded-xl shadow-3d-button hover:shadow-3d-card-hover active:translate-y-0.5 transition-all mt-3 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-            >
-              {isSubmitting ? (
-                <span>Creating Candidate Account...</span>
-              ) : (
-                <>
-                  <Sparkles className="w-4 h-4" />
-                  <span>Create Candidate Account</span>
-                </>
-              )}
-            </button>
-          </form>
+            <MagneticButton className="w-full" strength={0.18}>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="btn-shine w-full py-3.5 bg-gradient-to-r from-[#BEF264] via-[#A3E635] to-[#84CC16] text-neutral-950 text-xs font-bold uppercase tracking-wider rounded-xl shadow-[0_0_25px_rgba(163,230,53,0.35)] hover:shadow-[0_0_35px_rgba(163,230,53,0.55)] active:translate-y-0.5 transition-all mt-3 flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+              >
+                {submitBurst ? (
+                  <motion.span
+                    initial={{ scale: 0.6, opacity: 0 }}
+                    animate={{ scale: 1.05, opacity: 1 }}
+                    className="inline-flex items-center gap-2"
+                  >
+                    <CheckCircle2 className="w-4 h-4" />
+                    <span>Account Created!</span>
+                  </motion.span>
+                ) : isSubmitting ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-neutral-950/30 border-t-neutral-950 rounded-full animate-spin" />
+                    <span>Creating Candidate Account...</span>
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-4 h-4" />
+                    <span>Create Candidate Account</span>
+                  </>
+                )}
+              </button>
+            </MagneticButton>
+          </motion.form>
         )}
+        </AnimatePresence>
 
         {/* Direct Google Sign-Up (Bottom) */}
         <div className="mt-5 space-y-4">
           <div className="relative flex items-center justify-center">
-            <div className="border-t border-slate-200 w-full" />
-            <span className="bg-white/95 px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 absolute">
+            <div className="border-t border-white/10 w-full" />
+            <span className="bg-[#0B1016] px-3 text-[11px] font-bold uppercase tracking-wider text-neutral-400 rounded-full">
               or
             </span>
           </div>
           <GoogleAuthButton
             role={activeTab}
+            variant="glass"
             buttonText={activeTab === 'recruiter' ? 'Register with Google as Casting Director' : 'Register with Google as Candidate'}
             onSuccess={handleGoogleSuccess}
           />
@@ -612,19 +735,20 @@ const SignUpPage = () => {
       )}
 
         {/* Sign In Link */}
-        <div className="text-center text-xs text-brand-text-secondary pt-2 border-t border-gray-100">
+        <div className="text-center text-xs text-neutral-400 pt-3 border-t border-white/10">
           Already have an account?{' '}
           <Link
             to={`/login?${new URLSearchParams({
               ...(activeTab === 'recruiter' ? { role: 'recruiter' } : {}),
               ...(redirectParam ? { redirect: redirectParam } : {}),
             }).toString()}`}
-            className="font-bold text-brand-pink hover:underline"
+            className="font-bold text-[#A3E635] hover:underline"
           >
             Sign In here
           </Link>
         </div>
-      </div>
+      </TiltCard3D>
+      </motion.div>
     </div>
   );
 };

@@ -24,9 +24,10 @@ const AnimatedPage = ({ children, className = '', ...rest }) => {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+      initial={{ opacity: 0, y: 16, rotateX: 2.5 }}
+      animate={{ opacity: 1, y: 0, rotateX: 0 }}
+      transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
+      style={{ transformPerspective: 1000 }}
       className={className}
       {...rest}
     >

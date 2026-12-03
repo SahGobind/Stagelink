@@ -14,24 +14,24 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 const variantMap = {
   fadeUp: {
-    hidden: { opacity: 0, y: 32 },
-    visible: { opacity: 1, y: 0 },
+    hidden: { opacity: 0, y: 34, scale: 0.97, rotateX: 6 },
+    visible: { opacity: 1, y: 0, scale: 1, rotateX: 0 },
   },
   fadeDown: {
-    hidden: { opacity: 0, y: -24 },
-    visible: { opacity: 1, y: 0 },
+    hidden: { opacity: 0, y: -24, scale: 0.98 },
+    visible: { opacity: 1, y: 0, scale: 1 },
   },
   fadeLeft: {
-    hidden: { opacity: 0, x: -32 },
-    visible: { opacity: 1, x: 0 },
+    hidden: { opacity: 0, x: -32, rotateY: 6 },
+    visible: { opacity: 1, x: 0, rotateY: 0 },
   },
   fadeRight: {
-    hidden: { opacity: 0, x: 32 },
-    visible: { opacity: 1, x: 0 },
+    hidden: { opacity: 0, x: 32, rotateY: -6 },
+    visible: { opacity: 1, x: 0, rotateY: 0 },
   },
   scaleIn: {
-    hidden: { opacity: 0, scale: 0.9 },
-    visible: { opacity: 1, scale: 1 },
+    hidden: { opacity: 0, scale: 0.9, rotateX: 4 },
+    visible: { opacity: 1, scale: 1, rotateX: 0 },
   },
   fadeIn: {
     hidden: { opacity: 0 },

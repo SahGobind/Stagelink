@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { resolveOpportunityImage, getCategoryFallbackImage } from '../../utils/opportunityImageHelper';
+import TiltCard3D from '../common/TiltCard3D';
 
 const OpportunityCard = ({ opportunity, onApplyClick }) => {
   const location = useLocation();
@@ -70,7 +71,7 @@ const OpportunityCard = ({ opportunity, onApplyClick }) => {
       : opportunity.compensationType || 'Negotiable';
 
   return (
-    <div className="bg-[#111821] rounded-3xl border border-neutral-800 hover:border-[#A3E635]/40 shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between group h-full relative overflow-hidden">
+    <TiltCard3D maxTilt={6} className="bg-[#111821] rounded-3xl border border-neutral-800 hover:border-[#A3E635]/40 shadow-xl transition-all duration-300 flex flex-col justify-between group h-full relative overflow-hidden">
       <div>
         {/* Card Image Banner with Badges & Save Control */}
         <div className="relative aspect-[16/10] w-full overflow-hidden bg-neutral-950">
@@ -248,7 +249,7 @@ const OpportunityCard = ({ opportunity, onApplyClick }) => {
         </Link>
         <Link
           to={applyUrl}
-          className={`inline-flex items-center justify-center py-2.5 px-3 text-xs font-bold rounded-full transition-all duration-200 text-center active:translate-y-0.5 ${
+          className={`btn-ripple inline-flex items-center justify-center py-2.5 px-3 text-xs font-bold rounded-full transition-all duration-200 text-center active:translate-y-0.5 ${
             isClosed
               ? 'bg-neutral-800 text-neutral-500 cursor-not-allowed pointer-events-none'
               : 'bg-[#A3E635] hover:bg-[#84CC16] text-neutral-950 shadow-md'
@@ -258,7 +259,7 @@ const OpportunityCard = ({ opportunity, onApplyClick }) => {
           {!isClosed && <ArrowRight className="w-3 h-3 ml-1" />}
         </Link>
       </div>
-    </div>
+    </TiltCard3D>
   );
 };
 
